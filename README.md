@@ -6,6 +6,36 @@ Demo luồng đánh giá video quảng bá do AI tạo, chạy từ đầu đế
 
 > Demo **không** chứng minh độ chính xác của bộ chấm. Mọi ngưỡng trong `backend/app/config/thresholds.yaml` là giá trị khởi đầu chưa hiệu chỉnh trên dữ liệu người.
 
+## Ảnh minh họa
+
+Chụp từ kết quả thật của bộ ZYVO (lần chạy 3: Claude + OpenAI + ảnh master), mở lại theo `video_id`. Cột trái là form tải lên, giữ giá trị mặc định nên không phải brief của video đang xem.
+
+**1. Video sản phẩm bị méo → NOT READY.** Cổng G6 (khớp ảnh master) trượt ở cả hai model, C02 = 2.
+
+![NOT READY - sản phẩm méo](docs/screenshots/02_not_ready_san_pham_meo.jpg)
+
+**2. Mỗi lỗi kèm khung hình, mốc thời gian, mức độ, tiêu chí và model phát hiện.**
+
+![Lỗi kèm bằng chứng](docs/screenshots/03_loi_kem_bang_chung.jpg)
+
+**3. Phản hồi có cấu trúc cho agent tạo video** (`suggested_action`, `verification`, `agent_version`) để biết sửa gì và kiểm lại thế nào.
+
+![Phản hồi có cấu trúc](docs/screenshots/04_phan_hoi_cau_truc_cho_agent.jpg)
+
+**4. Hai model chấm lệch nhau (C02: Claude 3, OpenAI 5) → REVIEW**, chuyển cho người xem thay vì tự quyết.
+
+![REVIEW - model lệch nhau](docs/screenshots/05_review_hai_model_lech_nhau.jpg)
+
+**5. Chữ trên hình sai so với chữ được duyệt (G3, OCR) và có câu quảng cáo bị cấm (G4) → NOT READY**, không cần đến model.
+
+![NOT READY - OCR và từ cấm](docs/screenshots/06_not_ready_ocr_tu_cam.jpg)
+
+<details><summary>Màn hình tải lên</summary>
+
+![Giao diện tải lên](docs/screenshots/01_giao_dien_tai_len.jpg)
+
+</details>
+
 ## Chạy nhanh
 
 Yêu cầu: Python 3.11+, Node.js 18+, FFmpeg (gồm `ffprobe`) trong PATH. Tesseract với gói `vie` và khóa API là tùy chọn.
