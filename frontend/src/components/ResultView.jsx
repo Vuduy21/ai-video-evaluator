@@ -55,8 +55,9 @@ export default function ResultView({ result: r }) {
         <div className="decision-main">
           <span className="decision-label">{r.decision}</span>
           <div className="decision-stats">
-            <div><span className="muted">Điểm xếp hạng</span><b>{r.rank_score ?? '—'}{r.rank_score_uses_mock ? ' (có điểm mẫu)' : ''}</b></div>
-            <div><span className="muted">Độ tin cậy</span><b>{r.confidence != null ? r.confidence.toFixed(2) : '—'}</b></div>
+            <div title="Dùng trong điều kiện READY; C06 chỉ tư vấn nên không tính"><span className="muted">Điểm C01–C05</span><b>{r.ready_score ?? '—'}</b></div>
+            <div title="Gồm cả C06; chỉ để xếp hạng, không dùng để quyết định"><span className="muted">Điểm xếp hạng</span><b>{r.rank_score ?? '—'}{r.rank_score_uses_mock ? ' (có điểm mẫu)' : ''}</b></div>
+            <div title="Chỉ số đồng thuận heuristic giữa hai model, chưa phải độ tin cậy đã hiệu chỉnh"><span className="muted">Đồng thuận model</span><b>{(r.judge_agreement ?? r.confidence) != null ? (r.judge_agreement ?? r.confidence).toFixed(2) : '—'}</b></div>
           </div>
         </div>
         <p className="reason">{r.decision_reason}</p>

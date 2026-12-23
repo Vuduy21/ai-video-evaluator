@@ -97,6 +97,14 @@ def run(video_id: str, judges: list[str] | None = None, force_mock: bool = False
         ocr_note = "video không phát được"
     g3, i3 = gate_evaluator.g3(lines, brief, th, ocr_note)
     g4, i4 = gate_evaluator.g4(lines, terms, ocr_note)
+    ocr_interval = extracted.get("ocr_interval")
+    if lines is not None and ocr_interval:
+        for g in (g3, g4):
+            g.setdefault("measured", {})["ocr_interval_s"] = ocr_interval
+            # Video dài: khung OCR thưa hơn mức cho phép thì không dám nói "pass" (chữ hiện ngắn có thể lọt).
+            if g["status"] == "pass" and ocr_interval > float(th["ocr_max_interval_seconds"]) + 1e-6:
+                g["status"] = "uncertain"
+                g["note"] = f"OCR lấy mẫu mỗi {ocr_interval:g} giây (> {th['ocr_max_interval_seconds']} giây): chữ hiện ngắn có thể bị sót"
     gates += [g3, g4]
     issues += i3 + i4
 
@@ -107,7 +115,7 @@ def run(video_id: str, judges: list[str] | None = None, force_mock: bool = False
     fns = judge_fns if judge_fns is not None else quality_evaluator.default_judges()
     fns = {k: v for k, v in fns.items() if k in judges}
     mock_mode = force_mock or settings.judge_mock_forced() or not fns
-    merged = {"scores": {c: None for c in CRITERIA}, "gates": {}, "disagreements": [], "confidence": 0.0, "issues": [], "n_real": 0}
+    merged = {"scores": {c: None for c in CRITERIA}, "gates": {}, "disagreements": [], "judge_agreement": 0.0, "issues": [], "n_real": 0}
     mock_scores = None
     if not playable or not extracted["judge_frames"]:
         layers["judges"] = "skipped"
@@ -175,7 +183,7 @@ def run(video_id: str, judges: list[str] | None = None, force_mock: bool = False
         g["required"] = g["id"] in required
     dec = decision_engine.decide(gates=gates, required=required, scores=rule_scores, layers=layers,
                                  n_real_judges=merged["n_real"], disagreements=merged["disagreements"],
-                                 confidence=merged["confidence"], th=th)
+                                 judge_agreement=merged["judge_agreement"], th=th)
     # Điểm xếp hạng hiển thị: tính trên điểm hiển thị (có thể gồm điểm mẫu) nhưng đánh dấu rõ.
     rank = dec["rank_score"] if dec["rank_score"] is not None else decision_engine.rank_score(display_scores, th)
 
@@ -188,8 +196,9 @@ def run(video_id: str, judges: list[str] | None = None, force_mock: bool = False
         "score_sources": score_sources,
         "rank_score": rank,
         "rank_score_uses_mock": dec["rank_score"] is None and rank is not None,
+        "ready_score": dec["ready_score"],
         "issues": issues,
-        "confidence": merged["confidence"],
+        "judge_agreement": merged["judge_agreement"],
         "disagreements": merged["disagreements"],
         "layers": layers,
         "motion": motion,

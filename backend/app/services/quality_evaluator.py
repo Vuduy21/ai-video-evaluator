@@ -161,11 +161,13 @@ def merge(results: dict[str, dict], th: dict) -> dict:
         a, b = list(ok.values())[:2]
         diffs = [abs(a["scores"][c] - b["scores"][c]) for c in CRITERIA[:5]
                  if a["scores"].get(c) is not None and b["scores"].get(c) is not None]
-        confidence = round(1 - (sum(diffs) / len(diffs)) / 4, 3) if diffs else 0.5
+        # Chỉ số đồng thuận heuristic: 1 - (độ lệch điểm trung bình C01–C05)/4. KHÔNG phải xác suất đã hiệu chỉnh:
+        # hai model đồng ý với nhau không có nghĩa là đúng với người duyệt.
+        agreement = round(1 - (sum(diffs) / len(diffs)) / 4, 3) if diffs else 0.5
     elif len(ok) == 1:
-        confidence = 0.5
+        agreement = 0.5
     else:
-        confidence = 0.0
+        agreement = 0.0
     issues = [i for v in ok.values() for i in v["issues"]]
-    return {"scores": scores, "gates": gates, "disagreements": disagreements, "confidence": confidence,
+    return {"scores": scores, "gates": gates, "disagreements": disagreements, "judge_agreement": agreement,
             "issues": issues, "n_real": len(ok)}

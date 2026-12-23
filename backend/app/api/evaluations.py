@@ -29,7 +29,7 @@ async def evaluate(req: EvaluateRequest):
         return {
             "video_id": req.video_id, "decision": "REVIEW",
             "decision_reason": f"lỗi hệ thống trong lúc đánh giá: {type(e).__name__}: {e}",
-            "gates": [], "scores": {}, "issues": [], "confidence": 0.0,
+            "gates": [], "scores": {}, "issues": [], "judge_agreement": 0.0,
             "layers": {"gates": "skipped", "ocr": "skipped", "motion": "skipped", "judges": "skipped"},
             "meta": {"pipeline_errors": [str(e)]},
         }

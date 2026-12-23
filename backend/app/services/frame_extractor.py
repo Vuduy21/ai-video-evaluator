@@ -91,6 +91,20 @@ def _select_judge_times(duration: float, last_t: float, boundaries: list[float],
     return sorted(chosen)
 
 
+def _select_ocr_times(last_t: float, interval: float, max_frames: int) -> tuple[list[float], float]:
+    """Khung OCR trải đều từ 0 đến khung cuối. Nếu số khung theo `interval` vượt `max_frames`,
+    giãn khoảng cách thay vì cắt đuôi, để phần cuối video vẫn được đọc."""
+    if last_t <= 0 or max_frames <= 1:
+        return [0.0], round(max(last_t, interval), 3)
+    if last_t / interval + 1 > max_frames:
+        interval = last_t / (max_frames - 1)
+    n = int(last_t / interval + 1e-6) + 1
+    times = [round(i * interval, 4) for i in range(n)]
+    if last_t - times[-1] > 1e-3:
+        times.append(round(last_t, 4))
+    return times, round(interval, 3)
+
+
 def extract(path: str | Path, frames_dir: Path, duration: float, th: dict, want_ocr: bool) -> dict:
     frames_dir.mkdir(parents=True, exist_ok=True)
     try:
@@ -122,18 +136,17 @@ def extract(path: str | Path, frames_dir: Path, duration: float, th: dict, want_
             if n and n not in judge_frames:
                 judge_frames.append(n)
 
-        ocr_frames = []
+        ocr_frames, ocr_interval = [], None
         if want_ocr:
-            interval = float(th["ocr_interval_seconds"])
-            t = 0.0
-            while t <= last_t + 1e-6 and len(ocr_frames) < int(th["ocr_frames_max"]):
+            ocr_times, ocr_interval = _select_ocr_times(last_t, float(th["ocr_interval_seconds"]), int(th["ocr_frames_max"]))
+            for t in ocr_times:
                 n = save(t)
                 if n and n not in ocr_frames:
                     ocr_frames.append(n)
-                t += interval
         return {
             "judge_frames": judge_frames,
             "ocr_frames": ocr_frames,
+            "ocr_interval": ocr_interval,
             "scene_boundaries": boundaries,
             "fps": reader.fps,
             "scene_error": scene_error,

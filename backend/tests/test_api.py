@@ -136,7 +136,7 @@ def test_two_models_agree_ready(client, videos, monkeypatch, no_banned):
     res = evaluate(client, vid)
     assert res["layers"]["judges"] == "real"
     assert res["decision"] == "READY", res["decision_reason"]
-    assert res["confidence"] == 1.0
+    assert res["judge_agreement"] == 1.0
     assert res["meta"]["judge_models"] == {"claude": "claude-x", "openai": "gpt-x"}
 
 
@@ -149,14 +149,14 @@ def test_two_models_disagree_review(client, videos, monkeypatch, no_banned):
     res = evaluate(client, vid)
     assert res["decision"] == "REVIEW"
     assert res["disagreements"][0]["criterion"] == "C02"
-    assert res["confidence"] < 1.0
+    assert res["judge_agreement"] < 1.0
 
 
 def test_one_key_never_ready(client, videos, monkeypatch, no_banned):
     _with_judges(monkeypatch, {"claude": fake(judge_json())})
     vid = upload(client, videos["good"]).json()["video_id"]
     res = evaluate(client, vid)
-    assert res["decision"] == "REVIEW" and res["confidence"] == 0.5
+    assert res["decision"] == "REVIEW" and res["judge_agreement"] == 0.5
 
 
 def test_one_model_errors(client, videos, monkeypatch, no_banned):

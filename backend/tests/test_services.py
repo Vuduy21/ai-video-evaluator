@@ -73,6 +73,15 @@ def test_extract_names_and_limits(videos, tmp_path):
     assert all((tmp_path / n).exists() for n in out["judge_frames"])
 
 
+def test_ocr_times_cover_whole_video():
+    # video ngắn: giữ khoảng 0,5 giây
+    times, iv = fe._select_ocr_times(3.9, 0.5, 24)
+    assert iv == 0.5 and times[0] == 0.0 and times[-1] == pytest.approx(3.9)
+    # video dài 30 giây: không cắt đuôi, giãn khoảng để vẫn tới giây cuối
+    times, iv = fe._select_ocr_times(29.9, 0.5, 24)
+    assert len(times) <= 24 and times[-1] == pytest.approx(29.9) and iv > TH["ocr_max_interval_seconds"]
+
+
 def test_frames_around_scene_cut(tmp_path):
     from video_factory import make_video
     import subprocess

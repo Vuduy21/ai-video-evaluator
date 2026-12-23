@@ -18,7 +18,7 @@ Chụp từ kết quả thật của bộ ZYVO (lần chạy 3: Claude + OpenAI 
 
 ![Lỗi kèm bằng chứng](docs/screenshots/03_loi_kem_bang_chung.jpg)
 
-**3. Phản hồi có cấu trúc cho agent tạo video** (`suggested_action`, `verification`, `agent_version`) để biết sửa gì và kiểm lại thế nào.
+**3. Phản hồi có cấu trúc và gợi ý hành động cho agent tạo video** (`suggested_action`, `verification`, `agent_version`): biết sửa gì và kiểm lại thế nào. Gợi ý lấy theo loại lỗi, chưa phải chẩn đoán nguyên nhân từ nhật ký agent (`root_cause_hypothesis` = “chưa chẩn đoán”, `trace_ref` = null).
 
 ![Phản hồi có cấu trúc](docs/screenshots/04_phan_hoi_cau_truc_cho_agent.jpg)
 
@@ -79,7 +79,7 @@ Video mẫu là **video tổng hợp** (OpenCV + FFmpeg) để thử cổng kỹ
 | G3, G4 (OCR) | Có Tesseract + gói `vie` | `not_measured`; vì bắt buộc khi brief có `approved_text`/danh sách từ cấm không trống, quyết định là REVIEW |
 | Model chấm C01–C06, G5–G7 | Có khóa Claude và/hoặc OpenAI | Chạy điểm mẫu (`tests/fixtures/mock_judge.json`), giao diện hiện nhãn **DỮ LIỆU MẪU**, không bao giờ READY |
 
-Chỉ một khóa: chạy một model thật, độ tin cậy 0,5, không thể READY. Hai model lệch hơn 1 điểm ở một nhóm: REVIEW.
+Chỉ một khóa: chạy một model thật, chỉ số đồng thuận 0,5, không thể READY. Hai model lệch hơn 1 điểm ở một nhóm: REVIEW.
 
 **Lưu ý dữ liệu:** khi bật model thật, khung hình và ảnh master được gửi tới Anthropic/OpenAI. Chỉ dùng tài sản được phép gửi ra ngoài.
 
@@ -103,13 +103,15 @@ frontend/src/                 một trang React: tải lên, quyết định, c�
 
 Đặc tả v1.1 (`docs/spec/`) không quy định chi tiết các điểm dưới đây. Chủ dự án đã duyệt cách làm này (23/12/2026); mỗi điểm nằm ở một chỗ dễ sửa:
 
-1. **Sáu nhóm C01–C06 theo v1.1 mục 3.1**: C01 nhận diện thương hiệu, C02 độ chính xác sản phẩm, C03 chất lượng hình ảnh, C04 nội dung và thông điệp, C05 nhất quán thời gian và chuyển động, C06 hiệu quả truyền thông (chỉ tư vấn: không có sàn, không gây NOT READY, chỉ góp 10% điểm xếp hạng).
-2. **Phản hồi theo v1.1 mục 7.3** (`services/feedback_engine.py`): `decision` dạng `NOT_READY`, `eval_version`, `agent_version` (lấy từ trường `agent_version` của brief nếu có), mỗi lỗi có `root_cause_hypothesis` (“chưa chẩn đoán”), `trace_ref` (null), `suggested_action`, `verification`. Mức độ lỗi: `critical` / `major` / `minor`.
+1. **Sáu nhóm C01–C06 theo v1.1 mục 3.1**: C01 nhận diện thương hiệu, C02 độ chính xác sản phẩm, C03 chất lượng hình ảnh, C04 nội dung và thông điệp, C05 nhất quán thời gian và chuyển động, C06 hiệu quả truyền thông (chỉ tư vấn: không vào điều kiện quyết định nào). Điều kiện READY dùng `ready_score`, tính từ C01–C05 với trọng số chuẩn hóa lại; C06 thấp hay thiếu đều không chặn READY. `rank_score` (gồm C06, 10%) chỉ để xếp hạng và hiển thị.
+2. **Phản hồi theo v1.1 mục 7.3** (`services/feedback_engine.py`): `decision` dạng `NOT_READY`, `eval_version`, `agent_version` (lấy từ trường `agent_version` của brief nếu có), mỗi lỗi có `root_cause_hypothesis` (“chưa chẩn đoán”), `trace_ref` (null), `suggested_action`, `verification`. Mức độ lỗi: `critical` / `major` / `minor`. Đây là **cơ chế phản hồi và gợi ý hành động** theo loại lỗi (bảng `SUGGESTED_ACTIONS`), chưa phải chẩn đoán nguyên nhân: demo chưa đọc nhật ký (trace) của agent. Chẩn đoán dựa trên trace (đặc tả mục 7.2) là bước phát triển tiếp theo.
 3. **G5–G7 là cổng bắt buộc khi tầng model chạy thật** (`required_gates.when_judges_real`), để video có logo/sản phẩm sai mà hai model đồng ý không thể ra READY. Bỏ khỏi YAML nếu không muốn bắt buộc.
 4. **Điểm mẫu không tham gia quy tắc quyết định**: ở chế độ mẫu, chỉ C05 từ đo chuyển động (thật) được dùng; điểm mẫu chỉ để hiển thị và được đánh dấu “MẪU”.
 5. **Đo chuyển động**: “chuyển cảnh” mà nội dung trở lại như cũ ngay sau đó (chớp sáng) không được loại trừ, vì PySceneDetect hay nhận nhầm chớp sáng là chuyển cảnh. Một sự kiện “nhẹ” là lệch dưới 2 lần ngưỡng; một sự kiện nặng cho 3 điểm.
 6. **G2 khi brief thiếu `min_resolution`**: phần đó `not_measured`, cổng vẫn `pass` nếu tỉ lệ và độ dài đạt (ghi chú trong kết quả). Brief thiếu sai số độ dài thì dùng `default_duration_tolerance_seconds`.
 7. **Model chấm**: Claude mặc định `claude-opus-5-5`, effort `medium`, có bật fallback phía máy chủ khi bị từ chối vì chính sách an toàn; đổi bằng `ANTHROPIC_MODEL`. OpenAI phải tự đặt `OPENAI_MODEL`. Các lần chạy bộ ZYVO dùng `claude-sonnet-5-5` và `gpt-5.4-mini` để giảm chi phí.
+8. **`judge_agreement` thay cho “độ tin cậy”**: `1 − (độ lệch điểm trung bình C01–C05 giữa hai model)/4`. Đây là chỉ số đồng thuận heuristic để chặn trường hợp hai model bất đồng, **chưa phải độ tin cậy đã hiệu chỉnh**: hai model đồng ý với nhau không có nghĩa là đúng với người duyệt. Ngưỡng 0,7 (`judge_agreement_min_ready`) chưa được kiểm chứng. Đặc tả yêu cầu độ tin cậy hiệu chỉnh trên nhãn người (Brier score, biểu đồ độ tin cậy), chưa làm trong demo.
+9. **OCR phủ hết thời lượng**: khung OCR lấy mỗi `ocr_interval_seconds` (0,5 giây), tối đa `ocr_frames_max` (24). Video dài hơn thì giãn khoảng cách để vẫn đọc tới khung cuối, không cắt đuôi. Nếu khoảng thực tế vượt `ocr_max_interval_seconds` (1 giây, tức video dài hơn khoảng 23 giây), G3/G4 không được `pass` mà thành `uncertain` → REVIEW, vì chữ hiện ngắn có thể lọt. Khoảng thực tế ghi trong `measured.ocr_interval_s`.
 
 **G3 so khớp từng ký tự (v1.1 mục 3.2)**, có chống nhiễu OCR:
 - Chữ OCR chuẩn hóa NFC rồi phải trùng hẳn một mục duyệt, hoặc một dãy từ trọn của mục đó. Sai một chữ cái, một dấu thanh hay chữ hoa/thường (`ocr_case_sensitive`) là lỗi.
@@ -139,7 +141,7 @@ Bộ `dataset/zyvo_test_pack/` gồm 11 video 9:16 dài 4 giây của thương h
 
 Chạy lại: `cd backend && python scripts/run_zyvo_pack.py` (thêm `--mock` để không gọi API, `--no-reference` để bỏ ảnh master). Kết quả lưu vào `ai_video_benchmark/results/`.
 
-`ai_video_benchmark/` còn có danh mục 20 video quảng cáo AI công khai (chỉ lưu URL, chưa có quyền dùng file), nhãn người vòng 1 (`metadata/human_labels_round1.csv`: 20 video, mỗi video một nhãn READY / REVIEW / NOT READY kèm lỗi và mốc thời gian, gán bằng cách xem trên trang gốc, không tải file) và bộ prompt tạo video thử. Hệ thống **chưa chạy** trên 20 video này vì chưa có quyền dùng file; điểm C01–C06 theo từng tiêu chí cũng chưa chấm.
+`ai_video_benchmark/` còn có danh mục 20 video quảng cáo AI công khai (chỉ lưu URL, chưa có quyền dùng file), nhãn tham chiếu vòng 1 do một người gán, chưa phải nhãn chuẩn đã xác nhận (`metadata/human_labels_round1.csv`: 20 video, mỗi video một nhãn READY / REVIEW / NOT READY kèm lỗi và mốc thời gian, gán bằng cách xem trên trang gốc, không tải file) và bộ prompt tạo video thử. Hệ thống **chưa chạy** trên 20 video này vì chưa có quyền dùng file; điểm C01–C06 theo từng tiêu chí cũng chưa chấm. Không dùng 20 video này để tuyên bố độ chính xác của bộ chấm.
 
 ## Giới hạn đã biết
 
@@ -147,6 +149,8 @@ Chạy lại: `cd backend && python scripts/run_zyvo_pack.py` (thêm `--mock` đ
 - Bộ ZYVO nhỏ và lỗi phần lớn được tạo có chủ đích (8/11 cắt từ cùng một video gốc), nên dễ bắt hơn lỗi tự nhiên.
 - Mỗi video chấm một lần; kết quả model có nhiễu, chưa đo độ lặp lại.
 - Model nhìn tối đa 8 khung nên có thể bỏ sót lỗi ngắn giữa hai khung.
+- `judge_agreement` chỉ đo hai model có đồng ý với nhau không, chưa hiệu chỉnh với quyết định của người.
+- Phản hồi chưa chẩn đoán nguyên nhân (chưa đọc trace của agent), mới gợi ý hành động theo loại lỗi.
 - OCR tiếng Việt kém với chữ nghệ thuật, chữ nhỏ, nền phức tạp. OCR đọc nhầm nhất quán qua nhiều khung thì vẫn có thể chặn oan (ngưỡng OCR chưa hiệu chỉnh trên chữ thật).
 - Đánh giá chạy đồng bộ, hợp với video vài giây đến vài chục giây.
 - Chưa đo chi phí gọi model (tối đa 8 ảnh × 2 model mỗi video).

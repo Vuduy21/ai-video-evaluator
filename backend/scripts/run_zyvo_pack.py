@@ -70,7 +70,7 @@ def main():
         match += ok
         gates = " ".join(f"{g['id']}:{g['status']}" for g in res["gates"])
         line = (f"{'OK ' if ok else 'XX '} {f.name:<32} nhãn={expected:<17} hệ thống={res['decision']:<10} "
-                f"conf={res.get('confidence')} {time.time() - t0:4.0f}s\n     {gates}\n     lý do: {res['decision_reason'][:200]}")
+                f"agree={res.get('judge_agreement')} {time.time() - t0:4.0f}s\n     {gates}\n     lý do: {res['decision_reason'][:200]}")
         print(line, flush=True)
         lines.append(line)
     lines.append(f"Khớp nhãn: {match}/{len(CASES)}")

@@ -24,8 +24,8 @@ weights:           # Trọng số điểm xếp hạng C01..C06 (đặc tả v1.
   C05: 0.20
   C06: 0.10
 
-rank_min_ready: 70
-confidence_min_ready: 0.7
+ready_score_min: 70            # điểm quyết định tính trên C01–C05 (C06 chỉ tư vấn, không vào quyết định)
+judge_agreement_min_ready: 0.7 # chỉ số đồng thuận heuristic giữa hai model, CHƯA phải độ tin cậy đã hiệu chỉnh
 max_judge_gap: 1
 
 ratio_tolerance: 0.01
@@ -36,8 +36,9 @@ ocr_ignore_spaces: true      # OCR hay nuốt/thêm dấu cách: không tính d�
 ocr_confirm_frames: 2        # chữ sai phải đọc chắc ở >= số khung này mới là fail; ít hơn -> uncertain (REVIEW)
 ocr_low_confidence: 60       # độ chắc OCR (0-100) dưới mức này thì chữ lệch -> uncertain thay vì fail
 ocr_min_text_len: 3          # đoạn chữ ngắn hơn coi là nhiễu
-ocr_interval_seconds: 0.5
-ocr_frames_max: 24
+ocr_interval_seconds: 0.5     # khoảng lấy mẫu mong muốn
+ocr_frames_max: 24            # video dài thì giãn khoảng để vẫn phủ hết thời lượng
+ocr_max_interval_seconds: 1.0 # khoảng thực tế lớn hơn mức này: G3/G4 "pass" hạ thành "uncertain" (chữ hiện ngắn có thể bị sót)
 
 # Đo chuyển động
 motion_sample_fps: 8

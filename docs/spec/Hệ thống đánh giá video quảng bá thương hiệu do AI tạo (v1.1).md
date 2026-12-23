@@ -97,7 +97,7 @@ Chữ nhận được từ OCR hoặc lời đọc trong video là dữ liệu k
 
 ## 3. Khung tiêu chí và quyết định phát hành
 
-Quyết định phát hành đi qua ba bước theo thứ tự: cổng bắt buộc, sàn điểm theo nhóm, rồi độ tin cậy. Điểm tổng có trọng số chỉ dùng để xếp hạng video và theo dõi xu hướng, không được dùng để cứu một video đã trượt cổng hay sàn.
+Quyết định phát hành đi qua ba bước theo thứ tự: cổng bắt buộc, sàn điểm theo nhóm, rồi độ tin cậy. Điểm tổng có trọng số chỉ dùng để xếp hạng video và theo dõi xu hướng, không được dùng để cứu một video đã trượt cổng hay sàn. C06 không tham gia bất kỳ điều kiện quyết định nào: điểm dùng trong điều kiện READY (điểm quyết định) chỉ tính trên C01 đến C05, với trọng số chia lại cho đủ 100%; thiếu điểm C06 hay C06 thấp đều không chặn READY.
 
 ### 3.1. Sáu nhóm tiêu chí
 
@@ -135,10 +135,12 @@ G1 đến G4 hoàn toàn xác định; G5 đến G7 có phần đánh giá bằn
 | Quyết định | Điều kiện (tất cả đều phải đúng) |
 | --- | --- |
 | NOT READY | Trượt một cổng ở mức NOT READY, hoặc bất kỳ nhóm C01, C02, C05 ≤ 2 điểm, hoặc bất kỳ nhóm C03, C04 = 1 điểm |
-| READY | Đạt mọi cổng, đủ sàn ở C01 đến C05, các bộ chấm đồng thuận, độ tin cậy từ ngưỡng đã hiệu chỉnh, và điểm xếp hạng từ ngưỡng đã hiệu chỉnh |
-| REVIEW | Mọi trường hợp còn lại: thiếu bằng chứng, hai bộ chấm bất đồng, chạm sàn ở mức chưa đủ, hoặc cổng G6, G7 “không chắc” |
+| READY | Đạt mọi cổng, đủ sàn ở C01 đến C05, các bộ chấm đồng thuận, độ tin cậy đạt ngưỡng đã hiệu chỉnh, và điểm quyết định (C01 đến C05, không tính C06) đạt ngưỡng đã hiệu chỉnh |
+| REVIEW | Mọi trường hợp còn lại: thiếu bằng chứng, hai bộ chấm bất đồng, chạm sàn ở mức chưa đủ, cổng G6, G7 “không chắc”, hoặc chưa kiểm tra hết thời lượng video (ví dụ khung OCR quá thưa so với độ dài video) |
 
-REVIEW là trạng thái mặc định khi hệ thống không chắc: chọn tốn thêm công người xem còn hơn là tự duyệt sai. READY vẫn cần người có thẩm quyền bấm duyệt cuối cùng, hệ thống chỉ rút ngắn việc xem. Các ngưỡng sàn (4, 3) và điểm xếp hạng tối thiểu là giá trị ban đầu; ngưỡng được chọn trên tập hiệu chỉnh để đạt Release Precision mục tiêu, không chỉnh trên tập kiểm tra (mục 6.3).
+REVIEW là trạng thái mặc định khi hệ thống không chắc: chọn tốn thêm công người xem còn hơn là tự duyệt sai. READY vẫn cần người có thẩm quyền bấm duyệt cuối cùng, hệ thống chỉ rút ngắn việc xem. Các ngưỡng sàn (4, 3) và điểm quyết định tối thiểu là giá trị ban đầu; ngưỡng được chọn trên tập hiệu chỉnh để đạt Release Precision mục tiêu, không chỉnh trên tập kiểm tra (mục 6.3).
+
+**Độ tin cậy** là xác suất video được người duyệt chấp nhận, hiệu chỉnh trên tập hiệu chỉnh và kiểm bằng Brier score, biểu đồ độ tin cậy (mục 8). Hai bộ chấm đồng ý với nhau chưa có nghĩa là đúng với người duyệt. Vì vậy, trước khi có đủ nhãn để hiệu chỉnh, hệ thống chỉ dùng **chỉ số đồng thuận** giữa các bộ chấm (ví dụ: 1 trừ độ lệch điểm trung bình C01 đến C05 chia 4) làm cơ chế kiểm soát bất đồng ban đầu. Chỉ số này không phải độ tin cậy, và ngưỡng của nó chưa được kiểm chứng.
 
 Một video tốt hơn về điểm nhưng có lỗi chuyển động ở C05 = 2 vẫn là NOT READY. Đây là lý do không dùng điểm trung bình để quyết định.
 

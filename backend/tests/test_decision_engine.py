@@ -2,7 +2,7 @@
 import pytest
 
 from app.config import settings
-from app.services.decision_engine import decide, rank_score, required_gate_ids
+from app.services.decision_engine import decide, rank_score, ready_score, required_gate_ids
 
 TH = settings.thresholds()
 GOOD = {"C01": 5, "C02": 4, "C03": 4, "C04": 4, "C05": 5, "C06": 4}
@@ -17,7 +17,7 @@ def gates(**st):
 
 def run(*, g=None, scores=None, layers=None, n=2, dis=None, conf=1.0, req=("G1", "G2", "G5", "G6", "G7")):
     return decide(gates=g or gates(), required=set(req), scores=scores or GOOD, layers=layers or REAL,
-                  n_real_judges=n, disagreements=dis or [], confidence=conf, th=TH)["decision"]
+                  n_real_judges=n, disagreements=dis or [], judge_agreement=conf, th=TH)["decision"]
 
 
 CASES = [
@@ -35,8 +35,9 @@ CASES = [
     ("một model thật không READY", {"n": 1, "conf": 0.5}, "REVIEW"),
     ("hai model lệch > 1", {"dis": [{"criterion": "C02", "values": {"claude": 5, "openai": 2}}]}, "REVIEW"),
     ("C01 = 3 dưới sàn", {"scores": {**GOOD, "C01": 3}}, "REVIEW"),
-    ("độ tin cậy thấp", {"conf": 0.6}, "REVIEW"),
-    ("điểm xếp hạng thấp", {"scores": {"C01": 4, "C02": 4, "C03": 3, "C04": 3, "C05": 4, "C06": 1}}, "REVIEW"),
+    ("đồng thuận model thấp", {"conf": 0.6}, "REVIEW"),
+    ("C06 = 1 không chặn READY (chỉ tư vấn)", {"scores": {"C01": 4, "C02": 4, "C03": 3, "C04": 3, "C05": 4, "C06": 1}}, "READY"),
+    ("thiếu C06 không chặn READY", {"scores": {**GOOD, "C06": None}}, "READY"),
     ("thiếu điểm C04", {"scores": {**GOOD, "C04": None}}, "REVIEW"),
     ("NOT READY thắng REVIEW", {"g": gates(G2="fail", G6="uncertain"), "layers": {**REAL, "judges": "mock"}}, "NOT READY"),
 ]
@@ -51,6 +52,19 @@ def test_rank_score_formula():
     assert rank_score({c: 5 for c in GOOD}, TH) == 100.0
     assert rank_score({"C01": 4, "C02": 3, "C03": 4, "C04": 4, "C05": 4, "C06": 3}, TH) == pytest.approx(74.0)
     assert rank_score({**GOOD, "C06": None}, TH) is None
+
+
+def test_ready_score_excludes_c06():
+    s = {"C01": 4, "C02": 4, "C03": 3, "C04": 3, "C05": 4}
+    assert ready_score({**s, "C06": 1}, TH) == ready_score({**s, "C06": 5}, TH) == ready_score(s, TH) == pytest.approx(73.3)
+    assert ready_score({c: 5 for c in GOOD}, TH) == 100.0
+
+
+def test_ready_score_threshold_blocks_ready():
+    th = {**TH, "ready_score_min": 90}
+    out = decide(gates=gates(), required={"G1", "G2"}, scores=GOOD, layers=REAL, n_real_judges=2,
+                 disagreements=[], judge_agreement=1.0, th=th)
+    assert out["decision"] == "REVIEW" and "C01–C05" in out["decision_reason"]
 
 
 def test_required_gates():
