@@ -1,0 +1,251 @@
+{
+ "video_id": "v_20261223_150123_11b76b",
+ "decision": "NOT READY",
+ "decision_reason": "C01=1.5 <= 2",
+ "gates": [
+  {
+   "id": "G1",
+   "status": "pass",
+   "measured": {
+    "has_video": true,
+    "has_audio": true,
+    "codec": "h264",
+    "duration": 4.0
+   },
+   "required": true
+  },
+  {
+   "id": "G2",
+   "status": "pass",
+   "measured": {
+    "ratio": "9:16",
+    "duration": 4.0,
+    "resolution": [
+     720,
+     1280
+    ],
+    "rotation": 0,
+    "duration_tolerance_default": 0.5,
+    "parts": {
+     "ratio": "pass",
+     "duration": "pass",
+     "resolution": "pass"
+    }
+   },
+   "required": true
+  },
+  {
+   "id": "G3",
+   "status": "not_measured",
+   "note": "brief không có approved_text",
+   "required": false
+  },
+  {
+   "id": "G4",
+   "status": "pass",
+   "measured": {
+    "terms": 8,
+    "hits": 0
+   },
+   "required": true
+  },
+  {
+   "id": "G5",
+   "status": "uncertain",
+   "by_judge": {
+    "claude": "fail",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "note": "hai model không đồng ý",
+   "required": true
+  },
+  {
+   "id": "G6",
+   "status": "uncertain",
+   "by_judge": {
+    "claude": "uncertain",
+    "openai": "uncertain"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "required": true
+  },
+  {
+   "id": "G7",
+   "status": "uncertain",
+   "by_judge": {
+    "claude": "uncertain",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "note": "hai model không đồng ý",
+   "required": true
+  }
+ ],
+ "scores": {
+  "C01": 1.5,
+  "C02": 3.0,
+  "C03": 4.0,
+  "C04": 3.0,
+  "C05": 4.0,
+  "C06": 4.0
+ },
+ "score_sources": {
+  "C01": "judges",
+  "C02": "judges",
+  "C03": "judges",
+  "C04": "judges",
+  "C05": "judges",
+  "C06": "judges"
+ },
+ "rank_score": 63.0,
+ "rank_score_uses_mock": false,
+ "issues": [
+  {
+   "category": "brand_identity",
+   "criterion": "C01",
+   "severity": "critical",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Nhãn trên lon ghi \"ZIVO ENERGY\", không phải \"ZYVO\" như brief. Tên thương hiệu bị sai chữ (I thay cho Y).",
+   "source": "claude"
+  },
+  {
+   "category": "brand_identity",
+   "criterion": "C01",
+   "severity": "critical",
+   "timestamp": "00:04.0",
+   "evidence": "frames/f_03967.jpg",
+   "description": "Ở cận cảnh, chữ \"ZIVO\" vẫn sai chính tả so với thương hiệu ZYVO và còn bị phóng to rất rõ.",
+   "source": "claude"
+  },
+  {
+   "category": "product_accuracy",
+   "criterion": "C02",
+   "severity": "major",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Sản phẩm trên lon là ZIVO ENERGY, thiếu dòng \"MIXED FRUIT\" theo mô tả nhãn trong brief. Không có ảnh master để đối chiếu thêm.",
+   "source": "claude"
+  },
+  {
+   "category": "content_message",
+   "criterion": "C04",
+   "severity": "major",
+   "timestamp": "00:03.5",
+   "evidence": "frames/f_03467.jpg",
+   "description": "Video truyền tải sai tên sản phẩm (ZIVO thay vì ZYVO). Không có lời kêu gọi hành động hay thông điệp rõ ràng; chỉ có cảnh lon xoay/zoom.",
+   "source": "claude"
+  },
+  {
+   "category": "content_message",
+   "criterion": "C04",
+   "severity": "minor",
+   "timestamp": "00:04.0",
+   "evidence": "frames/f_03967.jpg",
+   "description": "Khung cuối chỉ cắt cận thân lon, không có kết thúc thương hiệu hay CTA.",
+   "source": "claude"
+  },
+  {
+   "category": "brand_identity",
+   "criterion": "C01",
+   "severity": "major",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Logo ZYVO nhìn đúng chữ nhưng đang là bản đơn giản, chưa thể hiện đầy đủ nhãn 'ZYVO ENERGY DRINK MIXED FRUIT' như brief.",
+   "source": "openai"
+  }
+ ],
+ "confidence": 0.75,
+ "disagreements": [
+  {
+   "criterion": "C02",
+   "values": {
+    "claude": 2,
+    "openai": 4
+   }
+  },
+  {
+   "criterion": "C04",
+   "values": {
+    "claude": 2,
+    "openai": 4
+   }
+  }
+ ],
+ "layers": {
+  "gates": "real",
+  "ocr": "real",
+  "motion": "real",
+  "judges": "real"
+ },
+ "motion": {
+  "events": [],
+  "score": 5,
+  "metrics": {
+   "n_frames": 32,
+   "sample_fps": 8.0,
+   "scene_cuts": [],
+   "transient_cuts_ignored": [],
+   "brightness_mad": 1.692,
+   "flicker_threshold": 10.15,
+   "diff_median": 8.223,
+   "diff_mad": 3.103,
+   "jump_threshold": 26.843,
+   "whole_video_static": false
+  }
+ },
+ "frames": {
+  "judge": [
+   "f_00000.jpg",
+   "f_00500.jpg",
+   "f_01000.jpg",
+   "f_01967.jpg",
+   "f_02467.jpg",
+   "f_02967.jpg",
+   "f_03467.jpg",
+   "f_03967.jpg"
+  ],
+  "scene_boundaries": []
+ },
+ "video_meta": {
+  "has_video": true,
+  "has_audio": true,
+  "duration": 4.0,
+  "width": 720,
+  "height": 1280,
+  "rotation": 0,
+  "fps": 30.0,
+  "codec": "h264",
+  "format": "mov,mp4,m4a,3gp,3g2,mj2"
+ },
+ "meta": {
+  "rubric_version": "v1.1",
+  "agent_version": "dream-v1",
+  "prompt_version": "judge_v1",
+  "judge_models": {
+   "claude": "claude-sonnet-5-5",
+   "openai": "gpt-5.4-mini-2026-03-17"
+  },
+  "judge_errors": {},
+  "judge_dropped": {},
+  "mock_reason": null,
+  "thresholds_version": "2026-12-23",
+  "required_gates": [
+   "G1",
+   "G2",
+   "G4",
+   "G5",
+   "G6",
+   "G7"
+  ],
+  "pipeline_errors": [],
+  "tesseract": {
+   "available": true,
+   "vie": true,
+   "version": "5.4.0.20240606",
+   "note": null
+  },
+  "elapsed_seconds": 26.62
+ }
+}

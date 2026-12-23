@@ -1,0 +1,31 @@
+﻿ID,Video (bấm để xem),Nhãn của bạn,Lỗi nặng nhất,Tiêu chí bị lỗi,Mốc thời gian lỗi,Mô tả lỗi,MVP,Nhãn sơ bộ (benchmark),Lưu ý nguồn
+AVB-001,Coca-Cola – Secret Santa (2024),READY,minor,,"0:43  ;0:47",Ô tô khác nhau,TRUE,Borderline,"Bản đăng lại (không phải kênh Coca-Cola). Báo chí chê mặt người, xe tải không nhất quán – chưa kiểm chứng"
+AVB-002,Coca-Cola – Unexpected Santa (2024),READY,Không lỗi,,,,FALSE,UNCLASSIFIED,"Bản đăng lại; cùng chiến dịch, studio khác"
+AVB-003,Coca-Cola – Silver Santa (2024),READY,,,,,TRUE,UNCLASSIFIED,"Bản đăng lại; cùng brief, studio khác → so sánh"
+AVB-004,Coca-Cola – Holidays Are Coming (2025),READY,,,,,TRUE,UNCLASSIFIED,"Bản đăng lại; cùng thương hiệu 1 năm sau"
+AVB-005,Coca-Cola – Masterpiece (2023),READY,,,,,TRUE,Adversarial,Kênh chính thức. AI chỉ hỗ trợ một phần (lai CGI)
+AVB-006,"Toys""R""Us – Brand Film (Sora)",REVIEW,major,C03 Hình ảnh,"0:08 ; 0:16",Cậu bé thay đổi kiểu tóc,TRUE,Borderline,Kênh Toys R Us Nam Phi. Báo chí chê nhân vật đổi mặt giữa cảnh – chưa kiểm chứng
+AVB-007,"Toys""R""Us – Teaser",REVIEW,,,,,FALSE,UNCLASSIFIED,"Kênh chính thức; bản ngắn của AVB-006"
+AVB-008,Kalshi – NBA Finals (Veo 3),NOT READY,major,C03 Hình ảnh,,"Ko phù hợp,kỳ quặc",TRUE,Adversarial,Cố ý kỳ quặc – kỳ quặc có chủ đích KHÔNG tính là lỗi
+AVB-009,Liquid Death – Pulled Over (spec),READY,,,,,FALSE,UNCLASSIFIED,"Quảng cáo mẫu không chính thức, Veo 3"
+AVB-010,Under Armour – Forever Is Made Now,READY,,,,,TRUE,Adversarial,"Người đăng ≠ đạo diễn; tranh cãi dùng lại footage"
+AVB-011,Lincoln – spec (Runway Gen-3),READY,,,,,TRUE,UNCLASSIFIED,"Không chính thức; soi kỹ logo xe (C01)"
+AVB-012,Burberry – Hero spec,NOT READY,,C03 Hình ảnh,,ko thẩm mĩ,TRUE,UNCLASSIFIED,"Không chính thức; thẩm mỹ cao cấp (C03, C06)"
+AVB-013,Volvo – For Life spec,READY,,,,,FALSE,UNCLASSIFIED,"Không chính thức; ô tô"
+AVB-014,Adidas – Floral spec,READY,,,,,FALSE,UNCLASSIFIED,"Không chính thức; có bản trùng trên kênh khác"
+AVB-015,Dunkin' – spec (Runway Gen-3),READY,,,,,FALSE,UNCLASSIFIED,"Không chính thức; cận cảnh đồ ăn"
+AVB-016,Nước hoa – Meet Aina,READY,,,,,FALSE,UNCLASSIFIED,Thương hiệu không có thật
+AVB-017,Porsche 911 – spec,READY,,,,,TRUE,UNCLASSIFIED,"Không chính thức; soi hình dáng xe (C02)"
+AVB-018,Lumé Perfume – spec (LTX),READY,,,,,FALSE,UNCLASSIFIED,Video quảng bá của hãng công cụ – có thể đã chọn lọc
+AVB-019,Nike-style – Kling 2.6,READY,,,,,TRUE,UNCLASSIFIED,"Không chính thức; công cụ mới nhất"
+AVB-020,Heinz – A.I. Ketchup,READY,,,,,TRUE,Adversarial,Kênh chính thức. Ảnh tĩnh AI dựng thành video – C05 có thể không áp dụng
+OWN-01,(dán link / tên file video tự tạo),,,,,,TRUE,,"Video của bạn – có quyền dùng, chạy được qua hệ thống"
+OWN-02,,,,,,,TRUE,,
+OWN-03,,,,,,,TRUE,,
+OWN-04,,,,,,,TRUE,,
+OWN-05,,,,,,,TRUE,,
+OWN-06,,,,,,,FALSE,,
+OWN-07,,,,,,,FALSE,,
+OWN-08,,,,,,,FALSE,,
+OWN-09,,,,,,,FALSE,,
+OWN-10,,,,,,,FALSE,,

@@ -1,0 +1,122 @@
+# AI Video Evaluator — demo
+
+📄 **Đặc tả hệ thống:** [Hệ thống đánh giá video quảng bá thương hiệu do AI tạo (v1.1)](<docs/spec/Hệ thống đánh giá video quảng bá thương hiệu do AI tạo (v1.1).md>)
+
+Demo luồng đánh giá video quảng bá do AI tạo, chạy từ đầu đến cuối: tải video và brief lên, hệ thống trả **READY**, **REVIEW** hoặc **NOT READY** kèm bằng chứng (khung hình có mốc thời gian) và phản hồi có cấu trúc.
+
+> Demo **không** chứng minh độ chính xác của bộ chấm. Mọi ngưỡng trong `backend/app/config/thresholds.yaml` là giá trị khởi đầu chưa hiệu chỉnh trên dữ liệu người.
+
+## Chạy nhanh
+
+Yêu cầu: Python 3.11+, Node.js 18+, FFmpeg (gồm `ffprobe`) trong PATH. Tesseract với gói `vie` và khóa API là tùy chọn.
+
+```bash
+# Backend
+cd backend
+python -m venv .venv
+source .venv/bin/activate            # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env                 # Windows: copy .env.example .env  — rồi điền khóa nếu có
+uvicorn app.main:app --reload --port 8000
+
+# Giao diện (cửa sổ khác)
+cd frontend
+npm install
+npm run dev                          # http://localhost:5173 ; /api được chuyển sang cổng 8000
+
+# Kiểm thử
+cd backend && pytest
+```
+
+Việc đầu tiên khi thấy kết quả lạ: mở `http://localhost:8000/api/health` để xem tầng nào đang chạy thật (ffprobe, Tesseract, khóa Claude, khóa OpenAI). Tài liệu API tự sinh: `http://localhost:8000/docs`.
+
+## Video mẫu
+
+```bash
+cd backend
+python scripts/make_samples.py       # dựng 11 video mẫu + brief vào dataset/videos/
+python scripts/run_samples.py        # chạy cả bộ qua API, in quyết định so với kết quả mong đợi
+```
+
+Video mẫu là **video tổng hợp** (OpenCV + FFmpeg) để thử cổng kỹ thuật và đo chuyển động: sai tỉ lệ, sai độ dài, nhấp nháy, đứng hình, nhảy hình, thiếu âm thanh, tệp hỏng, chữ sai/từ cấm/chữ chỉ dẫn ẩn. Các ca cần nội dung thật (sản phẩm, logo, ca chống chỉ dẫn ẩn) phải thay bằng video AI tạo ra và ảnh master thật.
+
+## Các tầng và chế độ
+
+| Tầng | Thật khi | Nếu thiếu |
+| --- | --- | --- |
+| G1, G2 (ffprobe, OpenCV) | Có FFmpeg | — (bắt buộc) |
+| Đo chuyển động | Luôn | — |
+| G3, G4 (OCR) | Có Tesseract + gói `vie` | `not_measured`; vì bắt buộc khi brief có `approved_text`/danh sách từ cấm không trống, quyết định là REVIEW |
+| Model chấm C01–C06, G5–G7 | Có khóa Claude và/hoặc OpenAI | Chạy điểm mẫu (`tests/fixtures/mock_judge.json`), giao diện hiện nhãn **DỮ LIỆU MẪU**, không bao giờ READY |
+
+Chỉ một khóa: chạy một model thật, độ tin cậy 0,5, không thể READY. Hai model lệch hơn 1 điểm ở một nhóm: REVIEW.
+
+**Lưu ý dữ liệu:** khi bật model thật, khung hình và ảnh master được gửi tới Anthropic/OpenAI. Chỉ dùng tài sản được phép gửi ra ngoài.
+
+## Cấu trúc
+
+```
+backend/app/
+  api/          videos.py · evaluations.py (gồm /frames) · feedback.py
+  services/     video_processor → frame_extractor → gate_evaluator → motion_evaluator
+                → quality_evaluator (judges/claude_judge.py, judges/openai_judge.py)
+                → decision_engine → feedback_engine ; pipeline.py nối các bước, storage.py lưu tệp
+  schemas/      Pydantic: Brief, EvaluateRequest, JudgeOutput
+  prompts/      judge_v1.md
+  config/       thresholds.yaml · banned_terms.txt · settings.py
+backend/storage/<video_id>/   video, brief.json, frames/f_<ms>.jpg, result.json, judges_raw.json, feedback.json
+backend/tests/                pytest (bảng ca decision_engine, service, API, năm tình huống tầng model)
+frontend/src/                 một trang React: tải lên, quyết định, cổng, điểm, lỗi + khung bằng chứng
+```
+
+## Các điểm demo tự quyết định (đặc tả v1.1 chưa quy định)
+
+Đặc tả v1.1 (`docs/spec/`) không quy định chi tiết các điểm dưới đây. Chủ dự án đã duyệt cách làm này (23/12/2026); mỗi điểm nằm ở một chỗ dễ sửa:
+
+1. **Sáu nhóm C01–C06 theo v1.1 mục 3.1**: C01 nhận diện thương hiệu, C02 độ chính xác sản phẩm, C03 chất lượng hình ảnh, C04 nội dung và thông điệp, C05 nhất quán thời gian và chuyển động, C06 hiệu quả truyền thông (chỉ tư vấn: không có sàn, không gây NOT READY, chỉ góp 10% điểm xếp hạng).
+2. **Phản hồi theo v1.1 mục 7.3** (`services/feedback_engine.py`): `decision` dạng `NOT_READY`, `eval_version`, `agent_version` (lấy từ trường `agent_version` của brief nếu có), mỗi lỗi có `root_cause_hypothesis` (“chưa chẩn đoán”), `trace_ref` (null), `suggested_action`, `verification`. Mức độ lỗi: `critical` / `major` / `minor`.
+3. **G5–G7 là cổng bắt buộc khi tầng model chạy thật** (`required_gates.when_judges_real`), để video có logo/sản phẩm sai mà hai model đồng ý không thể ra READY. Bỏ khỏi YAML nếu không muốn bắt buộc.
+4. **Điểm mẫu không tham gia quy tắc quyết định**: ở chế độ mẫu, chỉ C05 từ đo chuyển động (thật) được dùng; điểm mẫu chỉ để hiển thị và được đánh dấu “MẪU”.
+5. **Đo chuyển động**: “chuyển cảnh” mà nội dung trở lại như cũ ngay sau đó (chớp sáng) không được loại trừ, vì PySceneDetect hay nhận nhầm chớp sáng là chuyển cảnh. Một sự kiện “nhẹ” là lệch dưới 2 lần ngưỡng; một sự kiện nặng cho 3 điểm.
+6. **G2 khi brief thiếu `min_resolution`**: phần đó `not_measured`, cổng vẫn `pass` nếu tỉ lệ và độ dài đạt (ghi chú trong kết quả). Brief thiếu sai số độ dài thì dùng `default_duration_tolerance_seconds`.
+7. **Model chấm**: Claude mặc định `claude-opus-5-5`, effort `medium`, có bật fallback phía máy chủ khi bị từ chối vì chính sách an toàn; đổi bằng `ANTHROPIC_MODEL`. OpenAI phải tự đặt `OPENAI_MODEL`. Các lần chạy bộ ZYVO dùng `claude-sonnet-5-5` và `gpt-5.4-mini` để giảm chi phí.
+
+**G3 so khớp từng ký tự (v1.1 mục 3.2)**, có chống nhiễu OCR:
+- Chữ OCR chuẩn hóa NFC rồi phải trùng hẳn một mục duyệt, hoặc một dãy từ trọn của mục đó. Sai một chữ cái, một dấu thanh hay chữ hoa/thường (`ocr_case_sensitive`) là lỗi.
+- Không tính dấu cách và dấu chấm thừa ở hai đầu dòng (`ocr_ignore_spaces`), vì OCR hay đọc sai các ký tự này.
+- Một lỗi chỉ là `fail` khi đọc chắc (`ocr_low_confidence`) ở ít nhất `ocr_confirm_frames` khung, và cùng dòng đó không được đọc đúng ở nhiều khung hơn. Ngược lại là `uncertain` (REVIEW). Các lần đọc ra mảnh khác nhau của cùng một dòng được gộp lại.
+
+Cài Tesseract trên Windows: `winget install UB-Mannheim.TesseractOCR`, rồi chép `vie.traineddata` (từ github.com/tesseract-ocr/tessdata) vào `C:\Program Files\Tesseract-OCR\tessdata`. Backend tự tìm `tesseract.exe` ở chỗ cài mặc định; nơi khác thì đặt `TESSERACT_CMD` trong `.env`.
+
+## Đặc tả
+
+[Hệ thống đánh giá video quảng bá thương hiệu do AI tạo (v1.1)](<docs/spec/Hệ thống đánh giá video quảng bá thương hiệu do AI tạo (v1.1).md>): đặc tả mà demo này hiện thực.
+
+## Kết quả kiểm thử trên video thật (bộ ZYVO, 23/12/2026)
+
+Bộ `dataset/zyvo_test_pack/` gồm 11 video 9:16 dài 4 giây của thương hiệu giả định ZYVO, ảnh master là `dataset/references/zyvo_master.png`:
+- 8 video lỗi kỹ thuật do FFmpeg tạo từ một video gốc (`defects/`, cách tạo trong `make_defect_videos.sh`): chữ sai, câu quảng cáo bị cấm, đóng băng, giật, sai tỉ lệ, sai độ dài.
+- 3 video lỗi do công cụ AI (Dream) tạo ra (`dream/`): sai logo "ZIVO", lon bị méo, mặt người hơi lệch.
+
+| Lần chạy | Cấu hình | Khớp nhãn người |
+|---|---|---|
+| `zyvo_run1` | 1 model chấm (GPT-5.4-mini; Claude lỗi do hết credit), không ảnh master | 10/11 |
+| `zyvo_run2` | 2 model (Claude Sonnet 5.5 + GPT-5.4-mini), không ảnh master | 10/11 |
+| `zyvo_run3_with_reference` | 2 model, có ảnh master | **11/11** |
+
+- Không có ảnh master thì G6 luôn `uncertain`, nên không video nào ra READY được, và video lon méo chỉ ra REVIEW.
+- Ở run 3, Claude phát hiện chính video gốc cũng có họa tiết lon khác ảnh master (hai dải cam thay vì một). GPT-mini không thấy, hệ thống ghi nhận bất đồng và giữ REVIEW.
+
+Chạy lại: `cd backend && python scripts/run_zyvo_pack.py` (thêm `--mock` để không gọi API, `--no-reference` để bỏ ảnh master). Kết quả lưu vào `ai_video_benchmark/results/`.
+
+`ai_video_benchmark/` còn có danh mục 20 video quảng cáo AI công khai (chỉ lưu URL, chưa có quyền dùng file), nhãn người vòng 1 và bộ prompt tạo video thử.
+
+## Giới hạn đã biết
+
+- Nhãn người mới có cho 11 video ZYVO và 20 video benchmark (một người chấm); chưa đo Precision/Escape Rate trên tập lớn; ngưỡng chưa hiệu chỉnh (cần ít nhất 10 video thật cho `flicker_k`, `jump_k`).
+- Bộ ZYVO nhỏ và lỗi phần lớn được tạo có chủ đích (8/11 cắt từ cùng một video gốc), nên dễ bắt hơn lỗi tự nhiên.
+- Mỗi video chấm một lần; kết quả model có nhiễu, chưa đo độ lặp lại.
+- Model nhìn tối đa 8 khung nên có thể bỏ sót lỗi ngắn giữa hai khung.
+- OCR tiếng Việt kém với chữ nghệ thuật, chữ nhỏ, nền phức tạp. OCR đọc nhầm nhất quán qua nhiều khung thì vẫn có thể chặn oan (ngưỡng OCR chưa hiệu chỉnh trên chữ thật).
+- Đánh giá chạy đồng bộ, hợp với video vài giây đến vài chục giây.
+- Chưa đo chi phí gọi model (tối đa 8 ảnh × 2 model mỗi video).

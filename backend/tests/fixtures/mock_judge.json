@@ -1,0 +1,10 @@
+{
+  "_note": "ĐIỂM MẪU CỐ ĐỊNH — không phải kết quả chấm thật. Chỉ nạp khi chế độ mẫu bật (không có khóa API hoặc JUDGE_MOCK=true).",
+  "scores": {"C01": 4, "C02": 4, "C03": 4, "C04": 4, "C05": 4, "C06": 4},
+  "gates": {
+    "G5": {"status": "not_measured", "evidence_frame": null},
+    "G6": {"status": "not_measured", "evidence_frame": null},
+    "G7": {"status": "not_measured", "evidence_frame": null}
+  },
+  "issues": []
+}

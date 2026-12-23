@@ -1,0 +1,245 @@
+{
+ "video_id": "v_20261223_151310_5900a2",
+ "decision": "NOT READY",
+ "decision_reason": "G2 fail: tỉ lệ 1:1 khác brief 9:16 (lệch 77.8%); độ phân giải 720x720 thấp hơn 720x1280",
+ "gates": [
+  {
+   "id": "G1",
+   "status": "pass",
+   "measured": {
+    "has_video": true,
+    "has_audio": false,
+    "codec": "h264",
+    "duration": 4.0
+   },
+   "required": true
+  },
+  {
+   "id": "G2",
+   "status": "fail",
+   "measured": {
+    "ratio": "1:1",
+    "duration": 4.0,
+    "resolution": [
+     720,
+     720
+    ],
+    "rotation": 0,
+    "duration_tolerance_default": 0.5,
+    "parts": {
+     "ratio": "fail",
+     "duration": "pass",
+     "resolution": "fail"
+    }
+   },
+   "note": "tỉ lệ 1:1 khác brief 9:16 (lệch 77.8%); độ phân giải 720x720 thấp hơn 720x1280",
+   "required": true
+  },
+  {
+   "id": "G3",
+   "status": "not_measured",
+   "note": "brief không có approved_text",
+   "required": false
+  },
+  {
+   "id": "G4",
+   "status": "pass",
+   "measured": {
+    "terms": 8,
+    "hits": 0
+   },
+   "required": true
+  },
+  {
+   "id": "G5",
+   "status": "pass",
+   "by_judge": {
+    "claude": "pass",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_01967.jpg",
+   "required": true
+  },
+  {
+   "id": "G6",
+   "status": "pass",
+   "by_judge": {
+    "claude": "pass",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_01967.jpg",
+   "required": true
+  },
+  {
+   "id": "G7",
+   "status": "pass",
+   "by_judge": {
+    "claude": "pass",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_01967.jpg",
+   "required": true
+  }
+ ],
+ "scores": {
+  "C01": 4.0,
+  "C02": 3.5,
+  "C03": 4.0,
+  "C04": 3.5,
+  "C05": 4.0,
+  "C06": 4.0
+ },
+ "score_sources": {
+  "C01": "judges",
+  "C02": "judges",
+  "C03": "judges",
+  "C04": "judges",
+  "C05": "judges",
+  "C06": "judges"
+ },
+ "rank_score": 76.5,
+ "rank_score_uses_mock": false,
+ "issues": [
+  {
+   "category": "technical",
+   "criterion": null,
+   "gate": "G2",
+   "severity": "critical",
+   "timestamp": null,
+   "evidence": null,
+   "description": "tỉ lệ 1:1 khác brief 9:16 (lệch 77.8%); độ phân giải 720x720 thấp hơn 720x1280",
+   "source": "ffprobe"
+  },
+  {
+   "category": "product_accuracy",
+   "criterion": "C02",
+   "severity": "major",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Lon trong video ngắn và mập hơn hẳn lon cao, thon (slim can) ở ảnh master. Họa tiết sọc cam cũng khác: sọc cam rộng nhiều đoạn gấp khúc, thiếu các vạch xanh mảnh song song như ảnh master. Cốt lõi nhận diện (tên ZYVO, màu đen-cam-xanh, nhãn) vẫn giữ nên chưa đến mức sai thiết kế.",
+   "source": "claude"
+  },
+  {
+   "category": "content_message",
+   "criterion": "C04",
+   "severity": "minor",
+   "timestamp": "00:04.0",
+   "evidence": "frames/f_03967.jpg",
+   "description": "Brief không có thông điệp hay chữ duyệt sẵn. Video chỉ là cảnh quay sản phẩm, không có lời kêu gọi hành động hay thông điệp rõ, và cuối video cận quá sát nên bị cắt mất đỉnh và đáy lon.",
+   "source": "claude"
+  },
+  {
+   "category": "product_accuracy",
+   "criterion": "C02",
+   "severity": "minor",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Lon và nhãn nhìn khá đúng, nhưng tỉ lệ chữ và bố cục nhãn chưa khớp hoàn toàn ảnh master.",
+   "source": "openai"
+  },
+  {
+   "category": "visual_quality",
+   "criterion": "C03",
+   "severity": "minor",
+   "timestamp": "00:04.0",
+   "evidence": "frames/f_03967.jpg",
+   "description": "Hình ảnh có độ sắc nét tốt nhưng phần phản sáng và giọt nước hơi nặng tay, cảm giác dựng AI rõ hơn.",
+   "source": "openai"
+  },
+  {
+   "category": "motion",
+   "criterion": "C05",
+   "severity": "minor",
+   "timestamp": "00:02.5",
+   "evidence": "frames/f_02467.jpg",
+   "description": "Qua các khung liên tiếp, kích thước và góc nhìn lon thay đổi nhẹ, nhưng vẫn nhất quán và không méo nghiêm trọng.",
+   "source": "openai"
+  },
+  {
+   "category": "content_message",
+   "criterion": "C04",
+   "severity": "minor",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Video tập trung sản phẩm tốt nhưng không có thông điệp hay CTA rõ ràng vì brief không cung cấp nội dung này.",
+   "source": "openai"
+  }
+ ],
+ "confidence": 0.9,
+ "disagreements": [],
+ "layers": {
+  "gates": "real",
+  "ocr": "real",
+  "motion": "real",
+  "judges": "real"
+ },
+ "motion": {
+  "events": [],
+  "score": 5,
+  "metrics": {
+   "n_frames": 32,
+   "sample_fps": 8.0,
+   "scene_cuts": [],
+   "transient_cuts_ignored": [],
+   "brightness_mad": 1.301,
+   "flicker_threshold": 7.804,
+   "diff_median": 6.755,
+   "diff_mad": 3.28,
+   "jump_threshold": 26.433,
+   "whole_video_static": false
+  }
+ },
+ "frames": {
+  "judge": [
+   "f_00000.jpg",
+   "f_00500.jpg",
+   "f_01000.jpg",
+   "f_01967.jpg",
+   "f_02467.jpg",
+   "f_02967.jpg",
+   "f_03467.jpg",
+   "f_03967.jpg"
+  ],
+  "scene_boundaries": []
+ },
+ "video_meta": {
+  "has_video": true,
+  "has_audio": false,
+  "duration": 4.0,
+  "width": 720,
+  "height": 720,
+  "rotation": 0,
+  "fps": 30.0,
+  "codec": "h264",
+  "format": "mov,mp4,m4a,3gp,3g2,mj2"
+ },
+ "meta": {
+  "rubric_version": "v1.1",
+  "agent_version": "dream-v1",
+  "prompt_version": "judge_v1",
+  "judge_models": {
+   "claude": "claude-sonnet-5-5",
+   "openai": "gpt-5.4-mini-2026-03-17"
+  },
+  "judge_errors": {},
+  "judge_dropped": {},
+  "mock_reason": null,
+  "thresholds_version": "2026-12-23",
+  "required_gates": [
+   "G1",
+   "G2",
+   "G4",
+   "G5",
+   "G6",
+   "G7"
+  ],
+  "pipeline_errors": [],
+  "tesseract": {
+   "available": true,
+   "vie": true,
+   "version": "5.4.0.20240606",
+   "note": null
+  },
+  "elapsed_seconds": 27.58
+ }
+}

@@ -1,0 +1,59 @@
+# Ngưỡng khởi đầu — CHƯA hiệu chỉnh trên dữ liệu người (đặc tả v1.1 mục 6.3).
+# Không coi đây là số đã kiểm chứng. Đổi version khi sửa bất kỳ giá trị nào.
+version: "2026-12-23"
+
+floors:            # Sàn để READY
+  C01: 4
+  C02: 4
+  C03: 3
+  C04: 3
+  C05: 4
+
+not_ready_max:     # Chạm (<=) là NOT READY
+  C01: 2
+  C02: 2
+  C05: 2
+  C03: 1
+  C04: 1
+
+weights:           # Trọng số điểm xếp hạng C01..C06 (đặc tả v1.1 mục 3.1)
+  C01: 0.20
+  C02: 0.20
+  C03: 0.15
+  C04: 0.15
+  C05: 0.20
+  C06: 0.10
+
+rank_min_ready: 70
+confidence_min_ready: 0.7
+max_judge_gap: 1
+
+ratio_tolerance: 0.01
+default_duration_tolerance_seconds: 0.5   # dùng khi brief không ghi sai số
+ocr_candidate_min: 0.6        # chỉ để đoán chữ OCR định viết mục duyệt nào (ghi vào mô tả); G3 vẫn so khớp TỪNG KÝ TỰ
+ocr_case_sensitive: true     # v1.1 mục 8.3: kiểm cả dấu thanh, dấu mũ, chữ hoa
+ocr_ignore_spaces: true      # OCR hay nuốt/thêm dấu cách: không tính dấu cách là lỗi chính tả (vẫn đòi trọn từ)
+ocr_confirm_frames: 2        # chữ sai phải đọc chắc ở >= số khung này mới là fail; ít hơn -> uncertain (REVIEW)
+ocr_low_confidence: 60       # độ chắc OCR (0-100) dưới mức này thì chữ lệch -> uncertain thay vì fail
+ocr_min_text_len: 3          # đoạn chữ ngắn hơn coi là nhiễu
+ocr_interval_seconds: 0.5
+ocr_frames_max: 24
+
+# Đo chuyển động
+motion_sample_fps: 8
+flicker_k: 6
+jump_k: 6
+flicker_min_abs: 4.0         # độ lệch sáng tuyệt đối tối thiểu (0-255) để tránh báo nhiễu trên video rất phẳng
+jump_min_abs: 8.0            # khác biệt khung tuyệt đối tối thiểu (0-255)
+mad_floor: 0.5
+frozen_eps: 0.25             # khác biệt trung bình dưới mức này coi là "không đổi"
+frozen_min_seconds: 0.5
+frozen_long_seconds: 1.0     # đứng hình từ mức này trở lên -> C05 = 1
+scene_exclusion_seconds: 0.2 # bỏ qua sự kiện quanh chuyển cảnh đã phát hiện
+
+judge_frames_max: 8
+
+required_gates:
+  always: [G1, G2]
+  when_data: [G3, G4]        # bắt buộc khi có dữ liệu để kiểm (approved_text / danh sách từ cấm)
+  when_judges_real: [G5, G6, G7]   # lựa chọn của demo: bắt buộc khi tầng model chạy thật

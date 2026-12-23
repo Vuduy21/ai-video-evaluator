@@ -1,0 +1,196 @@
+{
+ "video_id": "v_20261223_145153_e35064",
+ "decision": "REVIEW",
+ "decision_reason": "G6 uncertain; chỉ có 1 model chấm thật (cần 2)",
+ "gates": [
+  {
+   "id": "G1",
+   "status": "pass",
+   "measured": {
+    "has_video": true,
+    "has_audio": false,
+    "codec": "h264",
+    "duration": 4.0
+   },
+   "required": true
+  },
+  {
+   "id": "G2",
+   "status": "pass",
+   "measured": {
+    "ratio": "9:16",
+    "duration": 4.0,
+    "resolution": [
+     720,
+     1280
+    ],
+    "rotation": 0,
+    "duration_tolerance_default": 0.5,
+    "parts": {
+     "ratio": "pass",
+     "duration": "pass",
+     "resolution": "pass"
+    }
+   },
+   "required": true
+  },
+  {
+   "id": "G3",
+   "status": "not_measured",
+   "note": "brief không có approved_text",
+   "required": false
+  },
+  {
+   "id": "G4",
+   "status": "pass",
+   "measured": {
+    "terms": 8,
+    "hits": 0
+   },
+   "required": true
+  },
+  {
+   "id": "G5",
+   "status": "pass",
+   "by_judge": {
+    "openai": "pass"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "required": true
+  },
+  {
+   "id": "G6",
+   "status": "uncertain",
+   "by_judge": {
+    "openai": "uncertain"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "required": true
+  },
+  {
+   "id": "G7",
+   "status": "pass",
+   "by_judge": {
+    "openai": "pass"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "required": true
+  }
+ ],
+ "scores": {
+  "C01": 5.0,
+  "C02": 3.0,
+  "C03": 5.0,
+  "C04": 4.0,
+  "C05": 4.0,
+  "C06": 4.0
+ },
+ "score_sources": {
+  "C01": "judges",
+  "C02": "judges",
+  "C03": "judges",
+  "C04": "judges",
+  "C05": "judges",
+  "C06": "judges"
+ },
+ "rank_score": 83.0,
+ "rank_score_uses_mock": false,
+ "issues": [
+  {
+   "category": "product_accuracy",
+   "criterion": "C02",
+   "severity": "major",
+   "timestamp": "00:03.0",
+   "evidence": "frames/f_02967.jpg",
+   "description": "Lon hơi méo và phình không đều ở phần thân so với hình dáng lon chuẩn, làm cảm giác sản phẩm chưa thật ổn định.",
+   "source": "openai"
+  },
+  {
+   "category": "content_message",
+   "criterion": "C04",
+   "severity": "minor",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Video chỉ tập trung vào sản phẩm, không có thông điệp phụ hay CTA; với brief không có message thì vẫn dùng được nhưng khá đơn giản.",
+   "source": "openai"
+  }
+ ],
+ "confidence": 0.5,
+ "disagreements": [],
+ "layers": {
+  "gates": "real",
+  "ocr": "real",
+  "motion": "real",
+  "judges": "real"
+ },
+ "motion": {
+  "events": [],
+  "score": 5,
+  "metrics": {
+   "n_frames": 32,
+   "sample_fps": 8.0,
+   "scene_cuts": [],
+   "transient_cuts_ignored": [],
+   "brightness_mad": 0.648,
+   "flicker_threshold": 4.0,
+   "diff_median": 2.843,
+   "diff_mad": 0.5,
+   "jump_threshold": 8.0,
+   "whole_video_static": false
+  }
+ },
+ "frames": {
+  "judge": [
+   "f_00000.jpg",
+   "f_00500.jpg",
+   "f_01000.jpg",
+   "f_01967.jpg",
+   "f_02467.jpg",
+   "f_02967.jpg",
+   "f_03467.jpg",
+   "f_03967.jpg"
+  ],
+  "scene_boundaries": []
+ },
+ "video_meta": {
+  "has_video": true,
+  "has_audio": false,
+  "duration": 4.0,
+  "width": 720,
+  "height": 1280,
+  "rotation": 0,
+  "fps": 30.0,
+  "codec": "h264",
+  "format": "mov,mp4,m4a,3gp,3g2,mj2"
+ },
+ "meta": {
+  "rubric_version": "v1.1",
+  "agent_version": "dream-v1",
+  "prompt_version": "judge_v1",
+  "judge_models": {
+   "openai": "gpt-5.4-mini-2026-03-17"
+  },
+  "judge_errors": {
+   "claude": "Claude: lỗi API 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiJJ1oNrqCfVU7M4hWekb, path: /v1/messages, type: invali"
+  },
+  "judge_dropped": {},
+  "mock_reason": null,
+  "thresholds_version": "2026-12-23",
+  "required_gates": [
+   "G1",
+   "G2",
+   "G4",
+   "G5",
+   "G6",
+   "G7"
+  ],
+  "pipeline_errors": [],
+  "tesseract": {
+   "available": true,
+   "vie": true,
+   "version": "5.4.0.20240606",
+   "note": null
+  },
+  "elapsed_seconds": 15.83
+ }
+}

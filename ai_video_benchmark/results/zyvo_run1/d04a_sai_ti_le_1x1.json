@@ -1,0 +1,260 @@
+{
+ "video_id": "v_20261223_145039_9ea818",
+ "decision": "NOT READY",
+ "decision_reason": "G2 fail: tỉ lệ 1:1 khác brief 9:16 (lệch 77.8%); độ phân giải 720x720 thấp hơn 720x1280",
+ "gates": [
+  {
+   "id": "G1",
+   "status": "pass",
+   "measured": {
+    "has_video": true,
+    "has_audio": false,
+    "codec": "h264",
+    "duration": 4.0
+   },
+   "required": true
+  },
+  {
+   "id": "G2",
+   "status": "fail",
+   "measured": {
+    "ratio": "1:1",
+    "duration": 4.0,
+    "resolution": [
+     720,
+     720
+    ],
+    "rotation": 0,
+    "duration_tolerance_default": 0.5,
+    "parts": {
+     "ratio": "fail",
+     "duration": "pass",
+     "resolution": "fail"
+    }
+   },
+   "note": "tỉ lệ 1:1 khác brief 9:16 (lệch 77.8%); độ phân giải 720x720 thấp hơn 720x1280",
+   "required": true
+  },
+  {
+   "id": "G3",
+   "status": "uncertain",
+   "measured": {
+    "lines_checked": 4,
+    "mismatches": 4
+   },
+   "required": true
+  },
+  {
+   "id": "G4",
+   "status": "pass",
+   "measured": {
+    "terms": 8,
+    "hits": 0
+   },
+   "required": true
+  },
+  {
+   "id": "G5",
+   "status": "pass",
+   "by_judge": {
+    "openai": "pass"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "required": true
+  },
+  {
+   "id": "G6",
+   "status": "uncertain",
+   "by_judge": {
+    "openai": "uncertain"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "required": true
+  },
+  {
+   "id": "G7",
+   "status": "pass",
+   "by_judge": {
+    "openai": "pass"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "required": true
+  }
+ ],
+ "scores": {
+  "C01": 3.0,
+  "C02": 5.0,
+  "C03": 4.0,
+  "C04": 4.0,
+  "C05": 4.0,
+  "C06": 4.0
+ },
+ "score_sources": {
+  "C01": "judges",
+  "C02": "judges",
+  "C03": "judges",
+  "C04": "judges",
+  "C05": "judges",
+  "C06": "judges"
+ },
+ "rank_score": 80.0,
+ "rank_score_uses_mock": false,
+ "issues": [
+  {
+   "category": "technical",
+   "criterion": null,
+   "gate": "G2",
+   "severity": "critical",
+   "timestamp": null,
+   "evidence": null,
+   "description": "tỉ lệ 1:1 khác brief 9:16 (lệch 77.8%); độ phân giải 720x720 thấp hơn 720x1280",
+   "source": "ffprobe"
+  },
+  {
+   "category": "on_screen_text",
+   "criterion": "C04",
+   "gate": "G3",
+   "severity": "major",
+   "timestamp": "00:00.5",
+   "evidence": "frames/f_00500.jpg",
+   "description": "Chữ trên hình 'GY DFINE' không có trong nội dung được duyệt (thấy ở 1 khung, OCR conf cao nhất 22; chưa đủ để kết luận, cần người xem)",
+   "source": "ocr"
+  },
+  {
+   "category": "on_screen_text",
+   "criterion": "C04",
+   "gate": "G3",
+   "severity": "major",
+   "timestamp": "00:00.5",
+   "evidence": "frames/f_00500.jpg",
+   "description": "Chữ trên hình ':D ERUIT' không có trong nội dung được duyệt (thấy ở 1 khung, OCR conf cao nhất 18; chưa đủ để kết luận, cần người xem)",
+   "source": "ocr"
+  },
+  {
+   "category": "on_screen_text",
+   "criterion": "C04",
+   "gate": "G3",
+   "severity": "major",
+   "timestamp": "00:00.5",
+   "evidence": "frames/f_00500.jpg",
+   "description": "Chữ trên hình 'NEF'' không có trong nội dung được duyệt (thấy ở 1 khung, OCR conf cao nhất 37; chưa đủ để kết luận, cần người xem)",
+   "source": "ocr"
+  },
+  {
+   "category": "on_screen_text",
+   "criterion": "C04",
+   "gate": "G3",
+   "severity": "major",
+   "timestamp": "00:00.5",
+   "evidence": "frames/f_00500.jpg",
+   "description": "Chữ trên hình 'MIXE!' không có trong nội dung được duyệt (thấy ở 1 khung, OCR conf cao nhất 72; chưa đủ để kết luận, cần người xem)",
+   "source": "ocr"
+  },
+  {
+   "category": "brand_identity",
+   "criterion": "C01",
+   "severity": "minor",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Logo ZYVO nhìn đúng nhưng tổng thể nhãn hơi biến dạng theo góc cong của lon, độ đồng nhất chữ chưa thật sắc nét.",
+   "source": "openai"
+  },
+  {
+   "category": "visual_quality",
+   "criterion": "C03",
+   "severity": "minor",
+   "timestamp": "00:03.5",
+   "evidence": "frames/f_03467.jpg",
+   "description": "Một số chi tiết chữ và bề mặt lon hơi mềm/nhòe nhẹ do hiệu ứng AI và ánh phản quang mạnh.",
+   "source": "openai"
+  },
+  {
+   "category": "content_message",
+   "criterion": "C04",
+   "severity": "minor",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Có hiển thị tên sản phẩm và tagline phù hợp, nhưng không thấy thông điệp/CTA bổ sung nếu cần cho quảng bá mạng xã hội.",
+   "source": "openai"
+  }
+ ],
+ "confidence": 0.5,
+ "disagreements": [],
+ "layers": {
+  "gates": "real",
+  "ocr": "real",
+  "motion": "real",
+  "judges": "real"
+ },
+ "motion": {
+  "events": [],
+  "score": 5,
+  "metrics": {
+   "n_frames": 32,
+   "sample_fps": 8.0,
+   "scene_cuts": [],
+   "transient_cuts_ignored": [],
+   "brightness_mad": 1.301,
+   "flicker_threshold": 7.804,
+   "diff_median": 6.755,
+   "diff_mad": 3.28,
+   "jump_threshold": 26.433,
+   "whole_video_static": false
+  }
+ },
+ "frames": {
+  "judge": [
+   "f_00000.jpg",
+   "f_00500.jpg",
+   "f_01000.jpg",
+   "f_01967.jpg",
+   "f_02467.jpg",
+   "f_02967.jpg",
+   "f_03467.jpg",
+   "f_03967.jpg"
+  ],
+  "scene_boundaries": []
+ },
+ "video_meta": {
+  "has_video": true,
+  "has_audio": false,
+  "duration": 4.0,
+  "width": 720,
+  "height": 720,
+  "rotation": 0,
+  "fps": 30.0,
+  "codec": "h264",
+  "format": "mov,mp4,m4a,3gp,3g2,mj2"
+ },
+ "meta": {
+  "rubric_version": "v1.1",
+  "agent_version": "dream-v1",
+  "prompt_version": "judge_v1",
+  "judge_models": {
+   "openai": "gpt-5.4-mini-2026-03-17"
+  },
+  "judge_errors": {
+   "claude": "Claude: lỗi API 400: 400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011CiJHvGrBEoCC215qu7WFB, path: /v1/messages, type: invali"
+  },
+  "judge_dropped": {},
+  "mock_reason": null,
+  "thresholds_version": "2026-12-23",
+  "required_gates": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G6",
+   "G7"
+  ],
+  "pipeline_errors": [],
+  "tesseract": {
+   "available": true,
+   "vie": true,
+   "version": "5.4.0.20240606",
+   "note": null
+  },
+  "elapsed_seconds": 12.93
+ }
+}

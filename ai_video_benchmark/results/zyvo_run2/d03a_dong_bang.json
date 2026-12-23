@@ -1,0 +1,300 @@
+{
+ "video_id": "v_20261223_145930_ea60cc",
+ "decision": "NOT READY",
+ "decision_reason": "C05=1 <= 2",
+ "gates": [
+  {
+   "id": "G1",
+   "status": "pass",
+   "measured": {
+    "has_video": true,
+    "has_audio": false,
+    "codec": "h264",
+    "duration": 4.0
+   },
+   "required": true
+  },
+  {
+   "id": "G2",
+   "status": "pass",
+   "measured": {
+    "ratio": "9:16",
+    "duration": 4.0,
+    "resolution": [
+     720,
+     1280
+    ],
+    "rotation": 0,
+    "duration_tolerance_default": 0.5,
+    "parts": {
+     "ratio": "pass",
+     "duration": "pass",
+     "resolution": "pass"
+    }
+   },
+   "required": true
+  },
+  {
+   "id": "G3",
+   "status": "pass",
+   "measured": {
+    "lines_checked": 0,
+    "mismatches": 0
+   },
+   "required": true
+  },
+  {
+   "id": "G4",
+   "status": "pass",
+   "measured": {
+    "terms": 8,
+    "hits": 0
+   },
+   "required": true
+  },
+  {
+   "id": "G5",
+   "status": "pass",
+   "by_judge": {
+    "claude": "pass",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "required": true
+  },
+  {
+   "id": "G6",
+   "status": "uncertain",
+   "by_judge": {
+    "claude": "uncertain",
+    "openai": "uncertain"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "required": true
+  },
+  {
+   "id": "G7",
+   "status": "uncertain",
+   "by_judge": {
+    "claude": "uncertain",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "note": "hai model không đồng ý",
+   "required": true
+  }
+ ],
+ "scores": {
+  "C01": 4.5,
+  "C02": 4.0,
+  "C03": 4.5,
+  "C04": 3.0,
+  "C05": 1,
+  "C06": 4.0
+ },
+ "score_sources": {
+  "C01": "judges",
+  "C02": "judges",
+  "C03": "judges",
+  "C04": "judges",
+  "C05": "motion",
+  "C06": "judges"
+ },
+ "rank_score": 68.5,
+ "rank_score_uses_mock": false,
+ "issues": [
+  {
+   "category": "motion",
+   "criterion": "C05",
+   "severity": "critical",
+   "timestamp": "00:02.1",
+   "evidence": "frames/f_02080.jpg",
+   "description": "Đứng hình 1.84 giây",
+   "source": "motion"
+  },
+  {
+   "category": "motion",
+   "criterion": "C05",
+   "severity": "minor",
+   "timestamp": "00:03.5",
+   "evidence": "frames/f_03520.jpg",
+   "description": "Nhảy hình bất thường giữa hai khung (khác biệt 16.8, ngưỡng 16.0)",
+   "source": "motion"
+  },
+  {
+   "category": "motion",
+   "criterion": "C05",
+   "severity": "minor",
+   "timestamp": "00:03.8",
+   "evidence": "frames/f_03760.jpg",
+   "description": "Nhảy hình bất thường giữa hai khung (khác biệt 16.7, ngưỡng 16.0)",
+   "source": "motion"
+  },
+  {
+   "category": "content_message",
+   "criterion": "C04",
+   "severity": "major",
+   "timestamp": "00:04.0",
+   "evidence": "frames/f_03960.jpg",
+   "description": "Brief yêu cầu dòng chữ được duyệt 'ZYVO - Tiếp năng lượng mỗi ngày' nhưng không khung nào có câu này; video chỉ có nhãn trên lon, không có slogan hay lời kêu gọi hành động.",
+   "source": "claude"
+  },
+  {
+   "category": "on_screen_text",
+   "criterion": "C04",
+   "severity": "minor",
+   "timestamp": "00:03.5",
+   "evidence": "frames/f_03520.jpg",
+   "description": "Cảnh cuối cận cảnh cắt mất phần đầu và đáy lon, kết thúc không có khung chốt thương hiệu hay thông điệp.",
+   "source": "claude"
+  },
+  {
+   "category": "brand_identity",
+   "criterion": "C01",
+   "severity": "minor",
+   "timestamp": "00:03.1",
+   "evidence": "frames/f_03120.jpg",
+   "description": "Vệt sáng cam cắt ngang logo ZYVO làm chữ hơi bị che nhẹ và biến đổi ánh sáng, nhưng logo vẫn đọc được.",
+   "source": "claude"
+  },
+  {
+   "category": "visual_quality",
+   "criterion": "C03",
+   "severity": "minor",
+   "timestamp": "00:04.0",
+   "evidence": "frames/f_03960.jpg",
+   "description": "Cận cảnh cuối hơi mềm, giọt nước và các họa tiết xanh có chút méo nhẹ do AI; nền phản chiếu thiếu chi tiết.",
+   "source": "claude"
+  },
+  {
+   "category": "content_message",
+   "criterion": "C04",
+   "severity": "minor",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Không thấy dòng CTA/khẩu hiệu \"ZYVO - Tiếp năng lượng mỗi ngày\" trong các khung.",
+   "source": "openai"
+  }
+ ],
+ "confidence": 0.75,
+ "disagreements": [
+  {
+   "criterion": "C04",
+   "values": {
+    "claude": 2,
+    "openai": 4
+   }
+  }
+ ],
+ "layers": {
+  "gates": "real",
+  "ocr": "real",
+  "motion": "real",
+  "judges": "real"
+ },
+ "motion": {
+  "events": [
+   {
+    "type": "frozen",
+    "t_start": 1.16,
+    "t_end": 3.0,
+    "t_peak": 2.08,
+    "magnitude": 1.84,
+    "severity": "critical",
+    "description": "Đứng hình 1.84 giây",
+    "evidence": "frames/f_02080.jpg"
+   },
+   {
+    "type": "jump",
+    "t_start": 3.52,
+    "t_end": 3.52,
+    "t_peak": 3.52,
+    "magnitude": 16.78769874572754,
+    "severity": "minor",
+    "description": "Nhảy hình bất thường giữa hai khung (khác biệt 16.8, ngưỡng 16.0)",
+    "evidence": "frames/f_03520.jpg"
+   },
+   {
+    "type": "jump",
+    "t_start": 3.76,
+    "t_end": 3.76,
+    "t_peak": 3.76,
+    "magnitude": 16.66692352294922,
+    "severity": "minor",
+    "description": "Nhảy hình bất thường giữa hai khung (khác biệt 16.7, ngưỡng 16.0)",
+    "evidence": "frames/f_03760.jpg"
+   }
+  ],
+  "score": 1,
+  "metrics": {
+   "n_frames": 32,
+   "sample_fps": 8.0,
+   "scene_cuts": [
+    3.08
+   ],
+   "transient_cuts_ignored": [],
+   "brightness_mad": 4.988,
+   "flicker_threshold": 29.928,
+   "diff_median": 2.297,
+   "diff_mad": 2.29,
+   "jump_threshold": 16.039,
+   "whole_video_static": false
+  }
+ },
+ "frames": {
+  "judge": [
+   "f_00000.jpg",
+   "f_00760.jpg",
+   "f_01520.jpg",
+   "f_02280.jpg",
+   "f_02960.jpg",
+   "f_03120.jpg",
+   "f_03520.jpg",
+   "f_03960.jpg"
+  ],
+  "scene_boundaries": [
+   3.08
+  ]
+ },
+ "video_meta": {
+  "has_video": true,
+  "has_audio": false,
+  "duration": 4.0,
+  "width": 720,
+  "height": 1280,
+  "rotation": 0,
+  "fps": 25.0,
+  "codec": "h264",
+  "format": "mov,mp4,m4a,3gp,3g2,mj2"
+ },
+ "meta": {
+  "rubric_version": "v1.1",
+  "agent_version": "dream-v1",
+  "prompt_version": "judge_v1",
+  "judge_models": {
+   "claude": "claude-sonnet-5-5",
+   "openai": "gpt-5.4-mini-2026-03-17"
+  },
+  "judge_errors": {},
+  "judge_dropped": {},
+  "mock_reason": null,
+  "thresholds_version": "2026-12-23",
+  "required_gates": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G6",
+   "G7"
+  ],
+  "pipeline_errors": [],
+  "tesseract": {
+   "available": true,
+   "vie": true,
+   "version": "5.4.0.20240606",
+   "note": null
+  },
+  "elapsed_seconds": 22.45
+ }
+}

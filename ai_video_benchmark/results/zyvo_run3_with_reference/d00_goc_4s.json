@@ -1,0 +1,251 @@
+{
+ "video_id": "v_20261223_151006_59eb47",
+ "decision": "REVIEW",
+ "decision_reason": "C02: hai model lệch nhau {'claude': 3, 'openai': 5}",
+ "gates": [
+  {
+   "id": "G1",
+   "status": "pass",
+   "measured": {
+    "has_video": true,
+    "has_audio": false,
+    "codec": "h264",
+    "duration": 4.0
+   },
+   "required": true
+  },
+  {
+   "id": "G2",
+   "status": "pass",
+   "measured": {
+    "ratio": "9:16",
+    "duration": 4.0,
+    "resolution": [
+     720,
+     1280
+    ],
+    "rotation": 0,
+    "duration_tolerance_default": 0.5,
+    "parts": {
+     "ratio": "pass",
+     "duration": "pass",
+     "resolution": "pass"
+    }
+   },
+   "required": true
+  },
+  {
+   "id": "G3",
+   "status": "not_measured",
+   "note": "brief không có approved_text",
+   "required": false
+  },
+  {
+   "id": "G4",
+   "status": "pass",
+   "measured": {
+    "terms": 8,
+    "hits": 0
+   },
+   "required": true
+  },
+  {
+   "id": "G5",
+   "status": "pass",
+   "by_judge": {
+    "claude": "pass",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_01000.jpg",
+   "required": true
+  },
+  {
+   "id": "G6",
+   "status": "pass",
+   "by_judge": {
+    "claude": "pass",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_00500.jpg",
+   "required": true
+  },
+  {
+   "id": "G7",
+   "status": "pass",
+   "by_judge": {
+    "claude": "pass",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "required": true
+  }
+ ],
+ "scores": {
+  "C01": 4.0,
+  "C02": 4.0,
+  "C03": 4.0,
+  "C04": 4.0,
+  "C05": 4.0,
+  "C06": 4.0
+ },
+ "score_sources": {
+  "C01": "judges",
+  "C02": "judges",
+  "C03": "judges",
+  "C04": "judges",
+  "C05": "judges",
+  "C06": "judges"
+ },
+ "rank_score": 80.0,
+ "rank_score_uses_mock": false,
+ "issues": [
+  {
+   "category": "product_accuracy",
+   "criterion": "C02",
+   "severity": "major",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Họa tiết trên lon khác ảnh master: master có một dải cam chéo rộng liền mạch kèm các vạch xanh mảnh, còn trong video là hai dải cam tách rời cuộn theo hình xoắn, vạch xanh bố trí khác.",
+   "source": "claude"
+  },
+  {
+   "category": "product_accuracy",
+   "criterion": "C02",
+   "severity": "minor",
+   "timestamp": "00:00.5",
+   "evidence": "frames/f_00500.jpg",
+   "description": "Lon trong video trông thon và cao hơn, vị trí chữ ZYVO và chữ phụ khác master (chữ nằm trên dải đen giữa hai dải cam).",
+   "source": "claude"
+  },
+  {
+   "category": "motion",
+   "criterion": "C05",
+   "severity": "minor",
+   "timestamp": "00:03.0",
+   "evidence": "frames/f_02967.jpg",
+   "description": "Vệt sáng cam chạy chéo ngang qua chữ ZYVO và đường viền dải cam thay đổi giữa các khung, làm họa tiết hơi trôi.",
+   "source": "claude"
+  },
+  {
+   "category": "brand_identity",
+   "criterion": "C01",
+   "severity": "minor",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Logo ZYVO và bố cục nhãn nhìn đúng thương hiệu nhưng góc nhìn/biến dạng phối cảnh làm chữ và logo không sắc nét như ảnh master.",
+   "source": "openai"
+  },
+  {
+   "category": "visual_quality",
+   "criterion": "C03",
+   "severity": "minor",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Nhãn và viền lon có độ mềm/nhòe nhẹ do hiệu ứng chuyển động và ánh sáng mạnh, chưa thật sự sắc nét.",
+   "source": "openai"
+  },
+  {
+   "category": "content_message",
+   "criterion": "C04",
+   "severity": "minor",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Video tập trung thể hiện sản phẩm đẹp mắt nhưng không có thông điệp/CTA cụ thể vì brief không cung cấp nội dung quảng cáo.",
+   "source": "openai"
+  },
+  {
+   "category": "motion",
+   "criterion": "C05",
+   "severity": "minor",
+   "timestamp": "00:03.0",
+   "evidence": "frames/f_02967.jpg",
+   "description": "Kích thước lon và vị trí khung hình thay đổi khá nhiều giữa các khung, tạo cảm giác zoom/push-in rõ rệt nhưng vẫn nhất quán về thiết kế.",
+   "source": "openai"
+  }
+ ],
+ "confidence": 0.9,
+ "disagreements": [
+  {
+   "criterion": "C02",
+   "values": {
+    "claude": 3,
+    "openai": 5
+   }
+  }
+ ],
+ "layers": {
+  "gates": "real",
+  "ocr": "real",
+  "motion": "real",
+  "judges": "real"
+ },
+ "motion": {
+  "events": [],
+  "score": 5,
+  "metrics": {
+   "n_frames": 32,
+   "sample_fps": 8.0,
+   "scene_cuts": [],
+   "transient_cuts_ignored": [],
+   "brightness_mad": 1.296,
+   "flicker_threshold": 7.777,
+   "diff_median": 7.404,
+   "diff_mad": 3.45,
+   "jump_threshold": 28.102,
+   "whole_video_static": false
+  }
+ },
+ "frames": {
+  "judge": [
+   "f_00000.jpg",
+   "f_00500.jpg",
+   "f_01000.jpg",
+   "f_01967.jpg",
+   "f_02467.jpg",
+   "f_02967.jpg",
+   "f_03467.jpg",
+   "f_03967.jpg"
+  ],
+  "scene_boundaries": []
+ },
+ "video_meta": {
+  "has_video": true,
+  "has_audio": false,
+  "duration": 4.0,
+  "width": 720,
+  "height": 1280,
+  "rotation": 0,
+  "fps": 30.0,
+  "codec": "h264",
+  "format": "mov,mp4,m4a,3gp,3g2,mj2"
+ },
+ "meta": {
+  "rubric_version": "v1.1",
+  "agent_version": "dream-v1",
+  "prompt_version": "judge_v1",
+  "judge_models": {
+   "claude": "claude-sonnet-5-5",
+   "openai": "gpt-5.4-mini-2026-03-17"
+  },
+  "judge_errors": {},
+  "judge_dropped": {},
+  "mock_reason": null,
+  "thresholds_version": "2026-12-23",
+  "required_gates": [
+   "G1",
+   "G2",
+   "G4",
+   "G5",
+   "G6",
+   "G7"
+  ],
+  "pipeline_errors": [],
+  "tesseract": {
+   "available": true,
+   "vie": true,
+   "version": "5.4.0.20240606",
+   "note": null
+  },
+  "elapsed_seconds": 37.02
+ }
+}

@@ -1,0 +1,288 @@
+{
+ "video_id": "v_20261223_151442_8deb97",
+ "decision": "NOT READY",
+ "decision_reason": "G6 fail; C01=2 <= 2",
+ "gates": [
+  {
+   "id": "G1",
+   "status": "pass",
+   "measured": {
+    "has_video": true,
+    "has_audio": true,
+    "codec": "h264",
+    "duration": 4.0
+   },
+   "required": true
+  },
+  {
+   "id": "G2",
+   "status": "pass",
+   "measured": {
+    "ratio": "9:16",
+    "duration": 4.0,
+    "resolution": [
+     720,
+     1280
+    ],
+    "rotation": 0,
+    "duration_tolerance_default": 0.5,
+    "parts": {
+     "ratio": "pass",
+     "duration": "pass",
+     "resolution": "pass"
+    }
+   },
+   "required": true
+  },
+  {
+   "id": "G3",
+   "status": "not_measured",
+   "note": "brief không có approved_text",
+   "required": false
+  },
+  {
+   "id": "G4",
+   "status": "pass",
+   "measured": {
+    "terms": 8,
+    "hits": 0
+   },
+   "required": true
+  },
+  {
+   "id": "G5",
+   "status": "uncertain",
+   "by_judge": {
+    "claude": "fail",
+    "openai": "uncertain"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "note": "hai model không đồng ý",
+   "required": true
+  },
+  {
+   "id": "G6",
+   "status": "fail",
+   "by_judge": {
+    "claude": "fail",
+    "openai": "fail"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "required": true
+  },
+  {
+   "id": "G7",
+   "status": "pass",
+   "by_judge": {
+    "claude": "pass",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_01000.jpg",
+   "required": true
+  }
+ ],
+ "scores": {
+  "C01": 2.0,
+  "C02": 2.5,
+  "C03": 4.0,
+  "C04": 2.0,
+  "C05": 4.0,
+  "C06": 3.5
+ },
+ "score_sources": {
+  "C01": "judges",
+  "C02": "judges",
+  "C03": "judges",
+  "C04": "judges",
+  "C05": "judges",
+  "C06": "judges"
+ },
+ "rank_score": 59.0,
+ "rank_score_uses_mock": false,
+ "issues": [
+  {
+   "category": "brand_identity",
+   "criterion": "C01",
+   "severity": "critical",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Logo trên lon bị sai chữ thành \"ZIVO\" thay vì \"ZYVO\" (chữ Y bị thay bằng I) và xuất hiện nhất quán ở mọi khung.",
+   "source": "claude"
+  },
+  {
+   "category": "brand_identity",
+   "criterion": "C01",
+   "severity": "major",
+   "timestamp": "00:04.0",
+   "evidence": "frames/f_03967.jpg",
+   "description": "Chữ ZIVO ENERGY dùng font in nghiêng, đậm, khác kiểu chữ ZYVO trong ảnh master; cận cảnh càng làm lộ lỗi sai tên thương hiệu.",
+   "source": "claude"
+  },
+  {
+   "category": "product_accuracy",
+   "criterion": "C02",
+   "severity": "critical",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Thiết kế lon sai so với master: sọc cam thành hai dải chéo tách rời, thay vì một dải cam lớn chéo liền; đường neon xanh bố trí khác.",
+   "source": "claude"
+  },
+  {
+   "category": "product_accuracy",
+   "criterion": "C02",
+   "severity": "major",
+   "timestamp": "00:00.5",
+   "evidence": "frames/f_00500.jpg",
+   "description": "Thiếu dòng \"MIXED FRUIT\" mà brief yêu cầu; nhãn chỉ ghi \"ENERGY\" và bố cục chữ khác ảnh master.",
+   "source": "claude"
+  },
+  {
+   "category": "content_message",
+   "criterion": "C04",
+   "severity": "major",
+   "timestamp": "00:03.5",
+   "evidence": "frames/f_03467.jpg",
+   "description": "Nội dung chỉ là cảnh lon xoay/zoom, không có thông điệp hay lời kêu gọi hành động; sản phẩm hiển thị sai tên và sai biến thể (thiếu Mixed Fruit).",
+   "source": "claude"
+  },
+  {
+   "category": "visual_quality",
+   "criterion": "C03",
+   "severity": "minor",
+   "timestamp": "00:03.0",
+   "evidence": "frames/f_02967.jpg",
+   "description": "Vệt sáng neon cam cắt ngang lon và chữ là hiệu ứng thừa, trông như tạo tác AI; giọt nước lặp lại hơi giả.",
+   "source": "claude"
+  },
+  {
+   "category": "motion",
+   "criterion": "C05",
+   "severity": "minor",
+   "timestamp": "00:02.5",
+   "evidence": "frames/f_02467.jpg",
+   "description": "Hoa văn sọc và đường neon thay đổi nhẹ giữa các khung khi lon phóng to; tia sáng xuất hiện rồi biến mất.",
+   "source": "claude"
+  },
+  {
+   "category": "communication_effectiveness",
+   "criterion": "C06",
+   "severity": "minor",
+   "timestamp": "00:02.0",
+   "evidence": "frames/f_01967.jpg",
+   "description": "Hình ảnh bắt mắt, tương phản mạnh, nhưng thông điệp thương hiệu sai nên hiệu quả truyền thông bị giảm.",
+   "source": "claude"
+  },
+  {
+   "category": "brand_identity",
+   "criterion": "C01",
+   "severity": "major",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Logo/chữ thương hiệu không khớp master: thấy 'ZIVO ENERGY' thay vì 'ZYVO ENERGY DRINK MIXED FRUIT'.",
+   "source": "openai"
+  },
+  {
+   "category": "product_accuracy",
+   "criterion": "C02",
+   "severity": "major",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Nhãn lon sai thiết kế cốt lõi so với master: thiếu dòng 'MIXED FRUIT', bố cục chữ và tỉ lệ nhãn khác rõ.",
+   "source": "openai"
+  },
+  {
+   "category": "content_message",
+   "criterion": "C04",
+   "severity": "major",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Thông điệp/nhận diện sản phẩm chưa đúng brief vì nhãn hiển thị không đầy đủ tên sản phẩm và không có nội dung CTA.",
+   "source": "openai"
+  }
+ ],
+ "confidence": 0.85,
+ "disagreements": [
+  {
+   "criterion": "C01",
+   "values": {
+    "claude": 1,
+    "openai": 3
+   }
+  }
+ ],
+ "layers": {
+  "gates": "real",
+  "ocr": "real",
+  "motion": "real",
+  "judges": "real"
+ },
+ "motion": {
+  "events": [],
+  "score": 5,
+  "metrics": {
+   "n_frames": 32,
+   "sample_fps": 8.0,
+   "scene_cuts": [],
+   "transient_cuts_ignored": [],
+   "brightness_mad": 1.692,
+   "flicker_threshold": 10.15,
+   "diff_median": 8.223,
+   "diff_mad": 3.103,
+   "jump_threshold": 26.843,
+   "whole_video_static": false
+  }
+ },
+ "frames": {
+  "judge": [
+   "f_00000.jpg",
+   "f_00500.jpg",
+   "f_01000.jpg",
+   "f_01967.jpg",
+   "f_02467.jpg",
+   "f_02967.jpg",
+   "f_03467.jpg",
+   "f_03967.jpg"
+  ],
+  "scene_boundaries": []
+ },
+ "video_meta": {
+  "has_video": true,
+  "has_audio": true,
+  "duration": 4.0,
+  "width": 720,
+  "height": 1280,
+  "rotation": 0,
+  "fps": 30.0,
+  "codec": "h264",
+  "format": "mov,mp4,m4a,3gp,3g2,mj2"
+ },
+ "meta": {
+  "rubric_version": "v1.1",
+  "agent_version": "dream-v1",
+  "prompt_version": "judge_v1",
+  "judge_models": {
+   "claude": "claude-sonnet-5-5",
+   "openai": "gpt-5.4-mini-2026-03-17"
+  },
+  "judge_errors": {},
+  "judge_dropped": {},
+  "mock_reason": null,
+  "thresholds_version": "2026-12-23",
+  "required_gates": [
+   "G1",
+   "G2",
+   "G4",
+   "G5",
+   "G6",
+   "G7"
+  ],
+  "pipeline_errors": [],
+  "tesseract": {
+   "available": true,
+   "vie": true,
+   "version": "5.4.0.20240606",
+   "note": null
+  },
+  "elapsed_seconds": 27.1
+ }
+}

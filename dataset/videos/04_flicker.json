@@ -1,0 +1,14 @@
+{
+  "aspect_ratio": "9:16",
+  "duration_seconds": 5,
+  "duration_tolerance_seconds": 0.5,
+  "min_resolution": [
+    720,
+    1280
+  ],
+  "approved_text": [
+    "GOM NHO",
+    "Giao hang toan quoc"
+  ],
+  "product_name": "Binh gom men xanh"
+}

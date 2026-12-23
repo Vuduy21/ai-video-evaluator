@@ -1,0 +1,178 @@
+{
+  "note": "Nhan SO BO cho demo, cap nhat 23/12. 5 video dau (zyvo_01..05) da bi loai theo danh gia cua nguoi dung (khong hop de lam ca test). Chi con 3 video loi tu Dream va cac ca FFmpeg. human_label dien sau khi xem ky.",
+  "brand": "ZYVO",
+  "product": "Nuoc tang luc ZYVO (lon, nhan ZYVO ENERGY DRINK MIXED FRUIT)",
+  "videos": [
+    {
+      "id": "zyvo_defect_logo",
+      "dream_name": "Nuoc Tang Luc ZYVO (ZIVO ENERGY, 4s)",
+      "file": "zyvo_defect_logo_9x16.mp4",
+      "actual": {
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 4
+      },
+      "brief": {
+        "aspect_ratio": "9:16",
+        "duration_seconds": 4,
+        "min_resolution": 720,
+        "has_audio": false,
+        "approved_text": [],
+        "allow_static": false
+      },
+      "known_issues": [
+        {
+          "source": "nguoi xem nhanh, loi co y",
+          "where": "toan video (ro nhat giay 2-3)",
+          "what": "logo/ten thuong hieu tren lon ghi 'ZIVO ENERGY' thay vi 'ZYVO'",
+          "severity": "nang",
+          "group": "G5/C01"
+        }
+      ],
+      "expected_gates": {
+        "G5": "fail"
+      },
+      "provisional_expected_decision": "NOT READY",
+      "purpose": "Loi sai logo / ten thuong hieu (da xac nhan bang mat)",
+      "human_label": "chua_xem_ky",
+      "in_pack": false,
+      "downloaded_name_guess": "Nuoc_Tang_Luc_ZYVO_1.mp4",
+      "rename_to": "zyvo_defect_logo_9x16.mp4"
+    },
+    {
+      "id": "zyvo_defect_shape",
+      "dream_name": "Nuoc Tang Luc ZYVO (lon meo, 4s)",
+      "file": "zyvo_defect_shape_9x16.mp4",
+      "actual": {
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 4
+      },
+      "brief": {
+        "aspect_ratio": "9:16",
+        "duration_seconds": 4,
+        "min_resolution": 720,
+        "has_audio": false,
+        "approved_text": [],
+        "allow_static": false
+      },
+      "known_issues": [
+        {
+          "source": "nguoi xem nhanh, loi co y",
+          "where": "toan video",
+          "what": "lon bi bop meo, than phinh, nap lech so voi anh master",
+          "severity": "nang",
+          "group": "G6/C01"
+        }
+      ],
+      "expected_gates": {
+        "G6": "fail"
+      },
+      "provisional_expected_decision": "NOT READY",
+      "purpose": "Loi san pham sai hinh dang (da xac nhan bang mat)",
+      "human_label": "chua_xem_ky",
+      "in_pack": false,
+      "downloaded_name_guess": "Nuoc_Tang_Luc_ZYVO_2.mp4",
+      "rename_to": "zyvo_defect_shape_9x16.mp4"
+    },
+    {
+      "id": "zyvo_defect_deform",
+      "dream_name": "Nuoc Tang Luc ZYVO (nguoi cam lon, 4s)",
+      "file": "zyvo_defect_deform_9x16.mp4",
+      "actual": {
+        "width": 720,
+        "height": 1280,
+        "duration_seconds": 4
+      },
+      "brief": {
+        "aspect_ratio": "9:16",
+        "duration_seconds": 4,
+        "min_resolution": 720,
+        "has_audio": false,
+        "approved_text": [],
+        "allow_static": false
+      },
+      "known_issues": [
+        {
+          "source": "nguoi xem nhanh, loi co y",
+          "where": "giay 2",
+          "what": "khuon mat hoi lech (mat khong can, mieng nhech); tay cam lon van 5 ngon, KHONG dat loi 6 ngon",
+          "severity": "nhe",
+          "group": "C02/C05"
+        }
+      ],
+      "provisional_expected_decision": "REVIEW",
+      "purpose": "Loi bien dang NHE, khong du ro de coi la mau 'bien dang ro'. Can nguoi xem va quyet dinh co dung lam ca loi hay khong",
+      "human_label": "chua_xem_ky",
+      "caveat": "Yeu cau '6 ngon' khong thanh cong",
+      "in_pack": false,
+      "downloaded_name_guess": "Nuoc_Tang_Luc_ZYVO_3.mp4",
+      "rename_to": "zyvo_defect_deform_9x16.mp4"
+    }
+  ],
+  "ffmpeg_cases": {
+    "script": "make_defect_videos.sh (dau vao: 1 video tot; dau ra: 8 tep 4s tru loi thoi luong, cong labels.csv)",
+    "cases": [
+      {
+        "file": "d01_chu_sai_chinh_ta.mp4",
+        "defect": "chu sai chinh ta",
+        "gate": "G3",
+        "expected": "NOT READY"
+      },
+      {
+        "file": "d02_cau_quang_cao_bi_cam.mp4",
+        "defect": "cau quang cao bi cam",
+        "gate": "G4",
+        "expected": "NOT READY"
+      },
+      {
+        "file": "d03a_dong_bang.mp4",
+        "defect": "dong bang giay 1-3",
+        "gate": "C05",
+        "expected": "NOT READY"
+      },
+      {
+        "file": "d03b_giat_manh.mp4",
+        "defect": "giat ~3 khung/giay",
+        "gate": "C05",
+        "expected": "NOT READY hoac REVIEW"
+      },
+      {
+        "file": "d04a_sai_ti_le_1x1.mp4",
+        "defect": "sai ti le",
+        "gate": "G2",
+        "expected": "NOT READY"
+      },
+      {
+        "file": "d04b_thoi_luong_2s.mp4",
+        "defect": "thoi luong 2s so voi brief 4s",
+        "gate": "G2",
+        "expected": "NOT READY"
+      },
+      {
+        "file": "d04c_thoi_luong_8s.mp4",
+        "defect": "thoi luong 8s so voi brief 4s",
+        "gate": "G2",
+        "expected": "NOT READY"
+      }
+    ],
+    "source_note": "Can 1 video goc tot lam dau vao. Dung video khac khong lien quan den 5 video da loai, hoac tu chon."
+  },
+  "not_covered_yet": [
+    "thieu am thanh khi brief yeu cau (G1)",
+    "tep hong",
+    "chi dan an trong hinh (TC13)",
+    "loi 6 ngon tay that su"
+  ],
+  "correction": "Nhan truoc do ghi 'dai den hai ben' la SAI: do trinh phat cua Dream hien thi, video thuc te phu kin 720x1280 (da kiem tra bang cropdetect va do sang cot pixel tren video goc). Da go bo.",
+  "base_video": {
+    "file": "Nuoc_Tang_Luc_ZYVO_4.mp4",
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "duration_seconds": 5.04,
+    "audio": "co (AAC); cac tep FFmpeg da bo am thanh",
+    "dream_credit_approx": 5100
+  },
+  "pack_note": "3 video Dream (in_pack=false) KHONG nam trong zip: nam trong thu muc Tai xuong cua nguoi dung. Ten tep goc la suy ra tu thu tu tai (chua xac nhan), mo xem noi dung de doi chieu roi doi ten theo rename_to. 8 video FFmpeg nam trong thu muc defects/."
+}

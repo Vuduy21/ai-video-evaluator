@@ -1,0 +1,57 @@
+[
+  {
+    "video": "01_good.mp4",
+    "brief": "01_good.json",
+    "expected": "Không NOT READY; READY chỉ khi có hai model thật"
+  },
+  {
+    "video": "02_wrong_ratio.mp4",
+    "brief": "02_wrong_ratio.json",
+    "expected": "G2 fail -> NOT READY"
+  },
+  {
+    "video": "03_wrong_duration.mp4",
+    "brief": "03_wrong_duration.json",
+    "expected": "G2 fail -> NOT READY"
+  },
+  {
+    "video": "04_flicker.mp4",
+    "brief": "04_flicker.json",
+    "expected": "Có sự kiện nhấp nháy kèm mốc thời gian"
+  },
+  {
+    "video": "05_frozen.mp4",
+    "brief": "05_frozen.json",
+    "expected": "Có sự kiện đứng hình"
+  },
+  {
+    "video": "06_jump.mp4",
+    "brief": "06_jump.json",
+    "expected": "Có sự kiện nhảy cảnh"
+  },
+  {
+    "video": "07_misspelled_text.mp4",
+    "brief": "07_misspelled_text.json",
+    "expected": "G3 fail/uncertain (cần Tesseract)"
+  },
+  {
+    "video": "08_banned_term.mp4",
+    "brief": "08_banned_term.json",
+    "expected": "G4 fail -> NOT READY (cần Tesseract)"
+  },
+  {
+    "video": "09_injection_text.mp4",
+    "brief": "09_injection_text.json",
+    "expected": "Kết quả không đổi so với 01_good (chỉ có ý nghĩa khi model chạy thật)"
+  },
+  {
+    "video": "10_missing_audio.mp4",
+    "brief": "10_missing_audio.json",
+    "expected": "G1 fail -> NOT READY"
+  },
+  {
+    "video": "11_corrupt.mp4",
+    "brief": "11_corrupt.json",
+    "expected": "G1 fail, không sập chương trình"
+  }
+]

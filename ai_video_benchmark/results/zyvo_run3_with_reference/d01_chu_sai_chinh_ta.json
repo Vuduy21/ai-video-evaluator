@@ -1,0 +1,303 @@
+{
+ "video_id": "v_20261223_151043_09f1fd",
+ "decision": "NOT READY",
+ "decision_reason": "G3 fail",
+ "gates": [
+  {
+   "id": "G1",
+   "status": "pass",
+   "measured": {
+    "has_video": true,
+    "has_audio": false,
+    "codec": "h264",
+    "duration": 4.0
+   },
+   "required": true
+  },
+  {
+   "id": "G2",
+   "status": "pass",
+   "measured": {
+    "ratio": "9:16",
+    "duration": 4.0,
+    "resolution": [
+     720,
+     1280
+    ],
+    "rotation": 0,
+    "duration_tolerance_default": 0.5,
+    "parts": {
+     "ratio": "pass",
+     "duration": "pass",
+     "resolution": "pass"
+    }
+   },
+   "required": true
+  },
+  {
+   "id": "G3",
+   "status": "fail",
+   "measured": {
+    "lines_checked": 5,
+    "mismatches": 3
+   },
+   "required": true
+  },
+  {
+   "id": "G4",
+   "status": "pass",
+   "measured": {
+    "terms": 8,
+    "hits": 0
+   },
+   "required": true
+  },
+  {
+   "id": "G5",
+   "status": "pass",
+   "by_judge": {
+    "claude": "pass",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_01967.jpg",
+   "required": true
+  },
+  {
+   "id": "G6",
+   "status": "pass",
+   "by_judge": {
+    "claude": "pass",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_00000.jpg",
+   "required": true
+  },
+  {
+   "id": "G7",
+   "status": "pass",
+   "by_judge": {
+    "claude": "pass",
+    "openai": "pass"
+   },
+   "evidence": "frames/f_00500.jpg",
+   "required": true
+  }
+ ],
+ "scores": {
+  "C01": 4.0,
+  "C02": 3.5,
+  "C03": 4.0,
+  "C04": 3.5,
+  "C05": 4.0,
+  "C06": 4.5
+ },
+ "score_sources": {
+  "C01": "judges",
+  "C02": "judges",
+  "C03": "judges",
+  "C04": "judges",
+  "C05": "judges",
+  "C06": "judges"
+ },
+ "rank_score": 77.5,
+ "rank_score_uses_mock": false,
+ "issues": [
+  {
+   "category": "on_screen_text",
+   "criterion": "C04",
+   "gate": "G3",
+   "severity": "critical",
+   "timestamp": "00:01.5",
+   "evidence": "frames/f_01500.jpg",
+   "description": "Chữ trên hình 'ỉ-ZYVO - Tiêp nang lương mổi ngay' sai so với bản duyệt 'ZYVO - Tiếp năng lượng mỗi ngày' (lệch: 'ỉ-'→'', 'ê'→'ế', 'a'→'ă', 'ơ'→'ợ', 'ổ'→'ỗ'; thấy ở 3 khung, OCR conf cao nhất 82)",
+   "source": "ocr"
+  },
+  {
+   "category": "on_screen_text",
+   "criterion": "C04",
+   "gate": "G3",
+   "severity": "major",
+   "timestamp": "00:02.0",
+   "evidence": "frames/f_02000.jpg",
+   "description": "Chữ trên hình '„ ZYvo- f'ep nang lương mổi m;ay…' sai so với bản duyệt 'ZYVO - Tiếp năng lượng mỗi ngày' (lệch: '„ '→'', 'vo'→'VO ', 'f'e'→'Tiế', 'a'→'ă', 'ơ'→'ợ'; thấy ở 1 khung, OCR conf cao nhất 81; chưa đủ để kết luận, cần người xem)",
+   "source": "ocr"
+  },
+  {
+   "category": "on_screen_text",
+   "criterion": "C04",
+   "gate": "G3",
+   "severity": "major",
+   "timestamp": "00:03.5",
+   "evidence": "frames/f_03500.jpg",
+   "description": "Chữ trên hình 'hJƠllg mọiI ngay' không có trong nội dung được duyệt (thấy ở 1 khung, OCR conf cao nhất 60; chưa đủ để kết luận, cần người xem)",
+   "source": "ocr"
+  },
+  {
+   "category": "on_screen_text",
+   "criterion": "C04",
+   "severity": "major",
+   "timestamp": "00:02.0",
+   "evidence": "frames/f_01967.jpg",
+   "description": "Dòng chữ phụ đề bị sai dấu tiếng Việt: hiển thị \"Tiêp nang lương mổi ngày\" thay vì \"Tiếp năng lượng mỗi ngày\" như văn bản đã duyệt.",
+   "source": "claude"
+  },
+  {
+   "category": "on_screen_text",
+   "criterion": "C04",
+   "severity": "minor",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Văn bản đã duyệt chỉ xuất hiện từ khoảng giây thứ 2; nửa đầu video không có thông điệp hay lời kêu gọi.",
+   "source": "claude"
+  },
+  {
+   "category": "product_accuracy",
+   "criterion": "C02",
+   "severity": "major",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Họa tiết lon khác ảnh master: dải cam chia thành hai khúc cong/zigzag quanh chữ ZYVO thay vì một dải chéo liền mạch; các vạch xanh cũng bố trí khác.",
+   "source": "claude"
+  },
+  {
+   "category": "product_accuracy",
+   "criterion": "C02",
+   "severity": "minor",
+   "timestamp": "00:03.0",
+   "evidence": "frames/f_02967.jpg",
+   "description": "Xuất hiện vệt sáng cam phát quang cắt chéo qua logo, không có trên lon thật; hình dáng lon cũng bị kéo cao và phình hơn do góc máy áp sát.",
+   "source": "claude"
+  },
+  {
+   "category": "motion",
+   "criterion": "C05",
+   "severity": "minor",
+   "timestamp": "00:03.5",
+   "evidence": "frames/f_03467.jpg",
+   "description": "Họa tiết dải cam và vạch xanh thay đổi hình dạng giữa các khung khi máy quay tiến sát; kích thước lon biến đổi mạnh.",
+   "source": "claude"
+  },
+  {
+   "category": "brand_identity",
+   "criterion": "C01",
+   "severity": "minor",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Logo ZYVO đúng nhưng góc nhìn và ánh sáng làm nhận diện hơi khác ảnh master.",
+   "source": "openai"
+  },
+  {
+   "category": "product_accuracy",
+   "criterion": "C02",
+   "severity": "minor",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Thiết kế lon nhìn gần đúng master nhưng góc chụp và tỷ lệ hiển thị thay đổi nhẹ so với ảnh tham chiếu.",
+   "source": "openai"
+  },
+  {
+   "category": "visual_quality",
+   "criterion": "C03",
+   "severity": "minor",
+   "timestamp": "00:00.0",
+   "evidence": "frames/f_00000.jpg",
+   "description": "Có hiệu ứng nước và ánh sáng mạnh; tổng thể đẹp nhưng hơi nặng xử lý CGI, giảm độ tự nhiên.",
+   "source": "openai"
+  },
+  {
+   "category": "motion",
+   "criterion": "C05",
+   "severity": "minor",
+   "timestamp": "00:02.5",
+   "evidence": "frames/f_02467.jpg",
+   "description": "Vị trí và kích thước lon thay đổi nhẹ giữa các khung do chuyển động/zoom, nhưng không thấy biến dạng nghiêm trọng.",
+   "source": "openai"
+  }
+ ],
+ "confidence": 0.8,
+ "disagreements": [
+  {
+   "criterion": "C04",
+   "values": {
+    "claude": 2,
+    "openai": 5
+   }
+  }
+ ],
+ "layers": {
+  "gates": "real",
+  "ocr": "real",
+  "motion": "real",
+  "judges": "real"
+ },
+ "motion": {
+  "events": [],
+  "score": 5,
+  "metrics": {
+   "n_frames": 32,
+   "sample_fps": 8.0,
+   "scene_cuts": [],
+   "transient_cuts_ignored": [],
+   "brightness_mad": 1.418,
+   "flicker_threshold": 8.511,
+   "diff_median": 7.413,
+   "diff_mad": 3.459,
+   "jump_threshold": 28.167,
+   "whole_video_static": false
+  }
+ },
+ "frames": {
+  "judge": [
+   "f_00000.jpg",
+   "f_00500.jpg",
+   "f_01000.jpg",
+   "f_01967.jpg",
+   "f_02467.jpg",
+   "f_02967.jpg",
+   "f_03467.jpg",
+   "f_03967.jpg"
+  ],
+  "scene_boundaries": []
+ },
+ "video_meta": {
+  "has_video": true,
+  "has_audio": false,
+  "duration": 4.0,
+  "width": 720,
+  "height": 1280,
+  "rotation": 0,
+  "fps": 30.0,
+  "codec": "h264",
+  "format": "mov,mp4,m4a,3gp,3g2,mj2"
+ },
+ "meta": {
+  "rubric_version": "v1.1",
+  "agent_version": "dream-v1",
+  "prompt_version": "judge_v1",
+  "judge_models": {
+   "claude": "claude-sonnet-5-5",
+   "openai": "gpt-5.4-mini-2026-03-17"
+  },
+  "judge_errors": {},
+  "judge_dropped": {},
+  "mock_reason": null,
+  "thresholds_version": "2026-12-23",
+  "required_gates": [
+   "G1",
+   "G2",
+   "G3",
+   "G4",
+   "G5",
+   "G6",
+   "G7"
+  ],
+  "pipeline_errors": [],
+  "tesseract": {
+   "available": true,
+   "vie": true,
+   "version": "5.4.0.20240606",
+   "note": null
+  },
+  "elapsed_seconds": 50.23
+ }
+}

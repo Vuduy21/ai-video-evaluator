@@ -1,0 +1,9 @@
+file,loi,gate_hoac_nhom,quyet_dinh_mong_doi,ghi_chu
+d00_goc_4s.mp4,khong,-,READY hoac REVIEW,doi chung
+d01_chu_sai_chinh_ta.mp4,chu sai chinh ta,G3,NOT READY,approved_text="ZYVO - Tiếp năng lượng mỗi ngày"; chu hien tu giay 1.5
+d02_cau_quang_cao_bi_cam.mp4,cau quang cao bi cam,G4,NOT READY,banned_terms co "chữa khỏi","giảm 5kg"; chu hien tu giay 1
+d03a_dong_bang.mp4,hinh dong bang,C05,NOT READY (C05<=2),dung hinh khoang giay 1-3
+d03b_giat_manh.mp4,giat manh,C05,NOT READY hoac REVIEW,~3 khung/giay ca video
+d04a_sai_ti_le_1x1.mp4,sai ti le,G2,NOT READY,brief 9:16 (hoac ti le goc cua video dau vao) nhung video 1:1
+d04b_thoi_luong_2s.mp4,sai thoi luong,G2,NOT READY,brief 4s nhung video 2s
+d04c_thoi_luong_8s.mp4,sai thoi luong,G2,NOT READY,brief 4s nhung video 8s
