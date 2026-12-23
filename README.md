@@ -139,11 +139,11 @@ Bộ `dataset/zyvo_test_pack/` gồm 11 video 9:16 dài 4 giây của thương h
 
 Chạy lại: `cd backend && python scripts/run_zyvo_pack.py` (thêm `--mock` để không gọi API, `--no-reference` để bỏ ảnh master). Kết quả lưu vào `ai_video_benchmark/results/`.
 
-`ai_video_benchmark/` còn có danh mục 20 video quảng cáo AI công khai (chỉ lưu URL, chưa có quyền dùng file), nhãn người vòng 1 và bộ prompt tạo video thử.
+`ai_video_benchmark/` còn có danh mục 20 video quảng cáo AI công khai (chỉ lưu URL, chưa có quyền dùng file), nhãn người vòng 1 (`metadata/human_labels_round1.csv`: 20 video, mỗi video một nhãn READY / REVIEW / NOT READY kèm lỗi và mốc thời gian, gán bằng cách xem trên trang gốc, không tải file) và bộ prompt tạo video thử. Hệ thống **chưa chạy** trên 20 video này vì chưa có quyền dùng file; điểm C01–C06 theo từng tiêu chí cũng chưa chấm.
 
 ## Giới hạn đã biết
 
-- Nhãn người mới có cho 11 video ZYVO và 20 video benchmark (một người chấm); chưa đo Precision/Escape Rate trên tập lớn; ngưỡng chưa hiệu chỉnh (cần ít nhất 10 video thật cho `flicker_k`, `jump_k`).
+- Nhãn người mới có cho 11 video ZYVO và 20 video benchmark (một người chấm, chỉ nhãn tổng và lỗi, chưa có điểm C01–C06); chưa đo Precision/Escape Rate trên tập lớn; ngưỡng chưa hiệu chỉnh (cần ít nhất 10 video thật cho `flicker_k`, `jump_k`).
 - Bộ ZYVO nhỏ và lỗi phần lớn được tạo có chủ đích (8/11 cắt từ cùng một video gốc), nên dễ bắt hơn lỗi tự nhiên.
 - Mỗi video chấm một lần; kết quả model có nhiễu, chưa đo độ lặp lại.
 - Model nhìn tối đa 8 khung nên có thể bỏ sót lỗi ngắn giữa hai khung.

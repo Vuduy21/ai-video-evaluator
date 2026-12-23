@@ -19,6 +19,8 @@ Collection date: 2026-12-23 · Records: **20** (all URL-only) · Videos download
 
 The target was 20–30 videos and the result is 20. I did not add videos that could not be verified just to reach a larger number.
 
+> **Update (round 1 labelling, 2026-12-23).** This report describes the collection pass, before anyone watched the videos. Afterwards the project owner watched all 20 on their original pages (nothing downloaded) and labelled each one: READY 16, REVIEW 2, NOT READY 2, with the worst defect and timestamps. See `metadata/human_labels_round1.csv`. Still true: no files downloaded, permission unconfirmed, C01–C06 per-criterion scores not yet given, and the evaluator has not been run on these videos. Statements below such as "none was watched" refer to the collection pass only.
+
 ## 2. Method
 
 1. **Discovery.** Web search for press-covered AI brand ads from 2022 to 2025, plus creator "AI spec ads" that name their tools.
@@ -77,7 +79,7 @@ The set covers official and unofficial ads, 5 or more tools, 6 industries, both 
 
 ## 7. Next steps (human)
 
-1. Watch the 12 MVP videos. Fill in the C01–C06 scores, defects with timestamps, resolution and language in `video_evaluation_notes.csv`.
+1. Overall labels, defects and timestamps are done (`metadata/human_labels_round1.csv`). Still to do: add C01–C06 scores, resolution and language for the 12 MVP videos, as new columns in that file.
 2. Ask the brands or creators for written permission. Only then move files to `videos/authorized/` and change the permission field.
 3. Replace re-uploads with official sources. Look for the Valentino and Moncler originals on the brands' own channels.
 4. Add 10–20 "ordinary" outputs from your own agent. These are the most representative data, and you own their rights.

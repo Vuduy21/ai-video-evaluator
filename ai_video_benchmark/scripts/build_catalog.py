@@ -12,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 DATE = "2026-12-23"
 URL_ONLY = "URL_ONLY_PERMISSION_UNCONFIRMED"
 LICENSE_UNK = "Standard platform license (YouTube/Vimeo ToS); no dataset license found"
-NOT_OBS = "Not observed by collector (video not watched in this pass)"
 
 # Fields: id, title, platform, url, creator, tool, duration, aspect, industry, language,
 #         evidence, category, defects, timestamps, notes
@@ -167,22 +166,6 @@ def main():
             vid, title, plat, url, creator, tool, dur, aspect, ind, lang, ev, cat, defects, ts, notes = r
             w.writerow([vid, title, plat, url, creator, tool, dur, "UNKNOWN", aspect, ind, lang, ev, cat,
                         defects, ts, notes, "URL_ONLY", LICENSE_UNK, URL_ONLY, DATE])
-
-    with open(meta / "video_evaluation_notes.csv", "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f)
-        w.writerow(["video_id", "C01_brand_identity", "C02_product_accuracy", "C03_visual_quality",
-                    "C04_content_message", "C05_motion", "C06_communication_advisory",
-                    "observation_basis", "human_review_required"])
-        for r in R:
-            vid, defects = r[0], r[12]
-            c05 = "NOT_ASSESSED"
-            if defects.startswith("REPORTED") and ("inconsistent" in defects or "uncanny" in defects):
-                c05 = "NOT_ASSESSED; press reports possible consistency issue (UNVERIFIED)"
-            if vid == "AVB-020":
-                c05 = "MAY_NOT_APPLY (still-image montage)"
-            w.writerow([vid, "NOT_ASSESSED", "REFERENCE_UNAVAILABLE", "NOT_ASSESSED", "NOT_ASSESSED", c05,
-                        "NOT_ASSESSED", NOT_OBS + "; metadata from oEmbed + cited press only",
-                        "Yes: watch video, fill scores/timestamps, confirm permission"])
 
     with open(ROOT / "videos" / "url_only" / "url_list.csv", "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
