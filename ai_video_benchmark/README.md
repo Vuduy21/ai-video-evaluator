@@ -16,18 +16,18 @@ ai_video_benchmark/
     └── url_only/url_list.csv
 ```
 
-> **Status update (round 1 labelling).** After this catalogue was built, the project owner watched all 20 videos on their original pages (no downloads) and gave each an overall label (READY 16, REVIEW 2, NOT READY 2), the worst defect and timestamps. These are in `metadata/human_labels_round1.csv`. The per-criterion C01–C06 scores are still not assessed, the evaluator has not been run on these videos, and permission to use the files is still unconfirmed. The collection report below describes the state **before** that labelling.
+> **Status update (round 1 labelling).** After this catalogue was built, the project owner watched all 20 videos on their original pages (no downloads) and gave each an overall label (after the corrections below: READY 18, REVIEW 2, NOT READY 0), the worst defect and timestamps. These are in `metadata/human_labels_round1.csv`. The per-criterion C01–C06 scores are still not assessed, the evaluator has not been run on these videos, and permission to use the files is still unconfirmed. The collection report below describes the state **before** that labelling.
 
 **These are round 1 reference labels from a single rater, not validated ground truth.** Do not use them to claim evaluator accuracy.
 
-### Rows to re-check before round 2
+### Corrections after review (2026-12-23)
 
-| ID | Current label | Why re-check |
-|---|---|---|
-| AVB-001 | READY, minor, no criterion | "Different cars at 0:43/0:47" is a temporal consistency defect: criterion should be C05. |
-| AVB-006 | REVIEW, major, C03 | The boy's hairstyle changes between shots (0:08, 0:16): consistency over time, i.e. C05 rather than C03. |
-| AVB-008 | NOT READY, major, C03 | Defect is "unsuitable, weird", but the source note says the weirdness is intentional. Intentional style is not a defect. |
-| AVB-012 | NOT READY, no severity, C03 | "Not aesthetic" is a taste judgement with no concrete defect or timestamp. Needs a specific defect, or a lower label. |
+| ID | Before | After | Why |
+|---|---|---|---|
+| AVB-001 | READY, minor, no criterion | READY, minor, **C05** | "Different cars at 0:43/0:47" is a temporal consistency defect. |
+| AVB-006 | REVIEW, major, C03 | REVIEW, major, **C05** | The boy's hairstyle changes between shots: consistency over time. |
+| AVB-008 | NOT READY, major, C03 | **READY**, no defect | "Weird, unsuitable" was a matter of taste, and the weirdness is intentional. Kept as an advisory C06 note. |
+| AVB-012 | NOT READY, C03 | **READY**, no defect | "Not aesthetic" was a matter of taste, not a system defect. Kept as an advisory C06 note. |
 
 ### Labelling guide: defect, consistency or style?
 

@@ -19,7 +19,7 @@ Collection date: 2026-12-23 · Records: **20** (all URL-only) · Videos download
 
 The target was 20–30 videos and the result is 20. I did not add videos that could not be verified just to reach a larger number.
 
-> **Update (round 1 labelling, 2026-12-23).** This report describes the collection pass, before anyone watched the videos. Afterwards the project owner watched all 20 on their original pages (nothing downloaded) and labelled each one: READY 16, REVIEW 2, NOT READY 2, with the worst defect and timestamps. See `metadata/human_labels_round1.csv`. Still true: no files downloaded, permission unconfirmed, C01–C06 per-criterion scores not yet given, and the evaluator has not been run on these videos. Statements below such as "none was watched" refer to the collection pass only.
+> **Update (round 1 labelling, 2026-12-23).** This report describes the collection pass, before anyone watched the videos. Afterwards the project owner watched all 20 on their original pages (nothing downloaded) and labelled each one (after review corrections: READY 18, REVIEW 2, NOT READY 0), with the worst defect and timestamps. See `metadata/human_labels_round1.csv`. Still true: no files downloaded, permission unconfirmed, C01–C06 per-criterion scores not yet given, and the evaluator has not been run on these videos. Statements below such as "none was watched" refer to the collection pass only.
 
 ## 2. Method
 
