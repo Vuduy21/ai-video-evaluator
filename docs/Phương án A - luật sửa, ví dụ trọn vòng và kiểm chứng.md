@@ -4,7 +4,7 @@ Tài liệu này bổ sung cho [đặc tả phương án A](<spec/Pipeline tự 
 
 1. Luật sửa và kiểm, gom về một chỗ, và phân biệt bốn kết quả hay bị lẫn với nhau.
 2. Hai ví dụ trọn vòng lấy từ lần chạy thật:
-   - ca logo "ZIVO": tạo lại, có người bấm tạo trên Dream;
+   - ca logo sai ("ZIVO" thay vì "ZYVO"): tạo lại, có người bấm tạo trên Dream;
    - ca đứng hình: sửa hoàn toàn tự động, có một lần sửa bị bỏ.
 3. Kiểm chứng: nhãn do ai gán, số ca mỗi loại nhãn, bảng đối chiếu quyết định mong đợi và quyết định hệ thống, chỉ số sửa kèm mẫu số, và các giới hạn.
 
@@ -116,12 +116,14 @@ Bốn ca thật cho thấy các kết quả này tách nhau ra sao:
 
 ---
 
-## 2. Ví dụ A: tạo lại cho lỗi ngữ nghĩa, ca logo "ZIVO"
+## 2. Ví dụ A: tạo lại cho lỗi ngữ nghĩa, ca logo sai ("ZIVO" thay vì "ZYVO")
+
+Tên thương hiệu đúng là **ZYVO**, như trên ảnh master. Video lỗi do Dream tạo đã vẽ sai logo thành "ZIVO ENERGY".
 
 - **Phiên sửa:** `r_20261224_114840_922854`
 - **Nhật ký:** `ai_video_benchmark/results/repair_20261224_114142/regen_logo_job.json`
 
-![Ca ZIVO: ảnh master, bản lỗi gốc, bản tạo lại](screenshots/09_vi_du_zivo_truoc_sau.jpg)
+![Ca logo sai: ảnh master ZYVO, bản lỗi gốc ghi "ZIVO", bản tạo lại ghi đúng "ZYVO"](screenshots/09_vi_du_zivo_truoc_sau.jpg)
 
 **Bước 1: Phát hiện, kèm bằng chứng** (`v_20261224_114840_f85b99`). Quyết định **NOT READY**, lý do "G6 trượt".
 
@@ -133,7 +135,7 @@ Bốn ca thật cho thấy các kết quả này tách nhau ra sao:
 
 Bằng chứng do model chấm ghi lại:
 - `00:00.0`, khung `f_00000.jpg`: logo ghi sai thành "ZIVO" thay vì "ZYVO". (Claude, mức nghiêm trọng)
-- `00:04.0`, khung `f_03967.jpg`: ở cận cảnh chữ "ZIVO" vẫn sai, font khác logo trong ảnh master.
+- `00:04.0`, khung `f_03967.jpg`: ở cận cảnh logo vẫn ghi sai "ZIVO" thay vì "ZYVO", font khác logo trong ảnh master.
 - `00:00.5`, khung `f_00500.jpg`: thiết kế lon khác ảnh master; nhãn thiếu "MIXED FRUIT".
 - Hai model lệch nhau ở C01: Claude 1, OpenAI 4.
 
@@ -299,7 +301,7 @@ Nguồn: `ai_video_benchmark/results/repair_20261224_114142/` (`summary.md`, `me
 
 | Ca | Kết quả |
 | --- | --- |
-| Logo "ZIVO" | NOT READY → **READY** |
+| Logo sai ("ZIVO" thay vì "ZYVO") | NOT READY → **READY** |
 | Lon méo | NOT READY → REVIEW (G6 đạt, C02 = 4,5); hai model lệch nhau ở C04 nên chuyển người duyệt; người duyệt chấp nhận |
 
 Thành công: 1/2 ca lên READY, 2/2 ca hết lỗi chặn.

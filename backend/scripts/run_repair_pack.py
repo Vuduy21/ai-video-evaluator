@@ -55,7 +55,7 @@ CASES = [
     ("defects/d04a_sai_ti_le_1x1.mp4", BASE, "sai tỉ lệ, hình bị kéo méo (G2)", "fix|regen"),
     ("defects/d04b_thoi_luong_2s.mp4", BASE, "quá ngắn 2s (G2)", "fix"),
     ("defects/d04c_thoi_luong_8s.mp4", BASE, "quá dài 8s (G2)", "fix"),
-    ("dream/zyvo_defect_logo_9x16.mp4", BASE, "logo sai 'ZIVO' (G5)", "regen"),
+    ("dream/zyvo_defect_logo_9x16.mp4", BASE, "logo sai 'ZIVO' thay vì 'ZYVO' (G5/G6)", "regen"),
     ("dream/zyvo_defect_shape_9x16.mp4", BASE, "lon méo (G6)", "regen"),
     ("dream/zyvo_defect_deform_9x16.mp4", BASE, "mặt hơi lệch (C03, nhẹ)", "regen|none"),
 ]

@@ -152,7 +152,7 @@ Cài Tesseract trên Windows: `winget install UB-Mannheim.TesseractOCR`, rồi c
 
 Bộ `dataset/zyvo_test_pack/` gồm 11 video 9:16 dài 4 giây của thương hiệu giả định ZYVO, ảnh master là `dataset/references/zyvo_master.png`:
 - 8 video lỗi kỹ thuật do FFmpeg tạo từ một video gốc (`defects/`, cách tạo trong `make_defect_videos.sh`): chữ sai, câu quảng cáo bị cấm, đóng băng, giật, sai tỉ lệ, sai độ dài.
-- 3 video lỗi do công cụ AI (Dream) tạo ra (`dream/`): sai logo "ZIVO", lon bị méo, mặt người hơi lệch.
+- 3 video lỗi do công cụ AI (Dream) tạo ra (`dream/`): logo sai ("ZIVO" thay vì "ZYVO"), lon bị méo, mặt người hơi lệch.
 
 | Lần chạy | Cấu hình | Khớp nhãn người |
 |---|---|---|
@@ -182,7 +182,7 @@ Chạy lại: `cd backend && python scripts/run_zyvo_pack.py` (thêm `--mock` đ
 **Kết quả với model thật (24/12/2026, 11 ca ZYVO, khoảng 0,45 USD):** sửa được 5/7 lỗi cài vào (bản tốt nhất lên từ NOT READY thành REVIEW). 3/8 bản sửa bị bỏ vì thoái lui cứng: 2 bản có lỗi thật do bước sửa gây ra (nội suy làm méo chữ trên nhãn; hòa dần tạo "bóng ma" sản phẩm), 1 bản bị bỏ nhầm do dao động của model chấm (d02). 0 ca đối chứng bị sửa nhầm. Sau sửa cố định chưa ca nào lên READY, vì video gốc Dream vẽ lon lệch thiết kế so với ảnh master (chỉ tạo lại mới sửa được) và vì hai model chấm lệch nhau. Chi tiết và các giới hạn (kiểm thoái lui còn nhạy với dao động của model chấm): đặc tả mục 6.3. Kết quả: `ai_video_benchmark/results/repair_20261224_114142/`.
 
 **Vòng tạo lại trên Dream (2 ca lỗi ngữ nghĩa thật, mỗi ca 1 lần tạo lại với prompt hệ thống viết và ảnh master):**
-- ca logo "ZIVO": từ NOT READY lên **READY** (84,4 điểm, G1–G7 đạt, hai model đồng thuận);
+- ca logo sai ("ZIVO" thay vì "ZYVO"): từ NOT READY lên **READY** (84,4 điểm, G1–G7 đạt, hai model đồng thuận);
 - ca lon méo: từ NOT READY (G6 trượt, C02 = 2) lên REVIEW (G6 đạt, C02 = 4,5), dừng chờ người duyệt vì hai model lệch nhau ở C04; người duyệt đã xem và chấp nhận.
 
 Chi tiết: đặc tả mục 6.4. Hai ví dụ trọn vòng (ca logo và ca đứng hình), luật sửa và số liệu kiểm chứng: [tài liệu này](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>).

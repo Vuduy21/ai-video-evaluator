@@ -19,7 +19,7 @@ Pipeline nhận một video do AI tạo, tự tìm lỗi bằng hệ thống đ�
 | An toàn | Kiểm thoái lui, giới hạn vòng, giữ bản tốt nhất, không ghi đè tệp gốc |
 | Truy vết | Mỗi vòng lưu lệnh ffmpeg, prompt, điểm trước và sau, lý do giữ hoặc bỏ |
 | Kiểm chứng | Bộ lỗi cài sẵn (biết đáp án) và lỗi thật từ Dream; chỉ số chính là tỉ lệ lọt lỗi |
-| Kết quả (model thật) | Sửa được 5/7 lỗi cài vào; 3/8 bản sửa bị bỏ vì thoái lui cứng (2 bản có lỗi thật do bước sửa gây ra, 1 bản bỏ nhầm do dao động của model chấm); 0 ca đối chứng bị sửa nhầm. Vòng tạo lại trên Dream: ca logo "ZIVO" lên **READY**, ca lon méo từ NOT READY lên REVIEW (mục 6.4) |
+| Kết quả (model thật) | Sửa được 5/7 lỗi cài vào; 3/8 bản sửa bị bỏ vì thoái lui cứng (2 bản có lỗi thật do bước sửa gây ra, 1 bản bỏ nhầm do dao động của model chấm); 0 ca đối chứng bị sửa nhầm. Vòng tạo lại trên Dream: ca logo sai ("ZIVO" thay vì "ZYVO") lên **READY**, ca lon méo từ NOT READY lên REVIEW (mục 6.4) |
 
 Luật sửa gom về một chỗ, hai ví dụ trọn vòng và số liệu kiểm chứng (viết sau review 24/12): [Phương án A: luật sửa, ví dụ trọn vòng và kiểm chứng](<../Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>).
 
@@ -155,7 +155,7 @@ Phát hiện ra hai điểm sau vì delogo để lại vệt nhòe mà OCR đọ
 ### 6.1. Bộ thử
 
 - **Lỗi cài sẵn, biết đáp án:** 7 video tạo bằng ffmpeg từ một video ZYVO đạt chuẩn: chữ sai chính tả, cụm từ cấm, đứng hình 2 giây, giật (~3 khung/giây), sai tỉ lệ (kéo méo 1:1), quá ngắn 2 giây, quá dài 8 giây. Kèm 1 video đối chứng không lỗi, để đo việc **sửa nhầm**.
-- **Lỗi thật từ Dream:** 3 video: logo sai "ZIVO", lon méo, mặt hơi lệch (nhẹ). Đây là lỗi ngữ nghĩa, chỉ tạo lại mới sửa được.
+- **Lỗi thật từ Dream:** 3 video: logo sai ("ZIVO" thay vì "ZYVO"), lon méo, mặt hơi lệch (nhẹ). Đây là lỗi ngữ nghĩa, chỉ tạo lại mới sửa được.
 
 Chạy: `python scripts/run_repair_pack.py [--mock]`. Kết quả nằm ở `ai_video_benchmark/results/repair_*/`, gồm nhật ký đầy đủ từng ca, `summary.md` và `metrics.json`.
 
@@ -184,7 +184,7 @@ Claude Sonnet 5.5 + GPT-5.4-mini, kèm ảnh master. Khoảng 22 lần chấm, k
 | d04a | sai tỉ lệ, kéo méo | ✅ | NOT READY → REVIEW | `pad_blur` được giữ; G2 đạt nhưng lon vẫn bẹt | chờ tạo lại (C02) |
 | d04b | quá ngắn | ✅ | NOT READY → REVIEW | `slow_interpolate` được giữ | chờ tạo lại (C02) |
 | d04c | quá dài | ✅ | NOT READY → REVIEW | `trim_start` được giữ | chuyển người (G6 không chắc) |
-| logo | "ZIVO" | không áp dụng | NOT READY | G6 trượt, C01 = 2,5 | chờ tạo lại, prompt ghi đúng "ZYVO" + ảnh master |
+| logo | logo sai "ZIVO" thay vì "ZYVO" | không áp dụng | NOT READY | G6 trượt, C01 = 2,5 | chờ tạo lại, prompt ghi đúng "ZYVO" + ảnh master |
 | shape | lon méo | không áp dụng | NOT READY | G6 trượt, C02 = 2 | chờ tạo lại |
 | deform | mặt hơi lệch | không áp dụng | REVIEW | hai model lệch nhau ở C02, C04, C05 | chuyển người |
 
@@ -220,7 +220,7 @@ Hai ca lỗi ngữ nghĩa thật được tạo lại trên Dream bằng đúng 
 
 | Ca | Trước | Sau 1 lần tạo lại | Trạng thái phiên |
 | --- | --- | --- | --- |
-| logo "ZIVO" | NOT READY: G6 trượt, G5 không chắc, C01 = 2,5 (logo ghi "ZIVO") | **READY**, 84,4 điểm: G1–G7 đạt, C01 = 5, C02 = 4, C03 = 4,5, C04 = 3,5, C05 = 4, hai model đồng thuận | `ready` |
+| logo sai ("ZIVO" thay vì "ZYVO") | NOT READY: G6 trượt, G5 không chắc, C01 = 2,5 | **READY**, 84,4 điểm: G1–G7 đạt, C01 = 5, C02 = 4, C03 = 4,5, C04 = 3,5, C05 = 4, hai model đồng thuận | `ready` |
 | lon méo | NOT READY: G6 trượt, C02 = 2 | **REVIEW**, 90 điểm: G1–G7 đạt, C02 = 4,5; hai model lệch nhau ở C04 (3 và 5) | `needs_human`; **người duyệt chấp nhận** |
 
 **Nhận xét:**

@@ -43,7 +43,7 @@ Ngày 23/12 làm hai việc. Thứ nhất là viết đặc tả v1.1. Thứ hai
 
 Bộ thử gồm 11 video 9:16 dài 4 giây của thương hiệu giả định ZYVO, kèm ảnh master:
 - 8 video lỗi kỹ thuật do ffmpeg tạo từ một video gốc;
-- 3 video lỗi do Dream tạo: logo sai "ZIVO", lon méo, mặt người hơi lệch.
+- 3 video lỗi do Dream tạo: logo sai ("ZIVO" thay vì "ZYVO"), lon méo, mặt người hơi lệch.
 
 | Lần chạy | Cấu hình | Khớp nhãn người |
 | --- | --- | --- |
@@ -120,7 +120,7 @@ Sau bước này **chưa ca nào lên READY**. Lý do là video gốc của Drea
 
 | Ca | Trước | Sau khi tạo lại |
 | --- | --- | --- |
-| Logo sai "ZIVO" | NOT READY | **READY**, 84,4 điểm, G1–G7 đạt, hai model đồng thuận |
+| Logo sai ("ZIVO" thay vì "ZYVO") | NOT READY | **READY**, 84,4 điểm, G1–G7 đạt, hai model đồng thuận |
 | Lon méo | NOT READY (G6 trượt, C02 = 2) | REVIEW (G6 đạt, C02 = 4,5). Hai model lệch nhau ở C04 nên chuyển người duyệt; **người duyệt chấp nhận** |
 
 ### 2.5. Ba phát hiện
@@ -201,7 +201,7 @@ Sau vòng review, mình sửa tài liệu theo yêu cầu của người review.
 - **Thêm bảng hiện trạng từng năng lực** ở đầu README. Mỗi dòng kèm bằng chứng và nói rõ phần nào chưa làm.
 - **Thêm tài liệu mới** [Phương án A: luật sửa, ví dụ trọn vòng và kiểm chứng](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>), gồm:
   - luật sửa gom về một chỗ, phân biệt bốn kết quả: lệnh sửa chạy xong, lỗi đích đã hết, video đạt đánh giá chung, bản sửa được giữ;
-  - ví dụ A: ca logo "ZIVO", tạo lại có người bấm trên Dream;
+  - ví dụ A: ca logo sai ("ZIVO" thay vì "ZYVO"), tạo lại có người bấm trên Dream;
   - ví dụ B: ca đứng hình, sửa tự động, lần 1 bị bỏ, lần 2 được giữ;
   - kiểm chứng: nhãn do ai gán, bảng đối chiếu quyết định mong đợi và quyết định hệ thống từng lần chạy, chỉ số sửa kèm mẫu số, và các giới hạn.
 - **Thêm hai ảnh** trước và sau: `docs/screenshots/09_*.jpg`, `10_*.jpg`.
@@ -210,10 +210,11 @@ Sau vòng review, mình sửa tài liệu theo yêu cầu của người review.
   - Trước đây ghi "bắt được 4 lỗi do chính bước sửa gây ra", kể cả "nới khung không cứu được lon bị kéo méo". Đúng là **3/8 bản sửa bị bỏ**, với 4 mục thoái lui cứng. Trong đó 2 bản có lỗi thật do bước sửa gây ra (d03a, d03b); bản d02 (2 mục) bị bỏ nhầm do dao động của model. Bản nới khung ở d04a được **giữ** ở lần chạy chính thức, không phải thoái lui.
   - Đã sửa ở README, tệp này, đặc tả phương án A (mục tóm tắt, 6.3, 6.4) và `regen_round.md`.
 
-**Vòng review thứ hai** (vẫn chỉ sửa tài liệu):
+**Vòng review thứ hai** (vẫn chỉ sửa tài liệu, trừ một chuỗi nhãn hiển thị trong `run_repair_pack.py`):
 - Đổi tên "ma trận nhầm lẫn" thành **bảng đối chiếu quyết định**, vì nhãn mong đợi có thể là một khoảng. Đồng thời ghi rõ cách tính khớp.
-- **Giải thích G3 trong ví dụ ZIVO.**
+- **Giải thích G3 trong ví dụ logo sai (ví dụ A).**
   - G3 chỉ bắt buộc khi brief có chữ được duyệt. Ở ca này G3 không áp dụng, nên không chặn READY.
   - Nếu một cổng bắt buộc mà không đo được, quyết định tối đa là REVIEW.
 - **Nêu rõ rủi ro** kiểm thoái lui phụ thuộc vào model chấm: có thể bỏ nhầm bản tốt hoặc giữ nhầm bản kém. Các hướng xử lý phải thử nghiệm trước khi dùng thật.
+- Ghi rõ tên thương hiệu đúng là **ZYVO**. Ca lỗi logo được gọi là ca logo sai ("ZIVO" thay vì "ZYVO"), vì video Dream vẽ sai logo thành "ZIVO ENERGY". Nhãn mô tả ca này trong `backend/scripts/run_repair_pack.py` đổi từ `logo sai 'ZIVO' (G5)` thành `logo sai 'ZIVO' thay vì 'ZYVO' (G5/G6)`. Đây chỉ là chữ hiển thị trong bảng kết quả, không đổi logic. Các tệp `summary.md` và `metrics.json` đã chạy trước đó được giữ nguyên làm bản ghi, nên vẫn còn nhãn cũ "(G5)". Nhãn này chưa chính xác: ở lần chạy thật, G6 trượt, còn G5 chỉ "không chắc".
 - Giữ trong danh sách việc sau: trạng thái theo từng lỗi, và kiểm chứng độc lập (có ca chỉ mang nhãn READY, đo tỉ lệ báo READY nhầm).
