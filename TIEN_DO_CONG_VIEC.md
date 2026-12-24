@@ -203,9 +203,17 @@ Sau vòng review, mình sửa tài liệu theo yêu cầu của người review.
   - luật sửa gom về một chỗ, phân biệt bốn kết quả: lệnh sửa chạy xong, lỗi đích đã hết, video đạt đánh giá chung, bản sửa được giữ;
   - ví dụ A: ca logo "ZIVO", tạo lại có người bấm trên Dream;
   - ví dụ B: ca đứng hình, sửa tự động, lần 1 bị bỏ, lần 2 được giữ;
-  - kiểm chứng: nhãn do ai gán, ma trận nhầm lẫn từng lần chạy, chỉ số sửa kèm mẫu số, và các giới hạn.
+  - kiểm chứng: nhãn do ai gán, bảng đối chiếu quyết định mong đợi và quyết định hệ thống từng lần chạy, chỉ số sửa kèm mẫu số, và các giới hạn.
 - **Thêm hai ảnh** trước và sau: `docs/screenshots/09_*.jpg`, `10_*.jpg`.
 - **Sửa hai chỗ sai trong tài liệu đã đẩy lên:**
   - Bản gốc ca logo trước đây ghi "G5 trượt". Đúng là **G6 trượt, G5 không chắc, C01 = 2,5**.
   - Trước đây ghi "bắt được 4 lỗi do chính bước sửa gây ra", kể cả "nới khung không cứu được lon bị kéo méo". Đúng là **3/8 bản sửa bị bỏ**, với 4 mục thoái lui cứng. Trong đó 2 bản có lỗi thật do bước sửa gây ra (d03a, d03b); bản d02 (2 mục) bị bỏ nhầm do dao động của model. Bản nới khung ở d04a được **giữ** ở lần chạy chính thức, không phải thoái lui.
   - Đã sửa ở README, tệp này, đặc tả phương án A (mục tóm tắt, 6.3, 6.4) và `regen_round.md`.
+
+**Vòng review thứ hai** (vẫn chỉ sửa tài liệu):
+- Đổi tên "ma trận nhầm lẫn" thành **bảng đối chiếu quyết định**, vì nhãn mong đợi có thể là một khoảng. Đồng thời ghi rõ cách tính khớp.
+- **Giải thích G3 trong ví dụ ZIVO.**
+  - G3 chỉ bắt buộc khi brief có chữ được duyệt. Ở ca này G3 không áp dụng, nên không chặn READY.
+  - Nếu một cổng bắt buộc mà không đo được, quyết định tối đa là REVIEW.
+- **Nêu rõ rủi ro** kiểm thoái lui phụ thuộc vào model chấm: có thể bỏ nhầm bản tốt hoặc giữ nhầm bản kém. Các hướng xử lý phải thử nghiệm trước khi dùng thật.
+- Giữ trong danh sách việc sau: trạng thái theo từng lỗi, và kiểm chứng độc lập (có ca chỉ mang nhãn READY, đo tỉ lệ báo READY nhầm).

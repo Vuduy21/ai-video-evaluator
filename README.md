@@ -21,8 +21,8 @@ Bảng này nói rõ phần nào đã làm, phần nào chưa. Chi tiết luật
 | Chẩn đoán: từ lỗi ra cách sửa, theo bảng luật | Đã làm, nhưng **không phải** phân tích nguyên nhân gốc | `backend/app/services/repair/diagnosis.py`, [mục 1](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>) |
 | Tự sửa lỗi đo được trên tệp (tỉ lệ, thời lượng, chữ, đứng hình, giật, nhấp nháy) | Đã làm và đã chạy thử thật | [ví dụ B](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>), `ai_video_benchmark/results/repair_20261224_114142/` |
 | Tạo lại cho lỗi ngữ nghĩa qua Dream | **Có người trong vòng lặp:** hệ thống tự viết prompt; người gửi lên Dream và tải video về | [ví dụ A](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>), `regen_logo_job.json` |
-| Tự chấm lại sau khi sửa, kiểm thoái lui | Đã làm và đã chạy thử thật | [mục 1.3 và 1.5](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>) |
-| Trạng thái theo từng lỗi (FIXED / PARTIALLY_FIXED / UNRESOLVED / NEEDS_HUMAN_REVIEW) | **Chưa làm.** Hiện trạng thái tính cho cả phiên | [mục 1.4](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>) |
+| Tự chấm lại sau khi sửa, kiểm thoái lui | Đã làm và đã chạy thử thật | [mục 1.4 và 1.6](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>) |
+| Trạng thái theo từng lỗi (FIXED / PARTIALLY_FIXED / UNRESOLVED / NEEDS_HUMAN_REVIEW) | **Chưa làm.** Hiện trạng thái tính cho cả phiên | [mục 1.5 và 4.7](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>) |
 | Trường nguyên nhân và truy vết (`root_cause_hypothesis`, `trace_ref`) trong phản hồi | **Chưa đủ:** hai trường này vẫn để trống | [ảnh 4](docs/screenshots/04_phan_hoi_cau_truc_cho_agent.jpg) |
 | Dùng được với video quảng bá thật, chưa thấy bao giờ | **Chưa chứng minh.** Mới thử trên 11 ca của một sản phẩm, là tập dùng khi phát triển | [mục 4](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>) |
 

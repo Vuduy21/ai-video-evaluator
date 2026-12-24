@@ -6,7 +6,7 @@ Tài liệu này bổ sung cho [đặc tả phương án A](<spec/Pipeline tự 
 2. Hai ví dụ trọn vòng lấy từ lần chạy thật:
    - ca logo "ZIVO": tạo lại, có người bấm tạo trên Dream;
    - ca đứng hình: sửa hoàn toàn tự động, có một lần sửa bị bỏ.
-3. Kiểm chứng: nhãn do ai gán, số ca mỗi lớp, ma trận nhầm lẫn, chỉ số sửa kèm mẫu số, và các giới hạn.
+3. Kiểm chứng: nhãn do ai gán, số ca mỗi loại nhãn, bảng đối chiếu quyết định mong đợi và quyết định hệ thống, chỉ số sửa kèm mẫu số, và các giới hạn.
 
 Mọi con số dưới đây lấy từ các tệp kết quả đã lưu trong repo. Không có ví dụ minh họa nào.
 
@@ -45,7 +45,25 @@ Luật chọn trong mỗi vòng, theo thứ tự:
 4. Lỗi chặn mà đã thử hết cách sửa thì chuyển sang tạo lại.
 5. Chỉ còn lỗi mơ hồ thì chuyển người duyệt.
 
-### 1.3. Kiểm thoái lui và luật giữ hoặc bỏ
+### 1.3. Cổng nào là bắt buộc, và khi nào một cổng "không áp dụng"
+
+Danh sách cổng bắt buộc **tính riêng cho từng video**, theo dữ liệu có trong brief (`thresholds.yaml`, mục `required_gates`; code ở `decision_engine.required_gate_ids`):
+
+| Cổng | Bắt buộc khi nào |
+| --- | --- |
+| G1, G2 | Luôn luôn |
+| G3 (chữ trên hình khớp chữ được duyệt) | Chỉ khi brief có `approved_text` |
+| G4 (không có cụm từ cấm) | Chỉ khi có danh sách từ cấm |
+| G5, G6, G7 | Khi tầng model chạy thật |
+
+Trong kết quả, cả hai trường hợp dưới đây đều ghi trạng thái `not_measured`. Nhưng chúng xử lý khác nhau:
+
+- **Cổng không áp dụng.** Brief không có dữ liệu để kiểm, nên cổng không nằm trong danh sách bắt buộc (`meta.required_gates` trong `result.json`). Cổng này không chặn READY.
+- **Cổng bắt buộc nhưng chưa đo được** (ví dụ OCR không chạy, hoặc model lỗi). Quyết định tối đa là REVIEW, **không bao giờ READY**.
+
+Rủi ro còn lại: nếu brief đáng lẽ phải có chữ được duyệt mà người nhập bỏ trống, G3 sẽ không được kiểm. Đây là trách nhiệm của bước nhập brief. Hệ thống chỉ ghi rõ là G3 không áp dụng, chứ không tự phát hiện được thiếu sót này.
+
+### 1.4. Kiểm thoái lui và luật giữ hoặc bỏ
 
 Sau **mỗi** lần sửa, video được chấm lại bằng chính bộ đánh giá, rồi so với bản hiện hành:
 
@@ -60,7 +78,13 @@ Sau **mỗi** lần sửa, video được chấm lại bằng chính bộ đánh
 - **Kết quả cuối** luôn là **bản tốt nhất đã được giữ**, không phải bản cuối cùng tạo ra.
 - **Model chấm lỗi** (lỗi mạng, quá thời gian) thì chấm lại một lần; vẫn lỗi thì ghi "lỗi chấm" và dừng. Không bao giờ coi lỗi chấm là bằng chứng bản sửa đạt hay không đạt.
 
-### 1.4. Điều kiện dừng và trạng thái cuối
+**Rủi ro: kiểm thoái lui phụ thuộc vào model chấm.** Mỗi bản sửa chỉ được chấm một lần, nên điểm dao động có thể gây lỗi theo hai chiều:
+- **bỏ nhầm một bản sửa tốt.** Đã xảy ra ở ca d02: xóa chữ không thể làm hỏng chuyển động, nhưng C05 vẫn tụt và bản sửa bị bỏ;
+- **giữ nhầm một bản sửa làm giảm chất lượng.** Điều này xảy ra nếu model không thấy lỗi mà bước sửa gây ra. Chưa ghi nhận ca nào, nhưng bộ thử quá nhỏ để loại trừ.
+
+Hai hướng xử lý (chấm lặp lấy trung vị; chỉ tính thoái lui khi cả hai model cùng thấy) **chưa được làm và chưa được thử nghiệm**. Phải đo trên bộ thử, cả độ lặp lại lẫn tỉ lệ bỏ nhầm và giữ nhầm, rồi mới dùng thật. Cho đến lúc đó, kết quả giữ hay bỏ của vòng tự sửa là khuyến nghị, không phải kết luận cuối.
+
+### 1.5. Điều kiện dừng và trạng thái cuối
 
 | Trạng thái | Khi nào |
 | --- | --- |
@@ -72,7 +96,7 @@ Sau **mỗi** lần sửa, video được chấm lại bằng chính bộ đánh
 
 Hiện trạng thái này tính **cho cả phiên**, chưa tính cho từng lỗi. Trạng thái theo từng lỗi (FIXED / PARTIALLY_FIXED / UNRESOLVED / NEEDS_HUMAN_REVIEW) là việc sau.
 
-### 1.5. Bốn kết quả khác nhau, không được đánh đồng
+### 1.6. Bốn kết quả khác nhau, không được đánh đồng
 
 | Kết quả | Nghĩa là gì | Ghi ở đâu trong nhật ký phiên |
 | --- | --- | --- |
@@ -139,13 +163,13 @@ Vì có lỗi nặng (G6 trượt, C01 dưới sàn), luật chọn **tạo lạ
 | Mục | Kết quả |
 | --- | --- |
 | G1, G2, G4, G5, G6, G7 | đạt |
-| G3 | không đo, vì brief không có chữ được duyệt |
+| G3 | không áp dụng: brief không có chữ được duyệt, nên G3 không nằm trong danh sách cổng bắt buộc (xem mục 1.3) |
 | Điểm | C01 = 5 · C02 = 4 · C03 = 4,5 · C04 = 3,5 · C05 = 4 |
 | Hai model | không lệch nhau |
 | Lỗi đích đã hết | `brand_logo`, `product_shape`, `content`, `motion_regen` |
 
 **Bước 6: Vì sao READY.** Đủ cả bốn điều kiện:
-- mọi cổng bắt buộc đạt;
+- mọi cổng bắt buộc đạt. Với video này, danh sách bắt buộc ghi trong `result.json` là G1, G2, G4, G5, G6, G7. G3 không có trong danh sách vì brief không có chữ được duyệt. Hệ thống không bỏ qua một cổng bắt buộc: nếu G3 bắt buộc mà không đo được, quyết định tối đa chỉ là REVIEW;
 - từng điểm C01–C05 đạt sàn;
 - `ready_score` ≥ 70;
 - hai model đồng thuận.
@@ -202,7 +226,7 @@ Chấm lại: quyết định **REVIEW**, 77,8 điểm. Mọi cổng đạt. L�
 - **3 ca lỗi do Dream tạo:** nhãn gán bằng cách xem nhanh. Tệp nhãn vẫn ghi `human_label: "chua_xem_ky"` (chưa xem kỹ) cho cả 3 ca.
 - **Hai ca có nhãn là một khoảng:** video gốc (READY hoặc REVIEW) và ca giật (NOT READY hoặc REVIEW).
 
-### 4.2. Số ca mỗi lớp
+### 4.2. Số ca mỗi loại nhãn
 
 | Nhãn mong đợi | Số ca |
 | --- | --- |
@@ -214,30 +238,35 @@ Chấm lại: quyết định **REVIEW**, 77,8 điểm. Mọi cổng đạt. L�
 
 **Bộ này không có ca nào chỉ mang nhãn READY**, nên **không đo được tỉ lệ báo READY nhầm**. Đó lại là lỗi nguy hiểm nhất: hệ thống duyệt một video có lỗi. Kết quả dưới đây không nói gì về tỉ lệ đó.
 
-### 4.3. Ma trận nhầm lẫn của ba lần chạy đánh giá (ngày 23/12)
+### 4.3. Bảng đối chiếu quyết định mong đợi và quyết định hệ thống (ba lần chạy ngày 23/12)
 
-Mỗi hàng là nhãn mong đợi, mỗi cột là quyết định của hệ thống. Nguồn: `ai_video_benchmark/results/zyvo_run*/`.
+Đây là **bảng đối chiếu quyết định** (decision agreement matrix), **không phải** ma trận nhầm lẫn đa lớp thông thường:
+- Một số nhãn mong đợi là **một khoảng** cho phép nhiều quyết định hợp lệ, ví dụ "NOT READY hoặc REVIEW". Vì vậy mỗi hàng là một **tập quyết định chấp nhận được**, không phải một lớp.
+- **Cách tính khớp:** một ca khớp nếu quyết định của hệ thống nằm trong tập chấp nhận được của ca đó. Ví dụ, ca "NOT READY hoặc REVIEW" mà hệ thống trả NOT READY thì tính là khớp.
+- Không đọc bảng này như ma trận nhầm lẫn tiêu chuẩn: không suy ra precision, recall hay F1 theo từng lớp từ đây.
+
+Mỗi hàng là nhãn mong đợi, mỗi cột là quyết định của hệ thống. Ô khớp in đậm. Nguồn: `ai_video_benchmark/results/zyvo_run*/`.
 
 **Run 1** (một model chấm thật, không ảnh master) và **Run 2** (hai model, không ảnh master) cho kết quả giống hệt nhau:
 
 | Nhãn mong đợi \ Hệ thống trả | READY | REVIEW | NOT READY |
 | --- | --- | --- | --- |
-| Chỉ NOT READY (8) | 0 | **1** (lon méo) | 7 |
-| NOT READY hoặc REVIEW (1) | 0 | 0 | 1 |
-| Chỉ REVIEW (1) | 0 | 1 | 0 |
-| READY hoặc REVIEW (1) | 0 | 1 | 0 |
+| Chỉ NOT READY (8) | 0 | 1 (lon méo, **không khớp**) | **7** |
+| NOT READY hoặc REVIEW (1) | 0 | 0 | **1** |
+| Chỉ REVIEW (1) | 0 | **1** | 0 |
+| READY hoặc REVIEW (1) | 0 | **1** | 0 |
 
 **Run 3** (hai model, có ảnh master):
 
 | Nhãn mong đợi \ Hệ thống trả | READY | REVIEW | NOT READY |
 | --- | --- | --- | --- |
-| Chỉ NOT READY (8) | 0 | 0 | 8 |
-| NOT READY hoặc REVIEW (1) | 0 | 0 | 1 |
-| Chỉ REVIEW (1) | 0 | 1 | 0 |
-| READY hoặc REVIEW (1) | 0 | 1 | 0 |
+| Chỉ NOT READY (8) | 0 | 0 | **8** |
+| NOT READY hoặc REVIEW (1) | 0 | 0 | **1** |
+| Chỉ REVIEW (1) | 0 | **1** | 0 |
+| READY hoặc REVIEW (1) | 0 | **1** | 0 |
 
 **Đọc kết quả:**
-- Khớp nhãn: 10/11, 10/11, rồi 11/11.
+- Khớp nhãn (theo cách tính ở trên): 10/11, 10/11, rồi 11/11.
 - Ca sai duy nhất ở run 1 và run 2 là lon méo: hệ thống trả REVIEW thay vì NOT READY, vì không có ảnh master thì G6 chỉ là "không chắc".
 - **Không lần chạy nào trả READY cho ca nào.** Ngay video gốc cũng chỉ ra REVIEW.
 - Với 11 ca, mình chỉ báo số đếm, không tính precision, recall hay F1, vì các chỉ số đó sẽ gây hiểu nhầm.
@@ -285,7 +314,10 @@ Hai con số không được gộp thành một chỉ số chung. Vì sửa đư
 ### 4.7. Việc sau, không thuộc lần sửa này
 
 1. Điền `root_cause_hypothesis` (quan sát được / nghi ngờ / chưa rõ) và `trace_ref` trong phản hồi.
-2. Trạng thái theo từng lỗi: FIXED / PARTIALLY_FIXED / UNRESOLVED / NEEDS_HUMAN_REVIEW.
-3. Kiểm thoái lui chịu được dao động của model, để tránh bỏ nhầm như ca d02: chấm lặp lấy trung vị, hoặc chỉ tính thoái lui khi cả hai model cùng thấy điểm tụt.
-4. Bộ thử độc lập, có người duyệt, có ca chỉ mang nhãn READY, và có phần giữ riêng để nghiệm thu cuối.
+2. **Trạng thái theo từng lỗi:** FIXED / PARTIALLY_FIXED / UNRESOLVED / NEEDS_HUMAN_REVIEW. Đây là khoảng trống thật.
+   - Ví dụ: một video có ba lỗi là logo sai, đứng hình và sản phẩm méo.
+   - Người dùng cần biết lỗi nào đã sửa, lỗi nào còn, lỗi nào cần người xem.
+   - Hiện nhật ký có `regression.resolved` từng vòng, nhưng trạng thái cuối chỉ tính cho cả phiên.
+3. Kiểm thoái lui chịu được dao động của model, để tránh bỏ nhầm như ca d02: chấm lặp lấy trung vị, hoặc chỉ tính thoái lui khi cả hai model cùng thấy điểm tụt. **Phải thử nghiệm trên bộ thử trước khi dùng thật** (mục 1.4).
+4. **Kiểm chứng độc lập:** bộ thử có người duyệt, có ca chỉ mang nhãn READY, có video thật chưa dùng khi phát triển, và có phần giữ riêng để nghiệm thu cuối. Hiện chưa có.
 5. Đo tỉ lệ báo READY nhầm.
