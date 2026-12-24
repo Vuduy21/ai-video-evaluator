@@ -111,7 +111,7 @@ Vòng lặp dừng khi video đạt READY, khi hết số vòng (tối đa 3) ho
 
 **Tổng hợp:**
 - Sửa được 5/7 lỗi cài vào.
-- Bắt được 4 lỗi do chính bước sửa gây ra.
+- 3/8 bản sửa bị bỏ vì thoái lui cứng: 2 bản có lỗi thật do bước sửa gây ra (d03a, d03b), 1 bản bỏ nhầm do dao động của model chấm (d02).
 - Không có ca đối chứng nào bị sửa nhầm.
 
 Sau bước này **chưa ca nào lên READY**. Lý do là video gốc của Dream vẽ lon lệch thiết kế so với ảnh master; lỗi đó chỉ tạo lại mới sửa được.
@@ -125,7 +125,7 @@ Sau bước này **chưa ca nào lên READY**. Lý do là video gốc của Drea
 
 ### 2.5. Ba phát hiện
 
-1. **Kiểm thoái lui bắt được lỗi do chính bước sửa gây ra,** những lỗi mà số đo trên tệp không thấy: nội suy làm méo chữ, hòa dần tạo "bóng ma", nới khung không cứu được lon đã bị kéo méo.
+1. **Kiểm thoái lui bắt được lỗi do chính bước sửa gây ra,** những lỗi mà số đo trên tệp không thấy: nội suy làm méo chữ (d03b), hòa dần tạo "bóng ma" (d03a).
    - Chế độ chỉ dùng số đo báo sửa được 6/7, nhưng bỏ sót các lỗi này.
    - Vì vậy bước nghiệm thu phải có model nhìn hình.
 2. **Kiểm thoái lui còn nhạy với dao động của model chấm** (ca d02). Phần này chưa sửa.
@@ -190,3 +190,22 @@ python scripts/run_repair_pack.py                      # chạy thật (cần kh
 - **Bước tạo lại vẫn do người bấm trên Dream**, vì chưa có API. Code đã có chỗ cắm hàm tạo video.
 - **Chưa tự chèn lại chữ được duyệt** vào video tạo lại.
 - **Kết quả mới đủ chứng minh cơ chế, chưa phải số thống kê.** Bộ thử có 11 ca; vòng tạo lại mới thử 2 ca, mỗi ca 1 lần.
+- **Chưa có trạng thái theo từng lỗi** (FIXED / PARTIALLY_FIXED / UNRESOLVED / NEEDS_HUMAN_REVIEW), và hai trường `root_cause_hypothesis`, `trace_ref` vẫn để trống.
+- **Chưa có tập kiểm tra độc lập:** cần ca chỉ mang nhãn READY, có người duyệt, có phần giữ riêng.
+- **Chưa đo được tỉ lệ báo READY nhầm**, vì bộ thử hiện không có ca nào chỉ mang nhãn READY.
+
+### 2.10. Sửa tài liệu sau review (24/12, chỉ sửa tài liệu)
+
+Sau vòng review, mình sửa tài liệu theo yêu cầu của người review. Không đổi mã nguồn, không chạy model, không tốn chi phí.
+
+- **Thêm bảng hiện trạng từng năng lực** ở đầu README. Mỗi dòng kèm bằng chứng và nói rõ phần nào chưa làm.
+- **Thêm tài liệu mới** [Phương án A: luật sửa, ví dụ trọn vòng và kiểm chứng](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>), gồm:
+  - luật sửa gom về một chỗ, phân biệt bốn kết quả: lệnh sửa chạy xong, lỗi đích đã hết, video đạt đánh giá chung, bản sửa được giữ;
+  - ví dụ A: ca logo "ZIVO", tạo lại có người bấm trên Dream;
+  - ví dụ B: ca đứng hình, sửa tự động, lần 1 bị bỏ, lần 2 được giữ;
+  - kiểm chứng: nhãn do ai gán, ma trận nhầm lẫn từng lần chạy, chỉ số sửa kèm mẫu số, và các giới hạn.
+- **Thêm hai ảnh** trước và sau: `docs/screenshots/09_*.jpg`, `10_*.jpg`.
+- **Sửa hai chỗ sai trong tài liệu đã đẩy lên:**
+  - Bản gốc ca logo trước đây ghi "G5 trượt". Đúng là **G6 trượt, G5 không chắc, C01 = 2,5**.
+  - Trước đây ghi "bắt được 4 lỗi do chính bước sửa gây ra", kể cả "nới khung không cứu được lon bị kéo méo". Đúng là **3/8 bản sửa bị bỏ**, với 4 mục thoái lui cứng. Trong đó 2 bản có lỗi thật do bước sửa gây ra (d03a, d03b); bản d02 (2 mục) bị bỏ nhầm do dao động của model. Bản nới khung ở d04a được **giữ** ở lần chạy chính thức, không phải thoái lui.
+  - Đã sửa ở README, tệp này, đặc tả phương án A (mục tóm tắt, 6.3, 6.4) và `regen_round.md`.

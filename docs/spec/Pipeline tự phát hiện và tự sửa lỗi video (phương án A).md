@@ -19,7 +19,9 @@ Pipeline nhận một video do AI tạo, tự tìm lỗi bằng hệ thống đ�
 | An toàn | Kiểm thoái lui, giới hạn vòng, giữ bản tốt nhất, không ghi đè tệp gốc |
 | Truy vết | Mỗi vòng lưu lệnh ffmpeg, prompt, điểm trước và sau, lý do giữ hoặc bỏ |
 | Kiểm chứng | Bộ lỗi cài sẵn (biết đáp án) và lỗi thật từ Dream; chỉ số chính là tỉ lệ lọt lỗi |
-| Kết quả (model thật) | Sửa được 5/7 lỗi cài vào; bắt được 4 thoái lui do chính bước sửa gây ra; 0 ca đối chứng bị sửa nhầm. Vòng tạo lại trên Dream: ca logo "ZIVO" lên **READY**, ca lon méo từ NOT READY lên REVIEW (mục 6.4) |
+| Kết quả (model thật) | Sửa được 5/7 lỗi cài vào; 3/8 bản sửa bị bỏ vì thoái lui cứng (2 bản có lỗi thật do bước sửa gây ra, 1 bản bỏ nhầm do dao động của model chấm); 0 ca đối chứng bị sửa nhầm. Vòng tạo lại trên Dream: ca logo "ZIVO" lên **READY**, ca lon méo từ NOT READY lên REVIEW (mục 6.4) |
+
+Luật sửa gom về một chỗ, hai ví dụ trọn vòng và số liệu kiểm chứng (viết sau review 24/12): [Phương án A: luật sửa, ví dụ trọn vòng và kiểm chứng](<../Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>).
 
 ## 1. Bài toán và phạm vi
 
@@ -188,7 +190,7 @@ Claude Sonnet 5.5 + GPT-5.4-mini, kèm ảnh master. Khoảng 22 lần chấm, k
 
 **Tóm tắt:**
 - **Lỗi cài vào đã sửa: 5/7.** 2 ca còn lại bị chính cơ chế an toàn chặn.
-- Bản sửa bị bỏ: 3. Thoái lui bắt được: 4.
+- Bản sửa bị bỏ: 3/8, gồm 4 mục thoái lui cứng. Trong đó 2 bản có lỗi thật do bước sửa gây ra (d03a, d03b); 1 bản (d02, 2 mục C02 và C05) là bỏ nhầm do dao động của model chấm.
 - Video đối chứng bị sửa nhầm: 0.
 - Mỗi ca 1–2 vòng.
 - **READY sau sửa cố định: 0**, vì hai lý do dưới đây. Sau vòng tạo lại trên Dream, ca logo lên READY (mục 6.4).
@@ -200,8 +202,9 @@ Claude Sonnet 5.5 + GPT-5.4-mini, kèm ảnh master. Khoảng 22 lần chấm, k
    - Từ đó sửa luật: chỉ ưu tiên tạo lại khi lỗi ngữ nghĩa là **lỗi nặng**, tức cổng trượt hoặc điểm vào vùng NOT READY.
 2. **Kiểm thoái lui bắt được lỗi thật do chính bước sửa gây ra:**
    - nội suy chuyển động làm méo chữ trên nhãn (d03b, ở cả hai lần chạy);
-   - hòa dần qua đoạn đứng hình tạo "bóng ma" sản phẩm (d03a);
-   - nới khung không cứu được lon đã bị kéo méo (d04a).
+   - hòa dần qua đoạn đứng hình tạo "bóng ma" sản phẩm (d03a).
+
+   Ở d04a, bản nới khung (`pad_blur`) được **giữ** ở lần chạy này: lỗi tỉ lệ đã hết. Lon vẫn bẹt từ hình gốc (C02 = 3,5), nên ca này được chuyển sang tạo lại. Đó không phải thoái lui.
    
    Đây là các lỗi mà số đo trên tệp không thấy, chỉ model nhìn hình mới thấy.
 3. **Kiểm thoái lui nhạy với dao động của model chấm.** Ở d02, việc xóa chữ không thể làm thay đổi chuyển động, nhưng C05 vẫn tụt từ 4 xuống 3,5 và bản sửa bị bỏ. Ở d04a, cùng cách `pad_blur` bị bỏ ở lần chạy đầu (C02 tụt từ 4 xuống 3,5) nhưng được giữ ở lần này (C02 tăng từ 3 lên 3,5). Hướng xử lý (chưa làm):
@@ -217,7 +220,7 @@ Hai ca lỗi ngữ nghĩa thật được tạo lại trên Dream bằng đúng 
 
 | Ca | Trước | Sau 1 lần tạo lại | Trạng thái phiên |
 | --- | --- | --- | --- |
-| logo "ZIVO" | NOT READY: G5 trượt (logo sai) | **READY**, 84,4 điểm: G1–G7 đạt, C01 = 5, C02 = 4, C03 = 4,5, C04 = 3,5, C05 = 4, hai model đồng thuận | `ready` |
+| logo "ZIVO" | NOT READY: G6 trượt, G5 không chắc, C01 = 2,5 (logo ghi "ZIVO") | **READY**, 84,4 điểm: G1–G7 đạt, C01 = 5, C02 = 4, C03 = 4,5, C04 = 3,5, C05 = 4, hai model đồng thuận | `ready` |
 | lon méo | NOT READY: G6 trượt, C02 = 2 | **REVIEW**, 90 điểm: G1–G7 đạt, C02 = 4,5; hai model lệch nhau ở C04 (3 và 5) | `needs_human`; **người duyệt chấp nhận** |
 
 **Nhận xét:**
