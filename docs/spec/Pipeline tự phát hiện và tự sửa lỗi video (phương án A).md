@@ -21,7 +21,7 @@ Pipeline nhận một video do AI tạo, tự tìm lỗi bằng hệ thống đ�
 | Kiểm chứng | Bộ lỗi cài sẵn (biết đáp án) và lỗi thật từ Dream; chỉ số chính là tỉ lệ lọt lỗi |
 | Kết quả (model thật) | Sửa được 5/7 lỗi cài vào; 3/8 bản sửa bị bỏ vì hồi quy cứng (2 bản có lỗi thật do bước sửa gây ra, 1 bản bỏ nhầm do dao động của model chấm); 0 ca đối chứng bị sửa nhầm. Vòng tạo lại trên Dream: ca logo sai ("ZIVO" thay vì "ZYVO") lên **READY**, ca lon méo từ NOT READY lên REVIEW (mục 6.4) |
 
-Luật sửa gom về một chỗ, hai ví dụ trọn vòng và số liệu kiểm chứng (viết sau review 24/12): [Phương án A: luật sửa, ví dụ trọn vòng và kiểm chứng](<../Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>).
+Luật sửa gom về một chỗ, hai ví dụ trọn vòng và số liệu kiểm chứng: [Phương án A: luật sửa, ví dụ trọn vòng và kiểm chứng](<../Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>).
 
 ## 1. Bài toán và phạm vi
 

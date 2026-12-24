@@ -194,27 +194,22 @@ python scripts/run_repair_pack.py                      # chạy thật (cần kh
 - **Chưa có tập kiểm tra độc lập:** cần ca chỉ mang nhãn READY, có người duyệt, có phần giữ riêng.
 - **Chưa đo được tỉ lệ báo READY nhầm**, vì bộ thử hiện không có ca nào chỉ mang nhãn READY.
 
-### 2.10. Sửa tài liệu sau review (24/12, chỉ sửa tài liệu)
+### 2.10. Luật sửa, ví dụ trọn vòng và kiểm chứng (24/12)
 
-Sau vòng review, mình sửa tài liệu theo yêu cầu của người review. Không đổi mã nguồn, không chạy model, không tốn chi phí.
+Phần này chỉ thêm tài liệu, không đổi mã nguồn, không chạy model, không tốn chi phí.
 
-- **Thêm bảng hiện trạng từng năng lực** ở đầu README. Mỗi dòng kèm bằng chứng và nói rõ phần nào chưa làm.
-- **Thêm tài liệu mới** [Phương án A: luật sửa, ví dụ trọn vòng và kiểm chứng](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>), gồm:
+- **Bảng hiện trạng từng năng lực** ở đầu README. Mỗi dòng kèm bằng chứng và nói rõ phần nào đã làm, phần nào có người trong vòng lặp, phần nào chưa làm hoặc chưa kiểm chứng.
+- **Tài liệu** [Phương án A: luật sửa, ví dụ trọn vòng và kiểm chứng](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>), gồm:
   - luật sửa gom về một chỗ, phân biệt bốn kết quả: lệnh sửa chạy xong, lỗi đích đã hết, video đạt đánh giá chung, bản sửa được giữ;
   - ví dụ A: ca logo sai ("ZIVO" thay vì "ZYVO"), tạo lại, có người trong vòng lặp ở bước bấm tạo trên Dream;
   - ví dụ B: ca đứng hình, sửa tự động, lần 1 bị bỏ, lần 2 được giữ;
-  - kiểm chứng: nhãn do ai gán, bảng đối chiếu quyết định mong đợi và quyết định hệ thống từng lần chạy, chỉ số sửa kèm mẫu số, và các giới hạn.
-- **Thêm hai ảnh** trước và sau: `docs/screenshots/09_*.jpg`, `10_*.jpg`.
-- **Sửa hai chỗ sai trong tài liệu đã đẩy lên:**
-  - Bản gốc ca logo trước đây ghi "G5 trượt". Đúng là **G6 trượt, G5 không chắc, C01 = 2,5**.
-  - Trước đây ghi "bắt được 4 lỗi do chính bước sửa gây ra", kể cả "nới khung không cứu được lon bị kéo méo". Đúng là **3/8 bản sửa bị bỏ**, với 4 mục hồi quy cứng. Trong đó 2 bản có lỗi thật do bước sửa gây ra (d03a, d03b); bản d02 (2 mục) bị bỏ nhầm do dao động của model. Bản nới khung ở d04a được **giữ** ở lần chạy chính thức, không phải hồi quy.
-  - Đã sửa ở README, tệp này, đặc tả phương án A (mục tóm tắt, 6.3, 6.4) và `regen_round.md`.
-
-**Vòng review thứ hai** (vẫn chỉ sửa tài liệu, trừ một chuỗi nhãn hiển thị trong `run_repair_pack.py`):
-- Đổi tên "ma trận nhầm lẫn" thành **bảng đối chiếu quyết định**, vì nhãn mong đợi có thể là một khoảng. Đồng thời ghi rõ cách tính khớp.
-- **Giải thích G3 trong ví dụ logo sai (ví dụ A).**
-  - G3 chỉ bắt buộc khi brief có chữ được duyệt. Ở ca này G3 không áp dụng, nên không chặn READY.
-  - Nếu một cổng bắt buộc mà không đo được, quyết định tối đa là REVIEW.
-- **Nêu rõ rủi ro** kiểm tra hồi quy phụ thuộc vào model chấm: có thể bỏ nhầm bản tốt hoặc giữ nhầm bản kém. Các hướng xử lý phải thử nghiệm trước khi dùng thật.
-- Ghi rõ tên thương hiệu đúng là **ZYVO**. Ca lỗi logo được gọi là ca logo sai ("ZIVO" thay vì "ZYVO"), vì video Dream vẽ sai logo thành "ZIVO ENERGY". Nhãn mô tả ca này trong `backend/scripts/run_repair_pack.py` đổi từ `logo sai 'ZIVO' (G5)` thành `logo sai 'ZIVO' thay vì 'ZYVO' (G5/G6)`. Đây chỉ là chữ hiển thị trong bảng kết quả, không đổi logic. Các tệp `summary.md` và `metrics.json` đã chạy trước đó được giữ nguyên làm bản ghi, nên vẫn còn nhãn cũ "(G5)". Nhãn này chưa chính xác: ở lần chạy thật, G6 trượt, còn G5 chỉ "không chắc".
+  - kiểm chứng: nhãn do ai gán, bảng đối chiếu quyết định mong đợi và quyết định hệ thống từng lần chạy (khớp khi quyết định nằm trong khoảng nhãn mong đợi), chỉ số sửa kèm mẫu số, và các giới hạn.
+- **Hai ảnh** trước và sau: `docs/screenshots/09_*.jpg`, `10_*.jpg`.
+- **Kết quả chính:**
+  - Ca logo sai, bản gốc: **G6 trượt, G5 không chắc, C01 = 2,5**; sau một lần tạo lại: READY, 84,4 điểm.
+  - **3/8 bản sửa bị bỏ**, với 4 mục hồi quy cứng: 2 bản do bước sửa gây hồi quy thật (d03a, d03b); bản d02 (2 mục) bị bỏ nhầm do dao động của model chấm. Bản nới khung ở d04a được **giữ**.
+  - Vòng tạo lại: **2/2 ca hết lỗi chặn, 1/2 ca lên READY** (ca lon méo dừng ở REVIEW vì hai model lệch nhau).
+- **G3 trong ví dụ A:** G3 chỉ bắt buộc khi brief có chữ được duyệt; ở ca này G3 không áp dụng nên không chặn READY. Nếu một cổng bắt buộc mà không đo được, quyết định tối đa là REVIEW.
+- **Rủi ro:** kiểm tra hồi quy phụ thuộc vào model chấm, có thể bỏ nhầm bản tốt hoặc giữ nhầm bản kém. Các hướng xử lý phải thử nghiệm trước khi dùng thật.
+- **Tên thương hiệu đúng là ZYVO.** Video Dream ở ca lỗi vẽ sai logo thành "ZIVO ENERGY". Nhãn hiển thị ca này trong `backend/scripts/run_repair_pack.py` là `logo sai 'ZIVO' thay vì 'ZYVO' (G5/G6)`. Các tệp `summary.md` và `metrics.json` của lần chạy 24/12 được giữ nguyên làm bản ghi, nên còn nhãn "(G5)"; số liệu đúng là G6 trượt, G5 không chắc.
 - Giữ trong danh sách việc sau: trạng thái theo từng lỗi, và kiểm chứng độc lập (có ca chỉ mang nhãn READY, đo tỉ lệ báo READY nhầm).

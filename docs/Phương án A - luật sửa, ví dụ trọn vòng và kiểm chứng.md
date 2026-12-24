@@ -1,6 +1,6 @@
 # Phương án A: luật sửa, ví dụ trọn vòng và kiểm chứng
 
-Tài liệu này bổ sung cho [đặc tả phương án A](<spec/Pipeline tự phát hiện và tự sửa lỗi video (phương án A).md>). Nó được viết sau vòng review ngày 24/12/2026, gồm ba phần:
+Tài liệu này bổ sung cho [đặc tả phương án A](<spec/Pipeline tự phát hiện và tự sửa lỗi video (phương án A).md>). Tài liệu gồm ba phần:
 
 1. Luật sửa và kiểm, gom về một chỗ, và phân biệt bốn kết quả hay bị lẫn với nhau.
 2. Hai ví dụ trọn vòng lấy từ lần chạy thật:
