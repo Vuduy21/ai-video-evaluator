@@ -1,0 +1,108 @@
+{
+ "repair_id": "r_20261224_110844_e5447d",
+ "source_video_id": "v_20261224_110844_c187d9",
+ "created_at": "2026-12-24T11:08:44",
+ "status": "awaiting_regeneration",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_110844_c187d9",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "NOT READY",
+    "decision_reason": "C05=1 <= 2",
+    "ready_score": 58.3,
+    "rank_score": 60.5,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "uncertain",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.0,
+     "C02": 2.5,
+     "C03": 4.0,
+     "C04": 3.5,
+     "C05": 1
+    },
+    "defects": [
+     {
+      "kind": "frozen",
+      "fix_class": "deterministic",
+      "blocking": true,
+      "why": "Đứng hình 1.84 giây"
+     },
+     {
+      "kind": "product_shape_uncertain",
+      "fix_class": "escalate",
+      "blocking": true,
+      "why": "G6 không chắc: cần người xem"
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=2.5 < sàn 4: Họa tiết trên lon khác ảnh master: dải cam thành hai khối chéo tách rời với dải xanh mảnh, không phải một dải cam liền lớn kèm các đường xanh song song. Lon trong video cũng có tỉ lệ hơi thấp và to hơn so với lon master."
+     }
+    ],
+    "blocking": [
+     "frozen",
+     "product_shape",
+     "product_shape_uncertain"
+    ]
+   },
+   "accepted": true,
+   "elapsed_seconds": 20.42
+  }
+ ],
+ "tried": {},
+ "regenerations": 0,
+ "pending_regeneration": {
+  "prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product).",
+  "settings": {
+   "aspect_ratio": "9:16",
+   "duration_seconds": 4.0,
+   "min_resolution": [
+    720,
+    1280
+   ]
+  },
+  "attach_reference": true,
+  "addresses": [
+   "product_shape"
+  ],
+  "rules_version": "regen_rules_v1",
+  "parent_video_id": "v_20261224_110844_c187d9",
+  "requested_at": "2026-12-24T11:09:04",
+  "defects": [
+   {
+    "kind": "product_shape",
+    "why": "C02=2.5 < sàn 4: Họa tiết trên lon khác ảnh master: dải cam thành hai khối chéo tách rời với dải xanh mảnh, không phải một dải cam liền lớn kèm các đường xanh song song. Lon trong video cũng có tỉ lệ hơi thấp và to hơn so với lon master."
+   }
+  ]
+ },
+ "best_video_id": "v_20261224_110844_c187d9",
+ "final": null,
+ "updated_at": "2026-12-24T11:09:04",
+ "regen_kinds": [
+  "product_shape"
+ ]
+}

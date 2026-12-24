@@ -1,0 +1,107 @@
+{
+ "repair_id": "r_20261224_110804_796d5a",
+ "source_video_id": "v_20261224_110804_2d3583",
+ "created_at": "2026-12-24T11:08:04",
+ "status": "awaiting_regeneration",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_110804_2d3583",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "NOT READY",
+    "decision_reason": "G3 fail",
+    "ready_score": 78.3,
+    "rank_score": 79.5,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "fail",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "pass",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.5,
+     "C02": 3.0,
+     "C03": 4.0,
+     "C04": 3.5,
+     "C05": 4.5
+    },
+    "defects": [
+     {
+      "kind": "text",
+      "fix_class": "deterministic",
+      "blocking": true,
+      "why": "chữ sai so với bản duyệt 'ZYVO - Tiếp năng lượng mỗi ngày'"
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3 < sàn 4: Thiết kế nhãn khác ảnh master: dải cam chia thành hai đoạn chéo ngược chiều quanh logo, thay vì một dải cam rộng chạy chéo liền mạch; số đường kẻ xanh và vị trí cũng khác."
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C04: {'claude': 2, 'openai': 5}"
+     }
+    ],
+    "blocking": [
+     "product_shape",
+     "text"
+    ]
+   },
+   "accepted": true,
+   "elapsed_seconds": 19.34
+  }
+ ],
+ "tried": {},
+ "regenerations": 0,
+ "pending_regeneration": {
+  "prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product). Do not render any on-screen captions or slogans; text is added in post-production.",
+  "settings": {
+   "aspect_ratio": "9:16",
+   "duration_seconds": 4.0,
+   "min_resolution": [
+    720,
+    1280
+   ]
+  },
+  "attach_reference": true,
+  "addresses": [
+   "product_shape"
+  ],
+  "rules_version": "regen_rules_v1",
+  "parent_video_id": "v_20261224_110804_2d3583",
+  "requested_at": "2026-12-24T11:08:24",
+  "defects": [
+   {
+    "kind": "product_shape",
+    "why": "C02=3 < sàn 4: Thiết kế nhãn khác ảnh master: dải cam chia thành hai đoạn chéo ngược chiều quanh logo, thay vì một dải cam rộng chạy chéo liền mạch; số đường kẻ xanh và vị trí cũng khác."
+   }
+  ]
+ },
+ "best_video_id": "v_20261224_110804_2d3583",
+ "final": null,
+ "updated_at": "2026-12-24T11:08:24",
+ "regen_kinds": [
+  "product_shape"
+ ]
+}

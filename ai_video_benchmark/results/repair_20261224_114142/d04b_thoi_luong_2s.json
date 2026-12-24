@@ -1,0 +1,214 @@
+{
+ "repair_id": "r_20261224_114637_191ca6",
+ "source_video_id": "v_20261224_114637_e9c530",
+ "created_at": "2026-12-24T11:46:37",
+ "status": "awaiting_regeneration",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_114637_e9c530",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "NOT READY",
+    "decision_reason": "G2 fail: độ dài 2.00s ngoài 4.0±0.5s",
+    "ready_score": 80.0,
+    "rank_score": 80.0,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "fail",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "uncertain",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.5,
+     "C02": 3.0,
+     "C03": 4.0,
+     "C04": 4.0,
+     "C05": 4.5
+    },
+    "defects": [
+     {
+      "kind": "duration_short",
+      "fix_class": "deterministic",
+      "blocking": true,
+      "why": "ngắn 2.00s, brief 4s (làm chậm 2.00 lần)"
+     },
+     {
+      "kind": "product_shape_uncertain",
+      "fix_class": "escalate",
+      "blocking": true,
+      "why": "G6 không chắc: cần người xem"
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3 < sàn 4: Họa tiết nhãn khác ảnh master: master có một dải cam chéo lớn ở giữa kèm các vạch xanh mảnh, còn video có hai dải cam tách rời theo kiểu xoắn, tạo hình chữ S quanh logo. Đây là thay đổi thiết kế nhãn."
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C04: {'claude': 3, 'openai': 5}"
+     }
+    ],
+    "blocking": [
+     "duration_short",
+     "product_shape",
+     "product_shape_uncertain"
+    ]
+   },
+   "accepted": true,
+   "elapsed_seconds": 17.49
+  },
+  {
+   "n": 1,
+   "video_id": "v_20261224_114716_b68218",
+   "parent_video_id": "v_20261224_114637_e9c530",
+   "how": "deterministic",
+   "actions": [
+    {
+     "kind": "duration_short",
+     "strategy": "slow_interpolate",
+     "ok": true,
+     "note": "làm chậm 2.03 lần có nội suy chuyển động: 2.00 → 4 giây",
+     "command": [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "error",
+      "-i",
+      "D:\\ai-video-evaluator\\backend\\storage\\v_20261224_114637_e9c530\\video.mp4",
+      "-vf",
+      "settb=1/1000,setpts=2.03333*PTS,minterpolate=fps=30:mi_mode=mci:mc_mode=aobmc:vsbmc=1",
+      "-t",
+      "4.000",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-an",
+      "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\repair_se7_4jlu\\step0_slow_interpolate.mp4"
+     ]
+    }
+   ],
+   "evaluation": {
+    "decision": "REVIEW",
+    "decision_reason": "G6 uncertain: hai model không đồng ý; C04: hai model lệch nhau {'claude': 3, 'openai': 5}",
+    "ready_score": 82.2,
+    "rank_score": 82.0,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "uncertain",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.5,
+     "C02": 3.5,
+     "C03": 4.0,
+     "C04": 4.0,
+     "C05": 4.5
+    },
+    "defects": [
+     {
+      "kind": "product_shape_uncertain",
+      "fix_class": "escalate",
+      "blocking": true,
+      "why": "G6 không chắc: cần người xem"
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3.5 < sàn 4: Họa tiết lon khác ảnh master: master có một dải cam chéo lớn và các vạch xanh mảnh song song, còn video có hai dải cam tách rời hình chữ S/chữ Z cùng vài vệt xanh ngắn. Chữ ZYVO cũng đặt trên dải đen thay vì nằm trên dải cam."
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C04: {'claude': 3, 'openai': 5}"
+     }
+    ],
+    "blocking": [
+     "product_shape",
+     "product_shape_uncertain"
+    ]
+   },
+   "accepted": true,
+   "regression": {
+    "accept": true,
+    "hard": [],
+    "soft": [],
+    "resolved": [
+     "duration_short"
+    ],
+    "unresolved": [],
+    "reason": null
+   },
+   "rejection_reason": null,
+   "elapsed_seconds": 41.42
+  }
+ ],
+ "tried": {
+  "duration_short": [
+   "slow_interpolate"
+  ]
+ },
+ "regenerations": 0,
+ "pending_regeneration": {
+  "prompt": "Cinematic vertical product shot of a ZYVO energy drink can: tall slim matte black aluminum can with ONE wide continuous orange diagonal band running from upper right to lower left and a few thin blue lines parallel to it, large white 'ZYVO' logo across the middle, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product).",
+  "settings": {
+   "aspect_ratio": "9:16",
+   "duration_seconds": 4.0,
+   "min_resolution": [
+    720,
+    1280
+   ]
+  },
+  "attach_reference": true,
+  "addresses": [
+   "product_shape"
+  ],
+  "rules_version": "regen_rules_v1",
+  "parent_video_id": "v_20261224_114716_b68218",
+  "requested_at": "2026-12-24T11:47:36",
+  "defects": [
+   {
+    "kind": "product_shape",
+    "why": "C02=3.5 < sàn 4: Họa tiết lon khác ảnh master: master có một dải cam chéo lớn và các vạch xanh mảnh song song, còn video có hai dải cam tách rời hình chữ S/chữ Z cùng vài vệt xanh ngắn. Chữ ZYVO cũng đặt trên dải đen thay vì nằm trên dải cam."
+   }
+  ]
+ },
+ "best_video_id": "v_20261224_114716_b68218",
+ "final": null,
+ "updated_at": "2026-12-24T11:47:36",
+ "regen_kinds": [
+  "product_shape"
+ ]
+}

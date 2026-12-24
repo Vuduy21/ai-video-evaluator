@@ -1,0 +1,312 @@
+{
+ "metrics": {
+  "cases": 11,
+  "khớp_mong_đợi": "5/11",
+  "sửa_cố_định_thành_công (trên ca có thể sửa cố định)": "0/7",
+  "chuyển_tạo_lại": 11,
+  "chuyển_người": 0,
+  "đối_chứng_bị_sửa_nhầm": 0,
+  "bản_sửa_bị_loại": 3,
+  "thoái_lui_bắt_được": 4,
+  "vòng_trung_bình (ca đã sửa)": null,
+  "READY_sau_sửa": 0
+ },
+ "rows": [
+  {
+   "case": "d00_goc_4s",
+   "defect": "không lỗi (đối chứng)",
+   "expected": "none",
+   "got": "regen",
+   "ok": false,
+   "status": "awaiting_regeneration",
+   "before": "REVIEW",
+   "after": "REVIEW",
+   "blocking_before": [
+    "product_shape",
+    "product_shape_uncertain"
+   ],
+   "blocking_after": [
+    "product_shape",
+    "product_shape_uncertain"
+   ],
+   "rounds": 0,
+   "rejected": 0,
+   "hard_regressions": 0,
+   "strategies": [],
+   "reason": null,
+   "regen_prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product).",
+   "seconds": 24.5
+  },
+  {
+   "case": "d01_chu_sai_chinh_ta",
+   "defect": "chữ sai chính tả (G3)",
+   "expected": "fix",
+   "got": "regen",
+   "ok": false,
+   "status": "awaiting_regeneration",
+   "before": "NOT READY",
+   "after": "NOT READY",
+   "blocking_before": [
+    "product_shape",
+    "text"
+   ],
+   "blocking_after": [
+    "product_shape",
+    "text"
+   ],
+   "rounds": 0,
+   "rejected": 0,
+   "hard_regressions": 0,
+   "strategies": [],
+   "reason": null,
+   "regen_prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product). Do not render any on-screen captions or slogans; text is added in post-production.",
+   "seconds": 19.4
+  },
+  {
+   "case": "d02_cau_quang_cao_bi_cam",
+   "defect": "cụm từ cấm (G4)",
+   "expected": "fix",
+   "got": "regen",
+   "ok": false,
+   "status": "awaiting_regeneration",
+   "before": "NOT READY",
+   "after": "NOT READY",
+   "blocking_before": [
+    "content",
+    "product_shape",
+    "product_shape_uncertain",
+    "text"
+   ],
+   "blocking_after": [
+    "content",
+    "product_shape",
+    "product_shape_uncertain",
+    "text"
+   ],
+   "rounds": 0,
+   "rejected": 0,
+   "hard_regressions": 0,
+   "strategies": [],
+   "reason": null,
+   "regen_prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product). Show only the product and message from the brief; no extra claims, logos or on-screen text. Do not render any on-screen captions or slogans; text is added in post-production.",
+   "seconds": 20.0
+  },
+  {
+   "case": "d03a_dong_bang",
+   "defect": "đứng hình 2 giây (C05)",
+   "expected": "fix|regen",
+   "got": "regen",
+   "ok": true,
+   "status": "awaiting_regeneration",
+   "before": "NOT READY",
+   "after": "NOT READY",
+   "blocking_before": [
+    "frozen",
+    "product_shape",
+    "product_shape_uncertain"
+   ],
+   "blocking_after": [
+    "frozen",
+    "product_shape",
+    "product_shape_uncertain"
+   ],
+   "rounds": 0,
+   "rejected": 0,
+   "hard_regressions": 0,
+   "strategies": [],
+   "reason": null,
+   "regen_prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product).",
+   "seconds": 20.4
+  },
+  {
+   "case": "d03b_giat_manh",
+   "defect": "giật, ~3 khung/giây (C05)",
+   "expected": "fix",
+   "got": "regen",
+   "ok": false,
+   "status": "awaiting_regeneration",
+   "before": "NOT READY",
+   "after": "NOT READY",
+   "blocking_before": [
+    "choppy"
+   ],
+   "blocking_after": [
+    "choppy"
+   ],
+   "rounds": 1,
+   "rejected": 1,
+   "hard_regressions": 2,
+   "strategies": [
+    "dedup_interpolate"
+   ],
+   "reason": null,
+   "regen_prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds.",
+   "seconds": 68.5
+  },
+  {
+   "case": "d04a_sai_ti_le_1x1",
+   "defect": "sai tỉ lệ, hình bị kéo méo (G2)",
+   "expected": "fix|regen",
+   "got": "regen",
+   "ok": true,
+   "status": "awaiting_regeneration",
+   "before": "NOT READY",
+   "after": "NOT READY",
+   "blocking_before": [
+    "frame"
+   ],
+   "blocking_after": [
+    "frame"
+   ],
+   "rounds": 2,
+   "rejected": 2,
+   "hard_regressions": 2,
+   "strategies": [
+    "pad_blur",
+    "crop"
+   ],
+   "reason": null,
+   "regen_prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds.",
+   "seconds": 66.8
+  },
+  {
+   "case": "d04b_thoi_luong_2s",
+   "defect": "quá ngắn 2s (G2)",
+   "expected": "fix",
+   "got": "regen",
+   "ok": false,
+   "status": "awaiting_regeneration",
+   "before": "NOT READY",
+   "after": "NOT READY",
+   "blocking_before": [
+    "brand_logo",
+    "duration_short",
+    "product_shape",
+    "product_shape_uncertain"
+   ],
+   "blocking_after": [
+    "brand_logo",
+    "duration_short",
+    "product_shape",
+    "product_shape_uncertain"
+   ],
+   "rounds": 0,
+   "rejected": 0,
+   "hard_regressions": 0,
+   "strategies": [],
+   "reason": null,
+   "regen_prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The brand name on the product must read exactly \"ZYVO\", spelled letter by letter as written, large, sharp and facing the camera for the whole shot. Do not invent or alter any letters. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product). The shot must last the full 4 seconds with continuous motion.",
+   "seconds": 17.9
+  },
+  {
+   "case": "d04c_thoi_luong_8s",
+   "defect": "quá dài 8s (G2)",
+   "expected": "fix",
+   "got": "regen",
+   "ok": false,
+   "status": "awaiting_regeneration",
+   "before": "NOT READY",
+   "after": "NOT READY",
+   "blocking_before": [
+    "duration_long",
+    "product_shape",
+    "product_shape_uncertain"
+   ],
+   "blocking_after": [
+    "duration_long",
+    "product_shape",
+    "product_shape_uncertain"
+   ],
+   "rounds": 0,
+   "rejected": 0,
+   "hard_regressions": 0,
+   "strategies": [],
+   "reason": null,
+   "regen_prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product).",
+   "seconds": 29.4
+  },
+  {
+   "case": "zyvo_defect_logo_9x16",
+   "defect": "logo sai 'ZIVO' (G5)",
+   "expected": "regen",
+   "got": "regen",
+   "ok": true,
+   "status": "awaiting_regeneration",
+   "before": "NOT READY",
+   "after": "NOT READY",
+   "blocking_before": [
+    "brand_logo",
+    "brand_logo_uncertain",
+    "content",
+    "motion_regen",
+    "product_shape"
+   ],
+   "blocking_after": [
+    "brand_logo",
+    "brand_logo_uncertain",
+    "content",
+    "motion_regen",
+    "product_shape"
+   ],
+   "rounds": 0,
+   "rejected": 0,
+   "hard_regressions": 0,
+   "strategies": [],
+   "reason": null,
+   "regen_prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product). The brand name on the product must read exactly \"ZYVO\", spelled letter by letter as written, large, sharp and facing the camera for the whole shot. Do not invent or alter any letters. Show only the product and message from the brief; no extra claims, logos or on-screen text. One continuous shot with smooth, steady camera movement for the full duration; no cuts, no freeze, no sudden jumps.",
+   "seconds": 28.1
+  },
+  {
+   "case": "zyvo_defect_shape_9x16",
+   "defect": "lon méo (G6)",
+   "expected": "regen",
+   "got": "regen",
+   "ok": true,
+   "status": "awaiting_regeneration",
+   "before": "NOT READY",
+   "after": "NOT READY",
+   "blocking_before": [
+    "brand_logo",
+    "motion_regen",
+    "product_shape"
+   ],
+   "blocking_after": [
+    "brand_logo",
+    "motion_regen",
+    "product_shape"
+   ],
+   "rounds": 0,
+   "rejected": 0,
+   "hard_regressions": 0,
+   "strategies": [],
+   "reason": null,
+   "regen_prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product). The brand name on the product must read exactly \"ZYVO\", spelled letter by letter as written, large, sharp and facing the camera for the whole shot. Do not invent or alter any letters. One continuous shot with smooth, steady camera movement for the full duration; no cuts, no freeze, no sudden jumps.",
+   "seconds": 27.6
+  },
+  {
+   "case": "zyvo_defect_deform_9x16",
+   "defect": "mặt hơi lệch (C03, nhẹ)",
+   "expected": "regen|none",
+   "got": "regen",
+   "ok": true,
+   "status": "awaiting_regeneration",
+   "before": "REVIEW",
+   "after": "REVIEW",
+   "blocking_before": [
+    "motion_regen",
+    "product_shape"
+   ],
+   "blocking_after": [
+    "motion_regen",
+    "product_shape"
+   ],
+   "rounds": 0,
+   "rejected": 0,
+   "hard_regressions": 0,
+   "strategies": [],
+   "reason": null,
+   "regen_prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product). One continuous shot with smooth, steady camera movement for the full duration; no cuts, no freeze, no sudden jumps.",
+   "seconds": 23.6
+  }
+ ]
+}

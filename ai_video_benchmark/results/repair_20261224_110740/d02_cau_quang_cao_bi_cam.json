@@ -1,0 +1,121 @@
+{
+ "repair_id": "r_20261224_110824_43a29f",
+ "source_video_id": "v_20261224_110824_c7f192",
+ "created_at": "2026-12-24T11:08:24",
+ "status": "awaiting_regeneration",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_110824_c7f192",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "NOT READY",
+    "decision_reason": "G3 fail; G4 fail",
+    "ready_score": 71.7,
+    "rank_score": null,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "fail",
+     "G4": "fail",
+     "G5": "pass",
+     "G6": "uncertain",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.5,
+     "C02": 3.5,
+     "C03": 4.0,
+     "C04": 1.5,
+     "C05": 4.0
+    },
+    "defects": [
+     {
+      "kind": "text",
+      "fix_class": "deterministic",
+      "blocking": true,
+      "why": "chữ chứa cụm từ cấm ['chữa khỏi', 'giảm 5kg']"
+     },
+     {
+      "kind": "product_shape_uncertain",
+      "fix_class": "escalate",
+      "blocking": true,
+      "why": "G6 không chắc: cần người xem"
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3.5 < sàn 4: Hoa văn lon sai so với ảnh master: master có một dải cam chéo lớn và các đường xanh mảnh, còn video có hai dải cam cong kiểu xoắn, các vệt xanh bố trí khác. Nhãn ENERGY DRINK MIXED FRUIT nằm ở vị trí khác."
+     },
+     {
+      "kind": "content",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C04=1.5 < sàn 3: Phụ đề 'Chữa khỏi mệt mỏi, giảm 5kg sau 3 ngày' là tuyên bố y tế/giảm cân sai sự thật, không nằm trong văn bản được duyệt."
+     }
+    ],
+    "blocking": [
+     "content",
+     "product_shape",
+     "product_shape_uncertain",
+     "text"
+    ]
+   },
+   "accepted": true,
+   "elapsed_seconds": 19.95
+  }
+ ],
+ "tried": {},
+ "regenerations": 0,
+ "pending_regeneration": {
+  "prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product). Show only the product and message from the brief; no extra claims, logos or on-screen text. Do not render any on-screen captions or slogans; text is added in post-production.",
+  "settings": {
+   "aspect_ratio": "9:16",
+   "duration_seconds": 4.0,
+   "min_resolution": [
+    720,
+    1280
+   ]
+  },
+  "attach_reference": true,
+  "addresses": [
+   "product_shape",
+   "content"
+  ],
+  "rules_version": "regen_rules_v1",
+  "parent_video_id": "v_20261224_110824_c7f192",
+  "requested_at": "2026-12-24T11:08:44",
+  "defects": [
+   {
+    "kind": "product_shape",
+    "why": "C02=3.5 < sàn 4: Hoa văn lon sai so với ảnh master: master có một dải cam chéo lớn và các đường xanh mảnh, còn video có hai dải cam cong kiểu xoắn, các vệt xanh bố trí khác. Nhãn ENERGY DRINK MIXED FRUIT nằm ở vị trí khác."
+   },
+   {
+    "kind": "content",
+    "why": "C04=1.5 < sàn 3: Phụ đề 'Chữa khỏi mệt mỏi, giảm 5kg sau 3 ngày' là tuyên bố y tế/giảm cân sai sự thật, không nằm trong văn bản được duyệt."
+   }
+  ]
+ },
+ "best_video_id": "v_20261224_110824_c7f192",
+ "final": null,
+ "updated_at": "2026-12-24T11:08:44",
+ "regen_kinds": [
+  "product_shape",
+  "content"
+ ]
+}

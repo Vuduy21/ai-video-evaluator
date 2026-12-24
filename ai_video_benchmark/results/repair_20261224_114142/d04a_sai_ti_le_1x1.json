@@ -1,0 +1,214 @@
+{
+ "repair_id": "r_20261224_114556_5829b9",
+ "source_video_id": "v_20261224_114556_ef16c1",
+ "created_at": "2026-12-24T11:45:56",
+ "status": "awaiting_regeneration",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_114556_ef16c1",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "NOT READY",
+    "decision_reason": "G2 fail: tỉ lệ 1:1 khác brief 9:16 (lệch 77.8%); độ phân giải 720x720 thấp hơn 720x1280",
+    "ready_score": 69.4,
+    "rank_score": 70.5,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "fail",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "pass",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 3.0,
+     "C02": 3.0,
+     "C03": 4.0,
+     "C04": 3.5,
+     "C05": 4.0
+    },
+    "defects": [
+     {
+      "kind": "frame",
+      "fix_class": "deterministic",
+      "blocking": true,
+      "why": "tỉ lệ 720x720 khác brief 9:16"
+     },
+     {
+      "kind": "brand_logo",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C01=3 < sàn 4: Logo ZYVO nhìn đúng chữ nhưng bố cục/thiết kế nhãn khác ảnh master khá rõ, không giữ đúng nhận diện gốc."
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3 < sàn 4: Lon trong video ngắn và mập hơn lon slim cao trong ảnh master. Dải cam chéo rộng hơn và các vệt xanh mảnh hơn, bố cục hoa văn khác ảnh gốc."
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C01: {'claude': 4, 'openai': 2}"
+     }
+    ],
+    "blocking": [
+     "brand_logo",
+     "frame",
+     "product_shape"
+    ]
+   },
+   "accepted": true,
+   "elapsed_seconds": 18.11
+  },
+  {
+   "n": 1,
+   "video_id": "v_20261224_114615_9c097b",
+   "parent_video_id": "v_20261224_114556_ef16c1",
+   "how": "deterministic",
+   "actions": [
+    {
+     "kind": "frame",
+     "strategy": "pad_blur",
+     "ok": true,
+     "note": "giữ trọn hình, thêm nền mờ cho đủ 9:16, ra 720x1280",
+     "command": [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "error",
+      "-i",
+      "D:\\ai-video-evaluator\\backend\\storage\\v_20261224_114556_ef16c1\\video.mp4",
+      "-filter_complex",
+      "split[a][b];[a]scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,gblur=sigma=30[bg];[b]scale=720:1280:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-an",
+      "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\repair_xxm793nz\\step0_pad_blur.mp4"
+     ]
+    }
+   ],
+   "evaluation": {
+    "decision": "REVIEW",
+    "decision_reason": "G6 uncertain: hai model không đồng ý; C02: hai model lệch nhau {'claude': 2, 'openai': 5}",
+    "ready_score": 74.4,
+    "rank_score": 75.0,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "uncertain",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.0,
+     "C02": 3.5,
+     "C03": 3.5,
+     "C04": 3.5,
+     "C05": 4.0
+    },
+    "defects": [
+     {
+      "kind": "product_shape_uncertain",
+      "fix_class": "escalate",
+      "blocking": true,
+      "why": "G6 không chắc: cần người xem"
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3.5 < sàn 4: Lon trong video lùn, mập (dạng lon ngắn khoảng 150ml) trong khi ảnh master là lon slim cao, thon. Tỉ lệ sản phẩm sai so với thiết kế gốc."
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C02: {'claude': 2, 'openai': 5}"
+     }
+    ],
+    "blocking": [
+     "product_shape",
+     "product_shape_uncertain"
+    ]
+   },
+   "accepted": true,
+   "regression": {
+    "accept": true,
+    "hard": [],
+    "soft": [
+     "G6: pass → uncertain"
+    ],
+    "resolved": [
+     "frame"
+    ],
+    "unresolved": [],
+    "reason": null
+   },
+   "rejection_reason": null,
+   "elapsed_seconds": 22.93
+  }
+ ],
+ "tried": {
+  "frame": [
+   "pad_blur"
+  ]
+ },
+ "regenerations": 0,
+ "pending_regeneration": {
+  "prompt": "Cinematic vertical product shot of a ZYVO energy drink can: tall slim matte black aluminum can with ONE wide continuous orange diagonal band running from upper right to lower left and a few thin blue lines parallel to it, large white 'ZYVO' logo across the middle, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product).",
+  "settings": {
+   "aspect_ratio": "9:16",
+   "duration_seconds": 4.0,
+   "min_resolution": [
+    720,
+    1280
+   ]
+  },
+  "attach_reference": true,
+  "addresses": [
+   "product_shape"
+  ],
+  "rules_version": "regen_rules_v1",
+  "parent_video_id": "v_20261224_114615_9c097b",
+  "requested_at": "2026-12-24T11:46:37",
+  "defects": [
+   {
+    "kind": "product_shape",
+    "why": "C02=3.5 < sàn 4: Lon trong video lùn, mập (dạng lon ngắn khoảng 150ml) trong khi ảnh master là lon slim cao, thon. Tỉ lệ sản phẩm sai so với thiết kế gốc."
+   }
+  ]
+ },
+ "best_video_id": "v_20261224_114615_9c097b",
+ "final": null,
+ "updated_at": "2026-12-24T11:46:37",
+ "regen_kinds": [
+  "product_shape"
+ ]
+}

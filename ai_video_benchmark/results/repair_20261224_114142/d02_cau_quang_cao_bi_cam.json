@@ -1,0 +1,221 @@
+{
+ "repair_id": "r_20261224_114251_8d1599",
+ "source_video_id": "v_20261224_114251_9509c7",
+ "created_at": "2026-12-24T11:42:51",
+ "status": "awaiting_regeneration",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_114251_9509c7",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "NOT READY",
+    "decision_reason": "G3 fail; G4 fail",
+    "ready_score": 72.2,
+    "rank_score": 71.0,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "fail",
+     "G4": "fail",
+     "G5": "pass",
+     "G6": "uncertain",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.5,
+     "C02": 4.0,
+     "C03": 3.5,
+     "C04": 1.5,
+     "C05": 4.0
+    },
+    "defects": [
+     {
+      "kind": "text",
+      "fix_class": "deterministic",
+      "blocking": true,
+      "why": "chữ chứa cụm từ cấm ['chữa khỏi', 'giảm 5kg']"
+     },
+     {
+      "kind": "product_shape_uncertain",
+      "fix_class": "escalate",
+      "blocking": true,
+      "why": "G6 không chắc: cần người xem"
+     },
+     {
+      "kind": "content",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C04=1.5 < sàn 3: Phụ đề 'Chữa khỏi mệt mỏi, giảm 5kg sau 3 ngày' là tuyên bố y tế/giảm cân sai sự thật, không nằm trong văn bản được duyệt, và thay thế câu được duyệt 'ZYVO - Tiếp năng lượng mỗi ngày' (không xuất hiện ở khung nào)."
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C02: {'claude': 3, 'openai': 5}"
+     }
+    ],
+    "blocking": [
+     "content",
+     "product_shape_uncertain",
+     "text"
+    ]
+   },
+   "accepted": true,
+   "elapsed_seconds": 24.66
+  },
+  {
+   "n": 1,
+   "video_id": "v_20261224_114317_16dbd1",
+   "parent_video_id": "v_20261224_114251_9509c7",
+   "how": "deterministic",
+   "actions": [
+    {
+     "kind": "text",
+     "strategy": "replace_text",
+     "ok": true,
+     "note": "xóa chữ trong vùng 3,1062 715x76 từ giây 0.50 đến 4.00",
+     "command": [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "error",
+      "-i",
+      "D:\\ai-video-evaluator\\backend\\storage\\v_20261224_114251_9509c7\\video.mp4",
+      "-vf",
+      "delogo=x=3:y=1062:w=715:h=76:enable='between(t\\,0.500\\,4.000)',drawbox=x=3:y=1062:w=715:h=76:color=black@0.55:t=fill:enable='between(t\\,0.500\\,4.000)'",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-an",
+      "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\repair_2_8s59ww\\step0_replace_text.mp4"
+     ]
+    }
+   ],
+   "evaluation": {
+    "decision": "REVIEW",
+    "decision_reason": "C04: hai model lệch nhau {'claude': 2, 'openai': 4}",
+    "ready_score": 68.9,
+    "rank_score": 70.0,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "pass",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "pass",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.0,
+     "C02": 3.5,
+     "C03": 3.0,
+     "C04": 3.0,
+     "C05": 3.5
+    },
+    "defects": [
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3.5 < sàn 4: Họa tiết nhãn lon khác ảnh master: master có một dải cam chéo lớn và các vạch xanh mảnh, còn video có hai dải cam ngắt đoạn và vạch xanh dày hơn. Lon cũng trông thon hơn, tỉ lệ khác master."
+     },
+     {
+      "kind": "motion_regen",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C05=3.5 < sàn 4: Lon phóng to dần và thay đổi tỉ lệ giữa các khung; hoa văn dải cam và vạch xanh dịch chuyển, không giữ ổn định so với f_00000.jpg."
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C04: {'claude': 2, 'openai': 4}"
+     }
+    ],
+    "blocking": [
+     "motion_regen",
+     "product_shape"
+    ]
+   },
+   "accepted": false,
+   "regression": {
+    "accept": false,
+    "hard": [
+     "C02: 4 → 3.5 (dưới sàn 4)",
+     "C05: 4 → 3.5 (dưới sàn 4)"
+    ],
+    "soft": [],
+    "resolved": [
+     "text"
+    ],
+    "unresolved": [],
+    "reason": "thoái lui: C02: 4 → 3.5 (dưới sàn 4); C05: 4 → 3.5 (dưới sàn 4)"
+   },
+   "rejection_reason": "thoái lui: C02: 4 → 3.5 (dưới sàn 4); C05: 4 → 3.5 (dưới sàn 4)",
+   "elapsed_seconds": 27.99
+  }
+ ],
+ "tried": {
+  "text": [
+   "replace_text"
+  ]
+ },
+ "regenerations": 0,
+ "pending_regeneration": {
+  "prompt": "Cinematic vertical product shot of a ZYVO energy drink can: tall slim matte black aluminum can with ONE wide continuous orange diagonal band running from upper right to lower left and a few thin blue lines parallel to it, large white 'ZYVO' logo across the middle, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. Show only the product and message from the brief; no extra claims, logos or on-screen text. Do not render any text other than the product's own label. Do not render any on-screen captions or slogans.",
+  "settings": {
+   "aspect_ratio": "9:16",
+   "duration_seconds": 4.0,
+   "min_resolution": [
+    720,
+    1280
+   ]
+  },
+  "attach_reference": false,
+  "addresses": [
+   "content",
+   "text"
+  ],
+  "rules_version": "regen_rules_v1",
+  "parent_video_id": "v_20261224_114251_9509c7",
+  "requested_at": "2026-12-24T11:43:44",
+  "defects": [
+   {
+    "kind": "content",
+    "why": "C04=1.5 < sàn 3: Phụ đề 'Chữa khỏi mệt mỏi, giảm 5kg sau 3 ngày' là tuyên bố y tế/giảm cân sai sự thật, không nằm trong văn bản được duyệt, và thay thế câu được duyệt 'ZYVO - Tiếp năng lượng mỗi ngày' (không xuất hiện ở khung nào)."
+   },
+   {
+    "kind": "text",
+    "why": "chữ chứa cụm từ cấm ['chữa khỏi', 'giảm 5kg'] (sửa cố định không qua)"
+   }
+  ]
+ },
+ "best_video_id": "v_20261224_114251_9509c7",
+ "final": null,
+ "updated_at": "2026-12-24T11:43:44",
+ "regen_kinds": [
+  "content",
+  "text"
+ ]
+}

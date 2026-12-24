@@ -1,0 +1,170 @@
+{
+ "repair_id": "r_20261224_114208_0e761a",
+ "source_video_id": "v_20261224_114208_c80655",
+ "created_at": "2026-12-24T11:42:08",
+ "status": "needs_human",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_114208_c80655",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "NOT READY",
+    "decision_reason": "G3 fail",
+    "ready_score": 80.6,
+    "rank_score": 81.5,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "fail",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "pass",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.5,
+     "C02": 4.0,
+     "C03": 4.0,
+     "C04": 3.5,
+     "C05": 4.0
+    },
+    "defects": [
+     {
+      "kind": "text",
+      "fix_class": "deterministic",
+      "blocking": true,
+      "why": "chữ sai so với bản duyệt 'ZYVO - Tiếp năng lượng mỗi ngày'"
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C02: {'claude': 3, 'openai': 5}"
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C04: {'claude': 2, 'openai': 5}"
+     }
+    ],
+    "blocking": [
+     "text"
+    ]
+   },
+   "accepted": true,
+   "elapsed_seconds": 23.43
+  },
+  {
+   "n": 1,
+   "video_id": "v_20261224_114232_033228",
+   "parent_video_id": "v_20261224_114208_c80655",
+   "how": "deterministic",
+   "actions": [
+    {
+     "kind": "text",
+     "strategy": "replace_text",
+     "ok": true,
+     "note": "xóa chữ trong vùng 43,1059 628x89 từ giây 1.00 đến 4.00; viết lại 'ZYVO - Tiếp năng lượng mỗi ngày'",
+     "command": [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "error",
+      "-i",
+      "D:\\ai-video-evaluator\\backend\\storage\\v_20261224_114208_c80655\\video.mp4",
+      "-vf",
+      "delogo=x=43:y=1059:w=628:h=89:enable='between(t\\,1.000\\,4.000)',drawbox=x=43:y=1059:w=628:h=89:color=black@0.55:t=fill:enable='between(t\\,1.000\\,4.000)',drawtext=fontfile='C\\:/Windows/Fonts/arialbd.ttf':textfile='C\\:/Users/LENOVO/AppData/Local/Temp/tmpqmdxhq3i/text.txt':fontsize=34:fontcolor=white:x=(w-text_w)/2:y=1103-text_h/2:enable='between(t\\,1.000\\,4.000)'",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-an",
+      "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\repair_fiiulnp3\\step0_replace_text.mp4"
+     ]
+    }
+   ],
+   "evaluation": {
+    "decision": "REVIEW",
+    "decision_reason": "C02: hai model lệch nhau {'claude': 3, 'openai': 5}",
+    "ready_score": 86.1,
+    "rank_score": 85.5,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "pass",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "pass",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.5,
+     "C02": 4.0,
+     "C03": 4.0,
+     "C04": 4.5,
+     "C05": 4.5
+    },
+    "defects": [
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C02: {'claude': 3, 'openai': 5}"
+     }
+    ],
+    "blocking": []
+   },
+   "accepted": true,
+   "regression": {
+    "accept": true,
+    "hard": [],
+    "soft": [],
+    "resolved": [
+     "text"
+    ],
+    "unresolved": [],
+    "reason": null
+   },
+   "rejection_reason": null,
+   "elapsed_seconds": 19.84
+  }
+ ],
+ "tried": {
+  "text": [
+   "replace_text"
+  ]
+ },
+ "regenerations": 0,
+ "pending_regeneration": null,
+ "best_video_id": "v_20261224_114232_033228",
+ "final": {
+  "status": "needs_human",
+  "reason": "không còn cách tự sửa: hai model chấm lệch nhau ở C02: {'claude': 3, 'openai': 5}",
+  "best_video_id": "v_20261224_114232_033228",
+  "best_decision": "REVIEW",
+  "iterations_used": 1,
+  "regenerations_used": 0
+ },
+ "updated_at": "2026-12-24T11:42:51"
+}

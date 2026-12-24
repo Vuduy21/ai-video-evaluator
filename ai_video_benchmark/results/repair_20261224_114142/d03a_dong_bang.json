@@ -1,0 +1,309 @@
+{
+ "repair_id": "r_20261224_114344_5e1d56",
+ "source_video_id": "v_20261224_114344_4bfad6",
+ "created_at": "2026-12-24T11:43:44",
+ "status": "awaiting_regeneration",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_114344_4bfad6",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "NOT READY",
+    "decision_reason": "C05=1 <= 2",
+    "ready_score": 60.6,
+    "rank_score": 62.5,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "pass",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.0,
+     "C02": 3.0,
+     "C03": 4.0,
+     "C04": 3.5,
+     "C05": 1
+    },
+    "defects": [
+     {
+      "kind": "frozen",
+      "fix_class": "deterministic",
+      "blocking": true,
+      "why": "Đứng hình 1.84 giây"
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3 < sàn 4: Họa tiết lon khác ảnh master: dải cam bị chia thành hai mảng riêng biệt (trên và dưới logo) thay vì một dải chéo liền mạch; các đường xanh dương mảnh khác bố cục gốc. Lon trong video cũng có tỉ lệ hơi ngắn và mập hơn lon master."
+     }
+    ],
+    "blocking": [
+     "frozen",
+     "product_shape"
+    ]
+   },
+   "accepted": true,
+   "elapsed_seconds": 17.85
+  },
+  {
+   "n": 1,
+   "video_id": "v_20261224_114403_d7e2d8",
+   "parent_video_id": "v_20261224_114344_4bfad6",
+   "how": "deterministic",
+   "actions": [
+    {
+     "kind": "frozen",
+     "strategy": "crossfade_frozen",
+     "ok": true,
+     "note": "thay đoạn đứng hình 1.08–3.08 giây bằng chuyển cảnh hòa dần (giữ nguyên thời lượng)",
+     "command": [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "error",
+      "-i",
+      "D:\\ai-video-evaluator\\backend\\storage\\v_20261224_114344_4bfad6\\video.mp4",
+      "-filter_complex",
+      "[0:v]split=2[a][b];[a]trim=end=1.080,setpts=PTS-STARTPTS,tpad=stop_mode=clone:stop_duration=2.000[pre];[b]trim=start=3.080,setpts=PTS-STARTPTS,tpad=start_mode=clone:start_duration=2.000[post];[pre][post]xfade=transition=fade:duration=2.000:offset=1.080,format=yuv420p[v]",
+      "-map",
+      "[v]",
+      "-t",
+      "4.000",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-an",
+      "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\repair_592rag1h\\step0_crossfade_frozen.mp4"
+     ]
+    }
+   ],
+   "evaluation": {
+    "decision": "NOT READY",
+    "decision_reason": "G6 fail; C05=2 <= 2",
+    "ready_score": 61.7,
+    "rank_score": 63.5,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "fail",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.0,
+     "C02": 3.0,
+     "C03": 3.5,
+     "C04": 3.0,
+     "C05": 2.0
+    },
+    "defects": [
+     {
+      "kind": "motion_regen",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "nhảy hình lớn giữa video: phải tạo lại đoạn đó"
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "G6 fail theo model chấm"
+     }
+    ],
+    "blocking": [
+     "motion_regen",
+     "product_shape"
+    ]
+   },
+   "accepted": false,
+   "regression": {
+    "accept": false,
+    "hard": [
+     "G6: pass → fail"
+    ],
+    "soft": [],
+    "resolved": [
+     "frozen"
+    ],
+    "unresolved": [],
+    "reason": "thoái lui: G6: pass → fail"
+   },
+   "rejection_reason": "thoái lui: G6: pass → fail",
+   "elapsed_seconds": 21.85
+  },
+  {
+   "n": 2,
+   "video_id": "v_20261224_114433_df0dc4",
+   "parent_video_id": "v_20261224_114344_4bfad6",
+   "how": "deterministic",
+   "actions": [
+    {
+     "kind": "frozen",
+     "strategy": "cut_frozen",
+     "ok": true,
+     "note": "bỏ đoạn đứng hình 1.10–3.06 giây",
+     "command": [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "error",
+      "-i",
+      "D:\\ai-video-evaluator\\backend\\storage\\v_20261224_114344_4bfad6\\video.mp4",
+      "-vf",
+      "select='not(between(t\\,1.100\\,3.060))',setpts=N/FRAME_RATE/TB",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-an",
+      "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\repair_qyu38r22\\step0_cut_frozen.mp4"
+     ]
+    },
+    {
+     "kind": "duration_followup",
+     "strategy": "slow_interpolate",
+     "ok": true,
+     "note": "làm chậm 2.00 lần có nội suy chuyển động: 2.04 → 4 giây",
+     "command": [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "error",
+      "-i",
+      "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\repair_qyu38r22\\step0_cut_frozen.mp4",
+      "-vf",
+      "settb=1/1000,setpts=2.00000*PTS,minterpolate=fps=25:mi_mode=mci:mc_mode=aobmc:vsbmc=1",
+      "-t",
+      "4.000",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-an",
+      "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\repair_qyu38r22\\follow_slow_interpolate.mp4"
+     ]
+    }
+   ],
+   "evaluation": {
+    "decision": "REVIEW",
+    "decision_reason": "C02=3.5 < sàn 4; C05=3 < sàn 4",
+    "ready_score": 77.8,
+    "rank_score": 78.0,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "pass",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 5.0,
+     "C02": 3.5,
+     "C03": 4.0,
+     "C04": 4.0,
+     "C05": 3
+    },
+    "defects": [
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3.5 < sàn 4: Họa tiết trên lon khác ảnh master: master có một dải cam chéo lớn liền mạch kèm các vạch xanh mảnh, còn trong video là hai dải cam chéo tách đoạn, xoắn quanh thân lon, vạch xanh cũng bố trí khác. Đây là sai lệch về bố cục họa tiết nhưng logo, màu và dạng lon vẫn đúng."
+     }
+    ],
+    "blocking": [
+     "product_shape"
+    ]
+   },
+   "accepted": true,
+   "regression": {
+    "accept": true,
+    "hard": [],
+    "soft": [],
+    "resolved": [
+     "frozen"
+    ],
+    "unresolved": [],
+    "reason": null
+   },
+   "rejection_reason": null,
+   "elapsed_seconds": 29.91
+  }
+ ],
+ "tried": {
+  "frozen": [
+   "crossfade_frozen",
+   "cut_frozen"
+  ]
+ },
+ "regenerations": 0,
+ "pending_regeneration": {
+  "prompt": "Cinematic vertical product shot of a ZYVO energy drink can: tall slim matte black aluminum can with ONE wide continuous orange diagonal band running from upper right to lower left and a few thin blue lines parallel to it, large white 'ZYVO' logo across the middle, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product).",
+  "settings": {
+   "aspect_ratio": "9:16",
+   "duration_seconds": 4.0,
+   "min_resolution": [
+    720,
+    1280
+   ]
+  },
+  "attach_reference": true,
+  "addresses": [
+   "product_shape"
+  ],
+  "rules_version": "regen_rules_v1",
+  "parent_video_id": "v_20261224_114433_df0dc4",
+  "requested_at": "2026-12-24T11:44:54",
+  "defects": [
+   {
+    "kind": "product_shape",
+    "why": "C02=3.5 < sàn 4: Họa tiết trên lon khác ảnh master: master có một dải cam chéo lớn liền mạch kèm các vạch xanh mảnh, còn trong video là hai dải cam chéo tách đoạn, xoắn quanh thân lon, vạch xanh cũng bố trí khác. Đây là sai lệch về bố cục họa tiết nhưng logo, màu và dạng lon vẫn đúng."
+   }
+  ]
+ },
+ "best_video_id": "v_20261224_114433_df0dc4",
+ "final": null,
+ "updated_at": "2026-12-24T11:44:54",
+ "regen_kinds": [
+  "product_shape"
+ ]
+}

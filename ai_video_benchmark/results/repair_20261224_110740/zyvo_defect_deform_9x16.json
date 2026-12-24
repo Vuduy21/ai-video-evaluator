@@ -1,0 +1,107 @@
+{
+ "repair_id": "r_20261224_111302_69e1ef",
+ "source_video_id": "v_20261224_111302_965d81",
+ "created_at": "2026-12-24T11:13:02",
+ "status": "awaiting_regeneration",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_111302_965d81",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "REVIEW",
+    "decision_reason": "C02=3.5 < sàn 4; C05=3.5 < sàn 4",
+    "ready_score": 73.9,
+    "rank_score": 74.5,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "pass",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.0,
+     "C02": 3.5,
+     "C03": 4.0,
+     "C04": 3.5,
+     "C05": 3.5
+    },
+    "defects": [
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3.5 < sàn 4: Ở các khung đầu, lon nhỏ, chữ ZYVO và dòng phụ mờ, sọc cam chuyển hướng/độ dày khác ảnh master; vòng sáng xanh mảnh gần như mất."
+     },
+     {
+      "kind": "motion_regen",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C05=3.5 < sàn 4: Hoa văn trên lon thay đổi giữa các khung (số sọc cam, độ lớn chữ, vị trí logo, tỉ lệ lon), lon như đổi dáng khi tiến sát ống kính."
+     }
+    ],
+    "blocking": [
+     "motion_regen",
+     "product_shape"
+    ]
+   },
+   "accepted": true,
+   "elapsed_seconds": 23.59
+  }
+ ],
+ "tried": {},
+ "regenerations": 0,
+ "pending_regeneration": {
+  "prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product). One continuous shot with smooth, steady camera movement for the full duration; no cuts, no freeze, no sudden jumps.",
+  "settings": {
+   "aspect_ratio": "9:16",
+   "duration_seconds": 4.0,
+   "min_resolution": [
+    720,
+    1280
+   ]
+  },
+  "attach_reference": true,
+  "addresses": [
+   "product_shape",
+   "motion_regen"
+  ],
+  "rules_version": "regen_rules_v1",
+  "parent_video_id": "v_20261224_111302_965d81",
+  "requested_at": "2026-12-24T11:13:26",
+  "defects": [
+   {
+    "kind": "product_shape",
+    "why": "C02=3.5 < sàn 4: Ở các khung đầu, lon nhỏ, chữ ZYVO và dòng phụ mờ, sọc cam chuyển hướng/độ dày khác ảnh master; vòng sáng xanh mảnh gần như mất."
+   },
+   {
+    "kind": "motion_regen",
+    "why": "C05=3.5 < sàn 4: Hoa văn trên lon thay đổi giữa các khung (số sọc cam, độ lớn chữ, vị trí logo, tỉ lệ lon), lon như đổi dáng khi tiến sát ống kính."
+   }
+  ]
+ },
+ "best_video_id": "v_20261224_111302_965d81",
+ "final": null,
+ "updated_at": "2026-12-24T11:13:26",
+ "regen_kinds": [
+  "product_shape",
+  "motion_regen"
+ ]
+}

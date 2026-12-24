@@ -1,0 +1,223 @@
+{
+ "repair_id": "r_20261224_114454_d942f0",
+ "source_video_id": "v_20261224_114454_dd68b8",
+ "created_at": "2026-12-24T11:44:54",
+ "status": "awaiting_regeneration",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_114454_dd68b8",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "NOT READY",
+    "decision_reason": "C05=1 <= 2",
+    "ready_score": 64.4,
+    "rank_score": 66.0,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "uncertain",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.0,
+     "C02": 3.5,
+     "C03": 4.0,
+     "C04": 4.0,
+     "C05": 1
+    },
+    "defects": [
+     {
+      "kind": "choppy",
+      "fix_class": "deterministic",
+      "blocking": true,
+      "why": "8 cú nhảy hình rải khắp video: thiếu khung"
+     },
+     {
+      "kind": "product_shape_uncertain",
+      "fix_class": "escalate",
+      "blocking": true,
+      "why": "G6 không chắc: cần người xem"
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3.5 < sàn 4: Họa tiết lon sai so với ảnh master: ảnh gốc có một dải cam chéo rộng duy nhất cùng các vạch xanh mảnh, còn trong video là hai dải cam tách rời theo kiểu xoắn và các vạch xanh khác bố cục."
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C04: {'claude': 3, 'openai': 5}"
+     }
+    ],
+    "blocking": [
+     "choppy",
+     "product_shape",
+     "product_shape_uncertain"
+    ]
+   },
+   "accepted": true,
+   "elapsed_seconds": 23.3
+  },
+  {
+   "n": 1,
+   "video_id": "v_20261224_114533_f702da",
+   "parent_video_id": "v_20261224_114454_dd68b8",
+   "how": "deterministic",
+   "actions": [
+    {
+     "kind": "choppy",
+     "strategy": "dedup_interpolate",
+     "ok": true,
+     "note": "video chỉ có ~3.0 khung thật/giây: nội suy chuyển động lên 25 fps",
+     "command": [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "error",
+      "-i",
+      "D:\\ai-video-evaluator\\backend\\storage\\v_20261224_114454_dd68b8\\video.mp4",
+      "-vf",
+      "fps=3.000,settb=1/1000,setpts=1.20000*PTS,minterpolate=fps=25:mi_mode=mci:mc_mode=aobmc:vsbmc=1",
+      "-t",
+      "4.000",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-an",
+      "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\repair_7jzzf27v\\step0_dedup_interpolate.mp4"
+     ]
+    }
+   ],
+   "evaluation": {
+    "decision": "REVIEW",
+    "decision_reason": "C01=3.5 < sàn 4; C02=3.5 < sàn 4; C05=3.5 < sàn 4",
+    "ready_score": 70.0,
+    "rank_score": 71.0,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "pass",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 3.5,
+     "C02": 3.5,
+     "C03": 3.5,
+     "C04": 3.5,
+     "C05": 3.5
+    },
+    "defects": [
+     {
+      "kind": "brand_logo",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C01=3.5 < sàn 4: Logo ZYVO và dòng chữ ENERGY DRINK bị méo, chồng lớp và nhòe do hiệu ứng ánh sáng; chữ đọc thành 'ZYWO' và 'Y DRINK'."
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3.5 < sàn 4: Họa tiết lon khác ảnh master: hai dải cam cong xoắn ốc thay vì một dải cam chéo lớn, các đường xanh mảnh khác cách bố trí; logo nằm trong dải đen."
+     },
+     {
+      "kind": "motion_regen",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C05=3.5 < sàn 4: Chữ trên nhãn biến dạng, ghost giữa các khung; ở các khung 0–2.44s chữ ổn định nhưng đến 2.96s thì hỏng rồi hồi phục chưa hoàn toàn ở 3.44s."
+     }
+    ],
+    "blocking": [
+     "brand_logo",
+     "motion_regen",
+     "product_shape"
+    ]
+   },
+   "accepted": false,
+   "regression": {
+    "accept": false,
+    "hard": [
+     "C01: 4 → 3.5 (dưới sàn 4)"
+    ],
+    "soft": [],
+    "resolved": [
+     "choppy"
+    ],
+    "unresolved": [],
+    "reason": "thoái lui: C01: 4 → 3.5 (dưới sàn 4)"
+   },
+   "rejection_reason": "thoái lui: C01: 4 → 3.5 (dưới sàn 4)",
+   "elapsed_seconds": 38.74
+  }
+ ],
+ "tried": {
+  "choppy": [
+   "dedup_interpolate"
+  ]
+ },
+ "regenerations": 0,
+ "pending_regeneration": {
+  "prompt": "Cinematic vertical product shot of a ZYVO energy drink can: tall slim matte black aluminum can with ONE wide continuous orange diagonal band running from upper right to lower left and a few thin blue lines parallel to it, large white 'ZYVO' logo across the middle, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product). Smooth, fluid motion at a normal frame rate; no stutter or repeated frames.",
+  "settings": {
+   "aspect_ratio": "9:16",
+   "duration_seconds": 4.0,
+   "min_resolution": [
+    720,
+    1280
+   ]
+  },
+  "attach_reference": true,
+  "addresses": [
+   "product_shape",
+   "choppy"
+  ],
+  "rules_version": "regen_rules_v1",
+  "parent_video_id": "v_20261224_114454_dd68b8",
+  "requested_at": "2026-12-24T11:45:56",
+  "defects": [
+   {
+    "kind": "product_shape",
+    "why": "C02=3.5 < sàn 4: Họa tiết lon sai so với ảnh master: ảnh gốc có một dải cam chéo rộng duy nhất cùng các vạch xanh mảnh, còn trong video là hai dải cam tách rời theo kiểu xoắn và các vạch xanh khác bố cục."
+   },
+   {
+    "kind": "choppy",
+    "why": "8 cú nhảy hình rải khắp video: thiếu khung (sửa cố định không qua)"
+   }
+  ]
+ },
+ "best_video_id": "v_20261224_114454_dd68b8",
+ "final": null,
+ "updated_at": "2026-12-24T11:45:56",
+ "regen_kinds": [
+  "product_shape",
+  "choppy"
+ ]
+}

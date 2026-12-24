@@ -164,18 +164,38 @@ def ocr_frames(frames_dir: Path, names: list[str]) -> list[dict]:
             continue
         rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
         data = pytesseract.image_to_data(rgb, lang="vie", output_type=pytesseract.Output.DICT)
-        groups: dict[tuple, list[tuple[str, float]]] = {}
+        groups: dict[tuple, list[tuple[str, float, tuple]]] = {}
         for i, word in enumerate(data["text"]):
             word = (word or "").strip()
             conf = float(data["conf"][i])
             if not word or conf < 0:
                 continue
             key = (data["block_num"][i], data["par_num"][i], data["line_num"][i])
-            groups.setdefault(key, []).append((word, conf))
+            box = (int(data["left"][i]), int(data["top"][i]), int(data["width"][i]), int(data["height"][i]))
+            groups.setdefault(key, []).append((word, conf, box))
         for words in groups.values():
-            text = " ".join(w for w, _ in words)
-            lines.append({"text": text, "conf": sum(c for _, c in words) / len(words), "frame": name})
+            text = " ".join(w for w, _, _ in words)
+            lines.append({"text": text, "conf": sum(c for _, c, _ in words) / len(words), "frame": name,
+                          "bbox": union_bbox([b for _, _, b in words])})
     return lines
+
+
+def union_bbox(boxes) -> list[int] | None:
+    """Hộp bao [x, y, rộng, cao] (pixel của khung) chứa mọi hộp con. Bước tự sửa dùng để biết che chữ ở đâu."""
+    boxes = [b for b in boxes if b]
+    if not boxes:
+        return None
+    x0 = min(b[0] for b in boxes)
+    y0 = min(b[1] for b in boxes)
+    x1 = max(b[0] + b[2] for b in boxes)
+    y1 = max(b[1] + b[3] for b in boxes)
+    return [x0, y0, x1 - x0, y1 - y0]
+
+
+def _read_times(reads: list[dict]) -> tuple[float | None, float | None]:
+    ts = [frame_time(r["frame"]) for r in reads]
+    ts = [t for t in ts if t is not None]
+    return (min(ts), max(ts)) if ts else (None, None)
 
 
 def normalize_exact(s: str, case_sensitive: bool) -> str:
@@ -185,7 +205,7 @@ def normalize_exact(s: str, case_sensitive: bool) -> str:
 
 
 # Ký tự OCR hay đọc thừa ở hai đầu dòng (không mang nội dung chính tả).
-OCR_STRAY = " .,'\"`-_~|:;‘’“”"
+OCR_STRAY = " .,'\"`-_~|:;‘’“”„*…«»"
 
 
 def _matches_item(t: str, a: str, ignore_spaces: bool) -> bool:
@@ -256,6 +276,7 @@ def g3(lines: list[dict] | None, brief, th: dict, ocr_note: str | None) -> tuple
     case_sensitive = bool(th.get("ocr_case_sensitive", True))
     ignore_spaces = bool(th.get("ocr_ignore_spaces", True))
     confirm = int(th.get("ocr_confirm_frames", 2))
+    noise_conf = float(th.get("ocr_noise_conf", 0))
     checked = 0
     correct_frames: dict[str, set] = {}  # mục duyệt -> các khung đọc ĐÚNG mục đó
     # Gộp các lần đọc sai của cùng một dòng chữ qua nhiều khung (OCR mỗi khung có thể đọc ra một mảnh khác):
@@ -263,7 +284,8 @@ def g3(lines: list[dict] | None, brief, th: dict, ocr_note: str | None) -> tuple
     groups: list[dict] = []
     for ln in lines:
         txt = re.sub(r"\s+", " ", ln["text"]).strip()
-        if len(re.sub(r"\W", "", txt)) < min_len:
+        # Nhiễu OCR: quá ít chữ/số thật ('_' không phải chữ), hoặc độ chắc thấp tới mức coi như đọc bừa.
+        if len(re.sub(r"[\W_]", "", txt)) < min_len or ln["conf"] < noise_conf:
             continue
         checked += 1
         hit = _exact_match(txt, brief.approved_text, case_sensitive, ignore_spaces)
@@ -309,11 +331,16 @@ def g3(lines: list[dict] | None, brief, th: dict, ocr_note: str | None) -> tuple
                     f"(lệch: {_diff_chars(normalize_exact(best['text'], True), normalize_exact(item, True))}; {seen_note})")
         else:
             desc = f"Chữ trên hình '{best['text']}' không có trong nội dung được duyệt ({seen_note})"
+        t_first, t_last = _read_times(reads)
         issues.append({
             "category": "on_screen_text", "criterion": "C04", "gate": "G3",
             "severity": "critical" if st == "fail" else "major",
             "timestamp": fmt_ts(frame_time(best["frame"])), "evidence": f"frames/{best['frame']}",
             "description": desc, "source": "ocr",
+            # Cho bước tự sửa: chữ nằm ở đâu, thấy trong khoảng nào, đúng ra phải viết gì.
+            "bbox": union_bbox([r.get("bbox") for r in (confident or reads)]),
+            "t_first": t_first, "t_last": t_last,
+            "ocr_text": best["text"], "expected_text": item if near_miss else None,
         })
     issues.sort(key=lambda i: (i["severity"] != "critical", i["timestamp"] or ""))
     return gate("G3", worst, measured={"lines_checked": checked, "mismatches": len(issues)}), issues
@@ -324,21 +351,22 @@ def g4(lines: list[dict] | None, terms: list[str], ocr_note: str | None) -> tupl
         return gate("G4", "not_measured", note="danh sách từ cấm trống"), []
     if lines is None:
         return gate("G4", "not_measured", note=ocr_note or "OCR không chạy"), []
-    issues = []
     norm_terms = [(t, strip_accents(normalize(t))) for t in terms]
+    hits: dict[str, list[dict]] = {}  # mỗi cụm từ chỉ báo một lần, nhưng nhớ mọi dòng chứa nó
     for ln in lines:
         txt = strip_accents(normalize(ln["text"]))
         for raw, nt in norm_terms:
             if nt and re.search(r"(?<!\w)" + re.escape(nt) + r"(?!\w)", txt):
-                issues.append({
-                    "category": "policy", "criterion": "C04", "gate": "G4", "severity": "critical",
-                    "timestamp": fmt_ts(frame_time(ln["frame"])), "evidence": f"frames/{ln['frame']}",
-                    "description": f"Chữ trên hình chứa cụm từ cấm '{raw}'", "source": "ocr",
-                })
-    # mỗi cụm từ chỉ báo một lần
-    uniq, seen = [], set()
-    for i in issues:
-        if i["description"] not in seen:
-            seen.add(i["description"])
-            uniq.append(i)
+                hits.setdefault(raw, []).append(ln)
+    uniq = []
+    for raw, lns in hits.items():
+        first = min(lns, key=lambda ln: frame_time(ln["frame"]) or 0.0)
+        t_first, t_last = _read_times(lns)
+        uniq.append({
+            "category": "policy", "criterion": "C04", "gate": "G4", "severity": "critical",
+            "timestamp": fmt_ts(frame_time(first["frame"])), "evidence": f"frames/{first['frame']}",
+            "description": f"Chữ trên hình chứa cụm từ cấm '{raw}'", "source": "ocr",
+            "bbox": union_bbox([ln.get("bbox") for ln in lns]), "t_first": t_first, "t_last": t_last,
+            "ocr_text": first["text"], "banned_term": raw,
+        })
     return gate("G4", "fail" if uniq else "pass", measured={"terms": len(terms), "hits": len(uniq)}), uniq

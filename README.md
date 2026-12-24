@@ -1,8 +1,11 @@
 # AI Video Evaluator — demo
 
 📄 **Đặc tả hệ thống:** [Hệ thống đánh giá video quảng bá thương hiệu do AI tạo (v1.1)](<docs/spec/Hệ thống đánh giá video quảng bá thương hiệu do AI tạo (v1.1).md>)
+📄 **Đặc tả phương án A (tự phát hiện và tự sửa lỗi):** [Pipeline tự phát hiện và tự sửa lỗi video (phương án A)](<docs/spec/Pipeline tự phát hiện và tự sửa lỗi video (phương án A).md>)
 
 Demo luồng đánh giá video quảng bá do AI tạo, chạy từ đầu đến cuối: tải video và brief lên, hệ thống trả **READY**, **REVIEW** hoặc **NOT READY** kèm bằng chứng (khung hình có mốc thời gian) và phản hồi có cấu trúc.
+
+Trên đó là **vòng tự sửa (phương án A)**: chẩn đoán lỗi, sửa bằng ffmpeg những lỗi sửa được, chấm lại bằng chính bộ đánh giá, bỏ bản sửa nếu làm hỏng thứ đang đạt; lỗi chỉ tạo lại mới sửa được thì hệ thống viết prompt sửa. Xem [mục Phương án A](#phương-án-a-tự-phát-hiện-và-tự-sửa-lỗi).
 
 > Demo **không** chứng minh độ chính xác của bộ chấm. Mọi ngưỡng trong `backend/app/config/thresholds.yaml` là giá trị khởi đầu chưa hiệu chỉnh trên dữ liệu người.
 
@@ -87,14 +90,16 @@ Chỉ một khóa: chạy một model thật, chỉ số đồng thuận 0,5, kh
 
 ```
 backend/app/
-  api/          videos.py · evaluations.py (gồm /frames) · feedback.py
+  api/          videos.py · evaluations.py (gồm /frames) · feedback.py · repairs.py (phương án A)
   services/     video_processor → frame_extractor → gate_evaluator → motion_evaluator
                 → quality_evaluator (judges/claude_judge.py, judges/openai_judge.py)
                 → decision_engine → feedback_engine ; pipeline.py nối các bước, storage.py lưu tệp
+                repair/: diagnosis.py (lỗi → cách sửa) · fixes.py (ffmpeg) · prompts.py (prompt tạo lại) · loop.py (vòng lặp)
   schemas/      Pydantic: Brief, EvaluateRequest, JudgeOutput
   prompts/      judge_v1.md
   config/       thresholds.yaml · banned_terms.txt · settings.py
-backend/storage/<video_id>/   video, brief.json, frames/f_<ms>.jpg, result.json, judges_raw.json, feedback.json
+backend/storage/<video_id>/   video, brief.json, frames/f_<ms>.jpg, result.json, judges_raw.json, feedback.json, lineage.json (bản sửa)
+backend/storage/repairs/<repair_id>/   job.json (nhật ký phiên sửa), regen_prompt_<n>.txt
 backend/tests/                pytest (bảng ca decision_engine, service, API, năm tình huống tầng model)
 frontend/src/                 một trang React: tải lên, quyết định, cổng, điểm, lỗi + khung bằng chứng
 ```
@@ -124,6 +129,8 @@ Cài Tesseract trên Windows: `winget install UB-Mannheim.TesseractOCR`, rồi c
 
 [Hệ thống đánh giá video quảng bá thương hiệu do AI tạo (v1.1)](<docs/spec/Hệ thống đánh giá video quảng bá thương hiệu do AI tạo (v1.1).md>): đặc tả mà demo này hiện thực.
 
+[Pipeline tự phát hiện và tự sửa lỗi video (phương án A)](<docs/spec/Pipeline tự phát hiện và tự sửa lỗi video (phương án A).md>): vòng tự sửa xây trên bộ đánh giá v1.1.
+
 ## Kết quả kiểm thử trên video thật (bộ ZYVO, 23/12/2026)
 
 Bộ `dataset/zyvo_test_pack/` gồm 11 video 9:16 dài 4 giây của thương hiệu giả định ZYVO, ảnh master là `dataset/references/zyvo_master.png`:
@@ -143,6 +150,33 @@ Chạy lại: `cd backend && python scripts/run_zyvo_pack.py` (thêm `--mock` đ
 
 `ai_video_benchmark/` gồm kết quả các lần chạy bộ ZYVO (`results/`) và bộ prompt tạo video thử (`prompts/`).
 
+## Phương án A: tự phát hiện và tự sửa lỗi
+
+Đặc tả: [Pipeline tự phát hiện và tự sửa lỗi video (phương án A)](<docs/spec/Pipeline tự phát hiện và tự sửa lỗi video (phương án A).md>).
+
+```
+đánh giá (v1.1) → chẩn đoán → sửa (ffmpeg) hoặc viết prompt tạo lại → chấm lại → kiểm thoái lui → lặp / dừng
+```
+
+- **Sửa cố định bằng ffmpeg:** tỉ lệ (`crop`, `pad_blur`), độ phân giải, thời lượng (`trim`, làm chậm có nội suy), chữ sai và từ cấm (xóa vùng chữ, viết lại đúng bản duyệt tại đúng chỗ), đứng hình, giật, nhấp nháy.
+- **Tạo lại:** logo sai, sản phẩm méo, tạo tác hình ảnh. Hệ thống viết prompt sửa (ràng buộc cộng dồn, đính kèm ảnh master khi cần); người tạo trên Dream rồi tải video lên để chấm tiếp.
+- **An toàn:** bản sửa bị bỏ nếu làm một cổng đang đạt thành trượt, kéo điểm xuống dưới sàn hoặc vào vùng NOT READY, hoặc làm quyết định tụt hạng. Có giới hạn 3 vòng và 2 lần tạo lại. Lỗi mơ hồ chuyển người. Không có model thật thì không bao giờ gọi là READY. Tệp gốc không bị ghi đè.
+
+**Kết quả với model thật (24/12/2026, 11 ca ZYVO, khoảng 0,45 USD):** sửa được 5/7 lỗi cài vào (bản tốt nhất lên từ NOT READY thành REVIEW). Kiểm thoái lui bắt được 4 lỗi do chính bước sửa gây ra: nội suy làm méo chữ trên nhãn, hòa dần tạo "bóng ma" sản phẩm, nới khung không cứu được lon bị kéo méo. 0 ca đối chứng bị sửa nhầm. Chưa ca nào lên READY, vì video gốc Dream vẽ lon lệch thiết kế so với ảnh master (chỉ tạo lại mới sửa được) và vì hai model chấm lệch nhau. Chi tiết và các giới hạn (kiểm thoái lui còn nhạy với dao động của model chấm): đặc tả mục 6.3. Kết quả: `ai_video_benchmark/results/repair_20261224_114142/`.
+
+**6. Một phiên sửa thật (ca đứng hình):** bản gốc NOT READY. Lần sửa đầu (hòa dần qua đoạn đứng) bị bỏ vì G6 từ đạt thành trượt.
+
+![Vòng tự sửa: các vòng, bản bị bỏ](docs/screenshots/07_tu_sua_cac_vong_va_ban_bi_bo.jpg)
+
+**7. Cách dự phòng (cắt đoạn đứng + làm chậm) được giữ, lên REVIEW.** Phần lệch nhãn của Dream còn lại nên hệ thống viết prompt tạo lại, bám ảnh master.
+
+![Bản dự phòng và prompt tạo lại](docs/screenshots/08_tu_sua_ban_du_phong_va_prompt_tao_lai.jpg)
+
+Chạy:
+- Giao diện: đánh giá một video, rồi bấm **Chạy vòng tự sửa** ngay dưới kết quả. Mở lại một phiên bằng `repair_id` ở ô tra cứu.
+- API: `POST /api/repairs {"video_id": "...", "mock": false}`; `POST /api/repairs/{id}/regenerated` để tải video tạo lại.
+- Bộ thử: `cd backend && python scripts/run_repair_pack.py` (thêm `--mock` để không gọi API, `--only=d01_chu_sai_chinh_ta,...` để chạy một phần).
+
 ## Giới hạn đã biết
 
 - Nhãn người mới có cho 11 video ZYVO (một người chấm); chưa đo Precision/Escape Rate trên tập lớn; ngưỡng chưa hiệu chỉnh (cần ít nhất 10 video thật cho `flicker_k`, `jump_k`).
@@ -153,4 +187,5 @@ Chạy lại: `cd backend && python scripts/run_zyvo_pack.py` (thêm `--mock` đ
 - Phản hồi chưa chẩn đoán nguyên nhân (chưa đọc trace của agent), mới gợi ý hành động theo loại lỗi.
 - OCR tiếng Việt kém với chữ nghệ thuật, chữ nhỏ, nền phức tạp. OCR đọc nhầm nhất quán qua nhiều khung thì vẫn có thể chặn oan (ngưỡng OCR chưa hiệu chỉnh trên chữ thật).
 - Đánh giá chạy đồng bộ, hợp với video vài giây đến vài chục giây.
-- Chưa đo chi phí gọi model (tối đa 8 ảnh × 2 model mỗi video).
+- Chi phí gọi model đo được: khoảng 0,02 USD mỗi lần chấm (8 ảnh × 2 model, Claude Sonnet 5.5 + GPT-5.4-mini); vòng tự sửa tốn thêm một lần chấm cho mỗi bản sửa.
+- Vòng tự sửa: luật chẩn đoán viết tay, chưa học từ dữ liệu; kiểm thoái lui còn nhạy với dao động của model chấm; video tạo lại chưa được tự chèn lại chữ được duyệt; bước tạo lại trên Dream do người bấm (chưa có API).

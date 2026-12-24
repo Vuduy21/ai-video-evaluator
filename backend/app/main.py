@@ -4,9 +4,10 @@ from __future__ import annotations
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from .api import evaluations, feedback, videos
+from .api import evaluations, feedback, repairs, videos
 from .config import settings
 from .services import gate_evaluator, video_processor
+from .services.repair import fixes
 
 app = FastAPI(title="AI Video Evaluator (demo)", version="0.1.0")
 app.add_middleware(
@@ -19,6 +20,7 @@ app.add_middleware(
 app.include_router(videos.router, prefix="/api", tags=["videos"])
 app.include_router(evaluations.router, prefix="/api", tags=["evaluations"])
 app.include_router(feedback.router, prefix="/api", tags=["feedback"])
+app.include_router(repairs.router, prefix="/api", tags=["repairs"])
 
 
 @app.get("/api/health", tags=["health"])
@@ -50,4 +52,6 @@ def health():
         "thresholds_version": settings.thresholds().get("version"),
         "rubric_version": settings.RUBRIC_VERSION,
         "prompt_version": settings.PROMPT_VERSION,
+        "ffmpeg": fixes.ffmpeg_available(),
+        "repair_font": bool(fixes.font_path()),
     }

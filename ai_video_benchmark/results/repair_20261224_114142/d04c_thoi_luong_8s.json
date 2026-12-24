@@ -1,0 +1,183 @@
+{
+ "repair_id": "r_20261224_114736_2663a4",
+ "source_video_id": "v_20261224_114736_16e20b",
+ "created_at": "2026-12-24T11:47:36",
+ "status": "needs_human",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_114736_16e20b",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "NOT READY",
+    "decision_reason": "G2 fail: độ dài 8.00s ngoài 4.0±0.5s",
+    "ready_score": 78.3,
+    "rank_score": 79.5,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "fail",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "pass",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.5,
+     "C02": 3.5,
+     "C03": 4.0,
+     "C04": 3.5,
+     "C05": 4
+    },
+    "defects": [
+     {
+      "kind": "duration_long",
+      "fix_class": "deterministic",
+      "blocking": true,
+      "why": "dài 8.00s, brief 4s"
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3.5 < sàn 4: Thiết kế nhãn khác ảnh master: sọc cam được vẽ thành hai dải cong riêng biệt, không phải một dải chéo liền mạch rộng. Sọc xanh cũng bố trí khác. Màu cam, đen, xanh và logo ZYVO vẫn đúng."
+     }
+    ],
+    "blocking": [
+     "duration_long",
+     "product_shape"
+    ]
+   },
+   "accepted": true,
+   "elapsed_seconds": 33.66
+  },
+  {
+   "n": 1,
+   "video_id": "v_20261224_114810_1e2e59",
+   "parent_video_id": "v_20261224_114736_16e20b",
+   "how": "deterministic",
+   "actions": [
+    {
+     "kind": "duration_long",
+     "strategy": "trim_start",
+     "ok": true,
+     "note": "cắt còn 4 giây (từ giây 0.00)",
+     "command": [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "error",
+      "-ss",
+      "0.000",
+      "-i",
+      "D:\\ai-video-evaluator\\backend\\storage\\v_20261224_114736_16e20b\\video.mp4",
+      "-t",
+      "4.000",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-an",
+      "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\repair_aq8ibtw6\\step0_trim_start.mp4"
+     ]
+    }
+   ],
+   "evaluation": {
+    "decision": "REVIEW",
+    "decision_reason": "G6 uncertain: hai model không đồng ý; C02: hai model lệch nhau {'claude': 3, 'openai': 5}; C04: hai model lệch nhau {'claude': 3, 'openai': 5}",
+    "ready_score": 82.2,
+    "rank_score": 82.0,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "uncertain",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.5,
+     "C02": 4.0,
+     "C03": 4.0,
+     "C04": 4.0,
+     "C05": 4.0
+    },
+    "defects": [
+     {
+      "kind": "product_shape_uncertain",
+      "fix_class": "escalate",
+      "blocking": true,
+      "why": "G6 không chắc: cần người xem"
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C02: {'claude': 3, 'openai': 5}"
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C04: {'claude': 3, 'openai': 5}"
+     }
+    ],
+    "blocking": [
+     "product_shape_uncertain"
+    ]
+   },
+   "accepted": true,
+   "regression": {
+    "accept": true,
+    "hard": [],
+    "soft": [
+     "G6: pass → uncertain"
+    ],
+    "resolved": [
+     "duration_long"
+    ],
+    "unresolved": [],
+    "reason": null
+   },
+   "rejection_reason": null,
+   "elapsed_seconds": 30.97
+  }
+ ],
+ "tried": {
+  "duration_long": [
+   "trim_start"
+  ]
+ },
+ "regenerations": 0,
+ "pending_regeneration": null,
+ "best_video_id": "v_20261224_114810_1e2e59",
+ "final": {
+  "status": "needs_human",
+  "reason": "không còn cách tự sửa: G6 không chắc: cần người xem; hai model chấm lệch nhau ở C02: {'claude': 3, 'openai': 5}; hai model chấm lệch nhau ở C04: {'claude': 3, 'openai': 5}",
+  "best_video_id": "v_20261224_114810_1e2e59",
+  "best_decision": "REVIEW",
+  "iterations_used": 1,
+  "regenerations_used": 0
+ },
+ "updated_at": "2026-12-24T11:48:40"
+}

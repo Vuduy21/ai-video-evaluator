@@ -1,6 +1,6 @@
 # Ngưỡng khởi đầu — CHƯA hiệu chỉnh trên dữ liệu người (đặc tả v1.1 mục 6.3).
 # Không coi đây là số đã kiểm chứng. Đổi version khi sửa bất kỳ giá trị nào.
-version: "2026-12-23"
+version: "2026-12-24"
 
 floors:            # Sàn để READY
   C01: 4
@@ -36,6 +36,7 @@ ocr_ignore_spaces: true      # OCR hay nuốt/thêm dấu cách: không tính d�
 ocr_confirm_frames: 2        # chữ sai phải đọc chắc ở >= số khung này mới là fail; ít hơn -> uncertain (REVIEW)
 ocr_low_confidence: 60       # độ chắc OCR (0-100) dưới mức này thì chữ lệch -> uncertain thay vì fail
 ocr_min_text_len: 3          # đoạn chữ ngắn hơn coi là nhiễu
+ocr_noise_conf: 30           # dòng OCR có độ chắc trung bình dưới mức này coi là nhiễu, bỏ qua (G3)
 ocr_interval_seconds: 0.5     # khoảng lấy mẫu mong muốn
 ocr_frames_max: 24            # video dài thì giãn khoảng để vẫn phủ hết thời lượng
 ocr_max_interval_seconds: 1.0 # khoảng thực tế lớn hơn mức này: G3/G4 "pass" hạ thành "uncertain" (chữ hiện ngắn có thể bị sót)
@@ -58,3 +59,10 @@ required_gates:
   always: [G1, G2]
   when_data: [G3, G4]        # bắt buộc khi có dữ liệu để kiểm (approved_text / danh sách từ cấm)
   when_judges_real: [G5, G6, G7]   # lựa chọn của demo: bắt buộc khi tầng model chạy thật
+
+# Vòng tự sửa (phương án A). Giá trị khởi đầu, chưa hiệu chỉnh.
+repair:
+  max_iterations: 3        # số vòng sửa tối đa (không tính lần đánh giá bản gốc)
+  max_regenerations: 2     # số lần tạo lại tối đa (tốn credit)
+  max_slowdown: 2.0        # video ngắn: làm chậm quá mức này thì lộ, chuyển sang tạo lại
+  crop_max_gap: 0.25       # lệch tỉ lệ <= mức này: thử cắt trước; lớn hơn: thử giữ trọn hình (nền mờ) trước

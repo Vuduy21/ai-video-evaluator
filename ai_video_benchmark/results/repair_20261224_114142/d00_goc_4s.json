@@ -1,0 +1,100 @@
+{
+ "repair_id": "r_20261224_114142_95d312",
+ "source_video_id": "v_20261224_114142_e9890b",
+ "created_at": "2026-12-24T11:41:42",
+ "status": "awaiting_regeneration",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_114142_e9890b",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "REVIEW",
+    "decision_reason": "C04: hai model lệch nhau {'claude': 3, 'openai': 5}",
+    "ready_score": 75.6,
+    "rank_score": 76.0,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "pass",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.0,
+     "C02": 3.0,
+     "C03": 4.0,
+     "C04": 4.0,
+     "C05": 4.0
+    },
+    "defects": [
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3 < sàn 4: Họa tiết trên lon khác ảnh master: master có một dải cam chéo lớn ở giữa kèm các vạch xanh mảnh, còn video có hai dải cam chéo bậc thang tách rời với các vệt xanh ngắn."
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C04: {'claude': 3, 'openai': 5}"
+     }
+    ],
+    "blocking": [
+     "product_shape"
+    ]
+   },
+   "accepted": true,
+   "elapsed_seconds": 25.48
+  }
+ ],
+ "tried": {},
+ "regenerations": 0,
+ "pending_regeneration": {
+  "prompt": "Cinematic vertical product shot of a ZYVO energy drink can: tall slim matte black aluminum can with ONE wide continuous orange diagonal band running from upper right to lower left and a few thin blue lines parallel to it, large white 'ZYVO' logo across the middle, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product).",
+  "settings": {
+   "aspect_ratio": "9:16",
+   "duration_seconds": 4.0,
+   "min_resolution": [
+    720,
+    1280
+   ]
+  },
+  "attach_reference": true,
+  "addresses": [
+   "product_shape"
+  ],
+  "rules_version": "regen_rules_v1",
+  "parent_video_id": "v_20261224_114142_e9890b",
+  "requested_at": "2026-12-24T11:42:08",
+  "defects": [
+   {
+    "kind": "product_shape",
+    "why": "C02=3 < sàn 4: Họa tiết trên lon khác ảnh master: master có một dải cam chéo lớn ở giữa kèm các vạch xanh mảnh, còn video có hai dải cam chéo bậc thang tách rời với các vệt xanh ngắn."
+   }
+  ]
+ },
+ "best_video_id": "v_20261224_114142_e9890b",
+ "final": null,
+ "updated_at": "2026-12-24T11:42:08",
+ "regen_kinds": [
+  "product_shape"
+ ]
+}

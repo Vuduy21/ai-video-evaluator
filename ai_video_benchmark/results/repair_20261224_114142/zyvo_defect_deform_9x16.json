@@ -1,0 +1,85 @@
+{
+ "repair_id": "r_20261224_114926_3574bb",
+ "source_video_id": "v_20261224_114926_faa9c3",
+ "created_at": "2026-12-24T11:49:26",
+ "status": "needs_human",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_114926_faa9c3",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "REVIEW",
+    "decision_reason": "C02: hai model lệch nhau {'claude': 3, 'openai': 5}; C04: hai model lệch nhau {'claude': 3, 'openai': 5}; C05: hai model lệch nhau {'claude': 3, 'openai': 5}",
+    "ready_score": 82.2,
+    "rank_score": 82.0,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "pass",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.5,
+     "C02": 4.0,
+     "C03": 4.0,
+     "C04": 4.0,
+     "C05": 4.0
+    },
+    "defects": [
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C02: {'claude': 3, 'openai': 5}"
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C04: {'claude': 3, 'openai': 5}"
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C05: {'claude': 3, 'openai': 5}"
+     }
+    ],
+    "blocking": []
+   },
+   "accepted": true,
+   "elapsed_seconds": 21.16
+  }
+ ],
+ "tried": {},
+ "regenerations": 0,
+ "pending_regeneration": null,
+ "best_video_id": "v_20261224_114926_faa9c3",
+ "final": {
+  "status": "needs_human",
+  "reason": "không còn cách tự sửa: hai model chấm lệch nhau ở C02: {'claude': 3, 'openai': 5}; hai model chấm lệch nhau ở C04: {'claude': 3, 'openai': 5}; hai model chấm lệch nhau ở C05: {'claude': 3, 'openai': 5}",
+  "best_video_id": "v_20261224_114926_faa9c3",
+  "best_decision": "REVIEW",
+  "iterations_used": 0,
+  "regenerations_used": 0
+ },
+ "updated_at": "2026-12-24T11:49:47"
+}

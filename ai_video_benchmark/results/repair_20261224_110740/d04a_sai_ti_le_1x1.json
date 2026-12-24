@@ -1,0 +1,307 @@
+{
+ "repair_id": "r_20261224_111013_18e27c",
+ "source_video_id": "v_20261224_111013_4e2b0a",
+ "created_at": "2026-12-24T11:10:13",
+ "status": "awaiting_regeneration",
+ "config": {
+  "judges": [
+   "claude",
+   "openai"
+  ],
+  "mock": false,
+  "max_iterations": 3,
+  "max_regenerations": 2,
+  "thresholds_version": "2026-12-24",
+  "prompt_rules": "regen_rules_v1"
+ },
+ "iterations": [
+  {
+   "n": 0,
+   "video_id": "v_20261224_111013_4e2b0a",
+   "parent_video_id": null,
+   "how": "original",
+   "actions": [],
+   "evaluation": {
+    "decision": "NOT READY",
+    "decision_reason": "G2 fail: tỉ lệ 1:1 khác brief 9:16 (lệch 77.8%); độ phân giải 720x720 thấp hơn 720x1280",
+    "ready_score": 86.1,
+    "rank_score": 85.5,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "fail",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "pass",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.5,
+     "C02": 4.0,
+     "C03": 4.5,
+     "C04": 4.0,
+     "C05": 4.5
+    },
+    "defects": [
+     {
+      "kind": "frame",
+      "fix_class": "deterministic",
+      "blocking": true,
+      "why": "tỉ lệ 720x720 khác brief 9:16"
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C02: {'claude': 3, 'openai': 5}"
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C04: {'claude': 3, 'openai': 5}"
+     }
+    ],
+    "blocking": [
+     "frame"
+    ]
+   },
+   "accepted": true,
+   "elapsed_seconds": 18.78
+  },
+  {
+   "n": 1,
+   "video_id": "v_20261224_111032_57f3e6",
+   "parent_video_id": "v_20261224_111013_4e2b0a",
+   "how": "deterministic",
+   "actions": [
+    {
+     "kind": "frame",
+     "strategy": "pad_blur",
+     "ok": true,
+     "note": "giữ trọn hình, thêm nền mờ cho đủ 9:16, ra 720x1280",
+     "command": [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "error",
+      "-i",
+      "D:\\ai-video-evaluator\\backend\\storage\\v_20261224_111013_4e2b0a\\video.mp4",
+      "-filter_complex",
+      "split[a][b];[a]scale=720:1280:force_original_aspect_ratio=increase,crop=720:1280,gblur=sigma=30[bg];[b]scale=720:1280:force_original_aspect_ratio=decrease[fg];[bg][fg]overlay=(W-w)/2:(H-h)/2,setsar=1",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-an",
+      "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\repair_21u03n0r\\step0_pad_blur.mp4"
+     ]
+    }
+   ],
+   "evaluation": {
+    "decision": "REVIEW",
+    "decision_reason": "G6 uncertain: hai model không đồng ý; C02: hai model lệch nhau {'claude': 2, 'openai': 5}; C04: hai model lệch nhau {'claude': 3, 'openai': 5}",
+    "ready_score": 80.0,
+    "rank_score": 80.0,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "uncertain",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.5,
+     "C02": 3.5,
+     "C03": 4.0,
+     "C04": 4.0,
+     "C05": 4.0
+    },
+    "defects": [
+     {
+      "kind": "product_shape_uncertain",
+      "fix_class": "escalate",
+      "blocking": true,
+      "why": "G6 không chắc: cần người xem"
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3.5 < sàn 4: Lon trong video là lon thấp, mập (dạng 150–250ml), trong khi ảnh master là lon cao, thon (slim can). Tỉ lệ sản phẩm sai rõ rệt."
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C02: {'claude': 2, 'openai': 5}"
+     },
+     {
+      "kind": "judges_disagree",
+      "fix_class": "escalate",
+      "blocking": false,
+      "why": "hai model chấm lệch nhau ở C04: {'claude': 3, 'openai': 5}"
+     }
+    ],
+    "blocking": [
+     "product_shape",
+     "product_shape_uncertain"
+    ]
+   },
+   "accepted": false,
+   "regression": {
+    "accept": false,
+    "hard": [
+     "C02: 4 → 3.5 (dưới sàn 4)"
+    ],
+    "soft": [
+     "G6: pass → uncertain"
+    ],
+    "resolved": [
+     "frame"
+    ],
+    "unresolved": [],
+    "reason": "thoái lui: C02: 4 → 3.5 (dưới sàn 4)"
+   },
+   "rejection_reason": "thoái lui: C02: 4 → 3.5 (dưới sàn 4)",
+   "elapsed_seconds": 25.82
+  },
+  {
+   "n": 2,
+   "video_id": "v_20261224_111058_e85683",
+   "parent_video_id": "v_20261224_111013_4e2b0a",
+   "how": "deterministic",
+   "actions": [
+    {
+     "kind": "frame",
+     "strategy": "crop",
+     "ok": true,
+     "note": "cắt giữa về 9:16, ra 720x1280",
+     "command": [
+      "ffmpeg",
+      "-y",
+      "-loglevel",
+      "error",
+      "-i",
+      "D:\\ai-video-evaluator\\backend\\storage\\v_20261224_111013_4e2b0a\\video.mp4",
+      "-vf",
+      "crop=404:720,scale=720:1280:flags=lanczos,setsar=1",
+      "-c:v",
+      "libx264",
+      "-preset",
+      "veryfast",
+      "-crf",
+      "18",
+      "-pix_fmt",
+      "yuv420p",
+      "-an",
+      "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\repair_awlzuw67\\step0_crop.mp4"
+     ]
+    }
+   ],
+   "evaluation": {
+    "decision": "REVIEW",
+    "decision_reason": "G6 uncertain: hai model không đồng ý",
+    "ready_score": 76.7,
+    "rank_score": 77.0,
+    "judges_layer": "real",
+    "gates": {
+     "G1": "pass",
+     "G2": "pass",
+     "G3": "not_measured",
+     "G4": "pass",
+     "G5": "pass",
+     "G6": "uncertain",
+     "G7": "pass"
+    },
+    "scores": {
+     "C01": 4.5,
+     "C02": 3.5,
+     "C03": 4.0,
+     "C04": 3.0,
+     "C05": 4.0
+    },
+    "defects": [
+     {
+      "kind": "product_shape_uncertain",
+      "fix_class": "escalate",
+      "blocking": true,
+      "why": "G6 không chắc: cần người xem"
+     },
+     {
+      "kind": "product_shape",
+      "fix_class": "regenerate",
+      "blocking": true,
+      "why": "C02=3.5 < sàn 4: Lon trong video ngắn, mập (tỉ lệ lùn) so với lon slim cao ở ảnh master; hình dạng sản phẩm không khớp."
+     }
+    ],
+    "blocking": [
+     "product_shape",
+     "product_shape_uncertain"
+    ]
+   },
+   "accepted": false,
+   "regression": {
+    "accept": false,
+    "hard": [
+     "C02: 4 → 3.5 (dưới sàn 4)"
+    ],
+    "soft": [
+     "G6: pass → uncertain"
+    ],
+    "resolved": [
+     "frame"
+    ],
+    "unresolved": [],
+    "reason": "thoái lui: C02: 4 → 3.5 (dưới sàn 4)"
+   },
+   "rejection_reason": "thoái lui: C02: 4 → 3.5 (dưới sàn 4)",
+   "elapsed_seconds": 22.17
+  }
+ ],
+ "tried": {
+  "frame": [
+   "pad_blur",
+   "crop"
+  ]
+ },
+ "regenerations": 0,
+ "pending_regeneration": {
+  "prompt": "Cinematic vertical product shot of a ZYVO energy drink can: matte black aluminum can with orange and blue diagonal stripes, white 'ZYVO' logo, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds.",
+  "settings": {
+   "aspect_ratio": "9:16",
+   "duration_seconds": 4.0,
+   "min_resolution": [
+    720,
+    1280
+   ]
+  },
+  "attach_reference": false,
+  "addresses": [
+   "frame"
+  ],
+  "rules_version": "regen_rules_v1",
+  "parent_video_id": "v_20261224_111013_4e2b0a",
+  "requested_at": "2026-12-24T11:11:19",
+  "defects": [
+   {
+    "kind": "frame",
+    "why": "tỉ lệ 720x720 khác brief 9:16 (sửa cố định không qua)"
+   }
+  ]
+ },
+ "best_video_id": "v_20261224_111013_4e2b0a",
+ "final": null,
+ "updated_at": "2026-12-24T11:11:19",
+ "regen_kinds": [
+  "frame"
+ ]
+}
