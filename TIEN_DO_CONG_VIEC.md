@@ -17,7 +17,7 @@ Muốn xem đúng mã nguồn lúc hết ngày 23/12: `git checkout f701fca`.
 
 ---
 
-## Phần 1. Ngày 23/12/2026: hệ thống đánh giá video (bản đã nộp)
+## Phần 1. Ngày 23/12/2026: hệ thống đánh giá video
 
 ### 1.1. Đề bài và hướng làm
 
