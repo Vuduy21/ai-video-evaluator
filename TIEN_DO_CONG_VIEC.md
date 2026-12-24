@@ -2,7 +2,7 @@
 
 File này chia theo ngày, để người chấm biết rõ phần nào làm ngày nào:
 
-- **[Phần 1: Ngày 23/12/2026](#phần-1-ngày-23122026-hệ-thống-đánh-giá-video-bản-đã-nộp)**: hệ thống **đánh giá** video.
+- **[Phần 1: Ngày 23/12/2026](#phần-1-ngày-23122026-hệ-thống-đánh-giá-video)**: hệ thống **đánh giá** video.
 - **[Phần 2: Ngày 24/12/2026](#phần-2-ngày-24122026-phương-án-a-tự-phát-hiện-và-tự-sửa-lỗi)**: thêm phương án A, **tự phát hiện và tự sửa** lỗi video, xây trên hệ thống của ngày 23/12.
 
 | | Ngày 23/12 | Ngày 24/12 |
