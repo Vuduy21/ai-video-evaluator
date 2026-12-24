@@ -1,6 +1,6 @@
 # AI Video Evaluator — demo
 
-> 🆕 **Cập nhật ngày 24/12/2026:** thêm phương án A (tự phát hiện và tự sửa lỗi video). Những gì làm hôm nay và khác gì so với bản ngày 23/12: xem [CAP_NHAT_2026-12-24.md](CAP_NHAT_2026-12-24.md).
+> 📅 **Tiến độ theo ngày:** [TIEN_DO_CONG_VIEC.md](TIEN_DO_CONG_VIEC.md). Phần 1: ngày 23/12, hệ thống đánh giá video (bản đã nộp). Phần 2: ngày 24/12, thêm phương án A, tự phát hiện và tự sửa lỗi.
 
 📄 **Đặc tả hệ thống:** [Hệ thống đánh giá video quảng bá thương hiệu do AI tạo (v1.1)](<docs/spec/Hệ thống đánh giá video quảng bá thương hiệu do AI tạo (v1.1).md>)
 📄 **Đặc tả phương án A (tự phát hiện và tự sửa lỗi):** [Pipeline tự phát hiện và tự sửa lỗi video (phương án A)](<docs/spec/Pipeline tự phát hiện và tự sửa lỗi video (phương án A).md>)
