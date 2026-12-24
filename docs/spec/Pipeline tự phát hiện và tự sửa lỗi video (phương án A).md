@@ -218,9 +218,12 @@ Hai ca lỗi ngữ nghĩa thật được tạo lại trên Dream bằng đúng 
 | Ca | Trước | Sau 1 lần tạo lại | Trạng thái phiên |
 | --- | --- | --- | --- |
 | logo "ZIVO" | NOT READY: G5 trượt (logo sai) | **READY**, 84,4 điểm: G1–G7 đạt, C01 = 5, C02 = 4, C03 = 4,5, C04 = 3,5, C05 = 4, hai model đồng thuận | `ready` |
-| lon méo | NOT READY: G6 trượt, C02 = 2 | **REVIEW**, 90 điểm: G1–G7 đạt, C02 = 4,5; hai model lệch nhau ở C04 (3 và 5) | `needs_human` |
+| lon méo | NOT READY: G6 trượt, C02 = 2 | **REVIEW**, 90 điểm: G1–G7 đạt, C02 = 4,5; hai model lệch nhau ở C04 (3 và 5) | `needs_human`; **người duyệt chấp nhận** |
 
 **Nhận xét:**
+- **Ca lon méo được người duyệt chấp nhận.** Video dừng ở REVIEW vì hai model lệch nhau ở C04. Claude chấm 3 vì brief không có thông điệp hay lời kêu gọi hành động, không phải vì video có lỗi. Người duyệt xem video và thấy các điểm Claude ghi nhận (dải cam hơi mảnh, lon hơi đổi tỉ lệ khi zoom, nhấp nháy nhẹ) quá chi tiết so với cảm nhận của người xem thông thường. Từ đây rút ra hai việc:
+  - Brief nên có một dòng thông điệp, để C04 có căn cứ chấm.
+  - Mức chi tiết của model chấm cần hiệu chỉnh theo người duyệt thật (mục 7, ý 3).
 - Đây là video đầu tiên đi trọn vòng: phát hiện, chẩn đoán, viết prompt, tạo lại, chấm lại, rồi lên READY. Prompt chỉ thêm ràng buộc cho đúng lỗi đã chẩn đoán (chữ "ZYVO" từng chữ cái, sản phẩm cứng không biến dạng, kèm ảnh master) và đã sửa được lỗi mà ffmpeg không sửa được.
 - Ở ca lon méo, sau khi giữ bản tạo lại, pipeline thử thêm một bước khử nhấp nháy. Đúng lần chấm bản này, **cả hai model đều lỗi kết nối hoặc quá thời gian**. Bản đó bị bỏ, đúng, nhưng lý do lại ghi là "không cải thiện". Sau lần này đã sửa:
   - Khi phiên chấm thật mà không model nào trả lời, hệ thống chấm lại một lần.

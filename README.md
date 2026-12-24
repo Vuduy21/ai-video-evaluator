@@ -166,7 +166,7 @@ Chạy lại: `cd backend && python scripts/run_zyvo_pack.py` (thêm `--mock` đ
 
 **Vòng tạo lại trên Dream (2 ca lỗi ngữ nghĩa thật, mỗi ca 1 lần tạo lại với prompt hệ thống viết và ảnh master):**
 - ca logo "ZIVO": từ NOT READY lên **READY** (84,4 điểm, G1–G7 đạt, hai model đồng thuận);
-- ca lon méo: từ NOT READY (G6 trượt, C02 = 2) lên REVIEW (G6 đạt, C02 = 4,5), dừng chờ người duyệt vì hai model lệch nhau ở C04.
+- ca lon méo: từ NOT READY (G6 trượt, C02 = 2) lên REVIEW (G6 đạt, C02 = 4,5), dừng chờ người duyệt vì hai model lệch nhau ở C04; người duyệt đã xem và chấp nhận.
 
 Chi tiết: đặc tả mục 6.4.
 

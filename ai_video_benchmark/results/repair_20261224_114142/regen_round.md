@@ -23,3 +23,20 @@ Sau lần này đã sửa trong `loop.py`:
 - Với video tạo lại tải lên, lần chấm lỗi không tính vào lượt tạo lại, và phiên tiếp tục chờ.
 
 Toàn bộ nhật ký phiên: `regen_logo_job.json`, `regen_shape_job.json`.
+
+## Kết luận người duyệt (ca lon méo, 24/12/2026)
+
+**Chấp nhận.** Người dùng đã xem `zyvo_shape_regen.mp4`: lon đúng sản phẩm, không có chữ hay logo lạ, không thấy lỗi rõ bằng mắt.
+
+Các điểm Claude ghi nhận được xem là quá chi tiết, người xem thông thường khó để ý:
+- dải cam hơi mảnh hơn ảnh master;
+- lon hơi đổi tỉ lệ khi zoom;
+- nhấp nháy độ sáng nhẹ.
+
+Video dừng ở REVIEW vì hai model lệch nhau ở C04 (Claude 3, OpenAI 5). Claude chấm thấp vì brief không có thông điệp hay lời kêu gọi hành động, không phải vì video có lỗi. Cả hai điểm đều đạt sàn C04 = 3.
+
+**Bài học:**
+- Brief nên có một dòng thông điệp, để C04 có căn cứ chấm.
+- Mức chi tiết của model chấm cần được hiệu chỉnh theo người duyệt thật. Đây là việc của tập kiểm tra có người duyệt (đặc tả mục 7).
+
+Nhật ký phiên (`regen_shape_job.json`) giữ nguyên trạng thái `needs_human`; kết luận duyệt ghi riêng ở đây.
