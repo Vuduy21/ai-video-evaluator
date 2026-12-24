@@ -79,7 +79,7 @@ Vòng lặp 5 bước, chạy trên hệ thống của ngày 23/12:
    - Lỗi đo được trên tệp (chữ sai, từ cấm, đứng hình, giật, nhấp nháy, sai tỉ lệ, sai thời lượng) được sửa bằng ffmpeg.
    - Lỗi ngữ nghĩa (logo sai, sản phẩm méo) thì hệ thống viết prompt sửa để tạo lại video.
 4. **Chấm lại:** bản sửa được chấm bằng chính bộ đánh giá.
-5. **Kiểm thoái lui:** bản sửa làm hỏng thứ đang đạt thì bị bỏ.
+5. **Kiểm tra hồi quy:** bản sửa làm hỏng thứ đang đạt thì bị bỏ.
 
 Vòng lặp dừng khi video đạt READY, khi hết số vòng (tối đa 3) hoặc hết lượt tạo lại (tối đa 2), hoặc khi chuyển người duyệt. Kết thúc luôn trả về bản tốt nhất. Tệp gốc không bao giờ bị ghi đè.
 
@@ -111,7 +111,7 @@ Vòng lặp dừng khi video đạt READY, khi hết số vòng (tối đa 3) ho
 
 **Tổng hợp:**
 - Sửa được 5/7 lỗi cài vào.
-- 3/8 bản sửa bị bỏ vì thoái lui cứng: 2 bản có lỗi thật do bước sửa gây ra (d03a, d03b), 1 bản bỏ nhầm do dao động của model chấm (d02).
+- 3/8 bản sửa bị bỏ vì hồi quy cứng: 2 bản có lỗi thật do bước sửa gây ra (d03a, d03b), 1 bản bỏ nhầm do dao động của model chấm (d02).
 - Không có ca đối chứng nào bị sửa nhầm.
 
 Sau bước này **chưa ca nào lên READY**. Lý do là video gốc của Dream vẽ lon lệch thiết kế so với ảnh master; lỗi đó chỉ tạo lại mới sửa được.
@@ -125,10 +125,10 @@ Sau bước này **chưa ca nào lên READY**. Lý do là video gốc của Drea
 
 ### 2.5. Ba phát hiện
 
-1. **Kiểm thoái lui bắt được lỗi do chính bước sửa gây ra,** những lỗi mà số đo trên tệp không thấy: nội suy làm méo chữ (d03b), hòa dần tạo "bóng ma" (d03a).
+1. **Kiểm tra hồi quy bắt được lỗi do chính bước sửa gây ra,** những lỗi mà số đo trên tệp không thấy: nội suy làm méo chữ (d03b), hòa dần tạo "bóng ma" (d03a).
    - Chế độ chỉ dùng số đo báo sửa được 6/7, nhưng bỏ sót các lỗi này.
    - Vì vậy bước nghiệm thu phải có model nhìn hình.
-2. **Kiểm thoái lui còn nhạy với dao động của model chấm** (ca d02). Phần này chưa sửa.
+2. **Kiểm tra hồi quy còn nhạy với dao động của model chấm** (ca d02). Phần này chưa sửa.
 3. **Model chấm có thể khắt khe hơn người xem** (ca lon méo). Cần một tập video có người duyệt để hiệu chỉnh.
 
 ### 2.6. Thay đổi trong mã nguồn so với ngày 23/12
@@ -140,7 +140,7 @@ Sau bước này **chưa ca nào lên READY**. Lý do là video gốc của Drea
 | `backend/app/services/repair/diagnosis.py` | Bảng luật: từ lỗi đến cách sửa (ffmpeg / tạo lại / người duyệt) |
 | `backend/app/services/repair/fixes.py` | Các cách sửa bằng ffmpeg: thay chữ, khử nhấp nháy, nội suy, hòa dần hoặc cắt đoạn đứng, cắt khung, nền mờ, phóng to, cắt bớt, làm chậm |
 | `backend/app/services/repair/prompts.py` | Luật viết prompt tạo lại, ràng buộc cộng dồn qua các lần |
-| `backend/app/services/repair/loop.py` | Vòng lặp, kiểm thoái lui, giữ bản tốt nhất, điều kiện dừng, xử lý model chấm lỗi |
+| `backend/app/services/repair/loop.py` | Vòng lặp, kiểm tra hồi quy, giữ bản tốt nhất, điều kiện dừng, xử lý model chấm lỗi |
 | `backend/app/api/repairs.py` | API `POST /api/repairs`, `GET /api/repairs/{id}`, `POST /api/repairs/{id}/regenerated` |
 | `frontend/src/components/RepairView.jsx` | Giao diện xem từng vòng sửa: video trước và sau, lý do giữ hoặc bỏ, prompt tạo lại |
 | `backend/scripts/run_repair_pack.py` | Chạy pipeline trên 11 ca ZYVO (`--mock` để chạy không gọi model) |
@@ -166,7 +166,7 @@ Chạy lại trên 11 video gốc sau các thay đổi này, quyết định v�
 
 | Giới hạn ngày 23/12 | Ngày 24/12 |
 | --- | --- |
-| Phản hồi chỉ gợi ý, chưa sửa, chưa kiểm sửa xong có tốt hơn không | Đã có chẩn đoán cách sửa, sửa thật, chấm lại và kiểm thoái lui. Vẫn chưa đọc nhật ký (trace) của agent |
+| Phản hồi chỉ gợi ý, chưa sửa, chưa kiểm sửa xong có tốt hơn không | Đã có chẩn đoán cách sửa, sửa thật, chấm lại và kiểm tra hồi quy. Vẫn chưa đọc nhật ký (trace) của agent |
 | Chưa đo chi phí gọi model | Đã đo: khoảng 0,02 USD mỗi lần chấm (8 ảnh × 2 model) |
 | Mỗi video chấm một lần, chưa đo độ lặp lại | Chưa xử lý. Ca d02 cho thấy đây là vấn đề thật |
 
@@ -186,8 +186,8 @@ python scripts/run_repair_pack.py                      # chạy thật (cần kh
 
 ### 2.9. Chưa làm, ghi rõ để không hứa quá
 
-- **Kiểm thoái lui chưa chịu được dao động của model chấm.** Hướng xử lý: chấm lặp lấy trung vị, hoặc chỉ tính khi cả hai model cùng thấy điểm tụt.
-- **Bước tạo lại vẫn do người bấm trên Dream**, vì chưa có API. Code đã có chỗ cắm hàm tạo video.
+- **Kiểm tra hồi quy chưa chịu được dao động của model chấm.** Hướng xử lý: chấm lặp lấy trung vị, hoặc chỉ tính khi cả hai model cùng thấy điểm tụt.
+- **Tạo lại có người trong vòng lặp:** vòng tạo lại đã chạy trọn (tự viết prompt, tự chấm lại); riêng bước bấm tạo trên Dream do người làm vì Dream chưa có API. Code đã có chỗ cắm hàm tạo video.
 - **Chưa tự chèn lại chữ được duyệt** vào video tạo lại.
 - **Kết quả mới đủ chứng minh cơ chế, chưa phải số thống kê.** Bộ thử có 11 ca; vòng tạo lại mới thử 2 ca, mỗi ca 1 lần.
 - **Chưa có trạng thái theo từng lỗi** (FIXED / PARTIALLY_FIXED / UNRESOLVED / NEEDS_HUMAN_REVIEW), và hai trường `root_cause_hypothesis`, `trace_ref` vẫn để trống.
@@ -201,13 +201,13 @@ Sau vòng review, mình sửa tài liệu theo yêu cầu của người review.
 - **Thêm bảng hiện trạng từng năng lực** ở đầu README. Mỗi dòng kèm bằng chứng và nói rõ phần nào chưa làm.
 - **Thêm tài liệu mới** [Phương án A: luật sửa, ví dụ trọn vòng và kiểm chứng](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>), gồm:
   - luật sửa gom về một chỗ, phân biệt bốn kết quả: lệnh sửa chạy xong, lỗi đích đã hết, video đạt đánh giá chung, bản sửa được giữ;
-  - ví dụ A: ca logo sai ("ZIVO" thay vì "ZYVO"), tạo lại có người bấm trên Dream;
+  - ví dụ A: ca logo sai ("ZIVO" thay vì "ZYVO"), tạo lại, có người trong vòng lặp ở bước bấm tạo trên Dream;
   - ví dụ B: ca đứng hình, sửa tự động, lần 1 bị bỏ, lần 2 được giữ;
   - kiểm chứng: nhãn do ai gán, bảng đối chiếu quyết định mong đợi và quyết định hệ thống từng lần chạy, chỉ số sửa kèm mẫu số, và các giới hạn.
 - **Thêm hai ảnh** trước và sau: `docs/screenshots/09_*.jpg`, `10_*.jpg`.
 - **Sửa hai chỗ sai trong tài liệu đã đẩy lên:**
   - Bản gốc ca logo trước đây ghi "G5 trượt". Đúng là **G6 trượt, G5 không chắc, C01 = 2,5**.
-  - Trước đây ghi "bắt được 4 lỗi do chính bước sửa gây ra", kể cả "nới khung không cứu được lon bị kéo méo". Đúng là **3/8 bản sửa bị bỏ**, với 4 mục thoái lui cứng. Trong đó 2 bản có lỗi thật do bước sửa gây ra (d03a, d03b); bản d02 (2 mục) bị bỏ nhầm do dao động của model. Bản nới khung ở d04a được **giữ** ở lần chạy chính thức, không phải thoái lui.
+  - Trước đây ghi "bắt được 4 lỗi do chính bước sửa gây ra", kể cả "nới khung không cứu được lon bị kéo méo". Đúng là **3/8 bản sửa bị bỏ**, với 4 mục hồi quy cứng. Trong đó 2 bản có lỗi thật do bước sửa gây ra (d03a, d03b); bản d02 (2 mục) bị bỏ nhầm do dao động của model. Bản nới khung ở d04a được **giữ** ở lần chạy chính thức, không phải hồi quy.
   - Đã sửa ở README, tệp này, đặc tả phương án A (mục tóm tắt, 6.3, 6.4) và `regen_round.md`.
 
 **Vòng review thứ hai** (vẫn chỉ sửa tài liệu, trừ một chuỗi nhãn hiển thị trong `run_repair_pack.py`):
@@ -215,6 +215,6 @@ Sau vòng review, mình sửa tài liệu theo yêu cầu của người review.
 - **Giải thích G3 trong ví dụ logo sai (ví dụ A).**
   - G3 chỉ bắt buộc khi brief có chữ được duyệt. Ở ca này G3 không áp dụng, nên không chặn READY.
   - Nếu một cổng bắt buộc mà không đo được, quyết định tối đa là REVIEW.
-- **Nêu rõ rủi ro** kiểm thoái lui phụ thuộc vào model chấm: có thể bỏ nhầm bản tốt hoặc giữ nhầm bản kém. Các hướng xử lý phải thử nghiệm trước khi dùng thật.
+- **Nêu rõ rủi ro** kiểm tra hồi quy phụ thuộc vào model chấm: có thể bỏ nhầm bản tốt hoặc giữ nhầm bản kém. Các hướng xử lý phải thử nghiệm trước khi dùng thật.
 - Ghi rõ tên thương hiệu đúng là **ZYVO**. Ca lỗi logo được gọi là ca logo sai ("ZIVO" thay vì "ZYVO"), vì video Dream vẽ sai logo thành "ZIVO ENERGY". Nhãn mô tả ca này trong `backend/scripts/run_repair_pack.py` đổi từ `logo sai 'ZIVO' (G5)` thành `logo sai 'ZIVO' thay vì 'ZYVO' (G5/G6)`. Đây chỉ là chữ hiển thị trong bảng kết quả, không đổi logic. Các tệp `summary.md` và `metrics.json` đã chạy trước đó được giữ nguyên làm bản ghi, nên vẫn còn nhãn cũ "(G5)". Nhãn này chưa chính xác: ở lần chạy thật, G6 trượt, còn G5 chỉ "không chắc".
 - Giữ trong danh sách việc sau: trạng thái theo từng lỗi, và kiểm chứng độc lập (có ca chỉ mang nhãn READY, đo tỉ lệ báo READY nhầm).

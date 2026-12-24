@@ -16,10 +16,10 @@ Pipeline nhận một video do AI tạo, tự tìm lỗi bằng hệ thống đ�
 | Chẩn đoán | Bảng luật: lỗi sang loại sửa (cố định / tạo lại / người duyệt), kèm tham số (vùng chữ, mốc thời gian) |
 | Sửa cố định | 9 cách sửa bằng ffmpeg, có thứ tự thử và cách dự phòng |
 | Tạo lại | Prompt viết theo luật, ràng buộc cộng dồn qua các lần; tạo trên Dream hoặc qua API |
-| An toàn | Kiểm thoái lui, giới hạn vòng, giữ bản tốt nhất, không ghi đè tệp gốc |
+| An toàn | Kiểm tra hồi quy, giới hạn vòng, giữ bản tốt nhất, không ghi đè tệp gốc |
 | Truy vết | Mỗi vòng lưu lệnh ffmpeg, prompt, điểm trước và sau, lý do giữ hoặc bỏ |
 | Kiểm chứng | Bộ lỗi cài sẵn (biết đáp án) và lỗi thật từ Dream; chỉ số chính là tỉ lệ lọt lỗi |
-| Kết quả (model thật) | Sửa được 5/7 lỗi cài vào; 3/8 bản sửa bị bỏ vì thoái lui cứng (2 bản có lỗi thật do bước sửa gây ra, 1 bản bỏ nhầm do dao động của model chấm); 0 ca đối chứng bị sửa nhầm. Vòng tạo lại trên Dream: ca logo sai ("ZIVO" thay vì "ZYVO") lên **READY**, ca lon méo từ NOT READY lên REVIEW (mục 6.4) |
+| Kết quả (model thật) | Sửa được 5/7 lỗi cài vào; 3/8 bản sửa bị bỏ vì hồi quy cứng (2 bản có lỗi thật do bước sửa gây ra, 1 bản bỏ nhầm do dao động của model chấm); 0 ca đối chứng bị sửa nhầm. Vòng tạo lại trên Dream: ca logo sai ("ZIVO" thay vì "ZYVO") lên **READY**, ca lon méo từ NOT READY lên REVIEW (mục 6.4) |
 
 Luật sửa gom về một chỗ, hai ví dụ trọn vòng và số liệu kiểm chứng (viết sau review 24/12): [Phương án A: luật sửa, ví dụ trọn vòng và kiểm chứng](<../Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>).
 
@@ -36,7 +36,7 @@ Hệ thống đánh giá v1.1 đã trả lời câu "video này có đạt khôn
 
 **Ngoài phạm vi (ghi rõ để không hứa quá):**
 - Không sửa nội dung bên trong khung hình bằng AI (inpainting logo, chỉnh mặt).
-- Không tự gọi API tạo video của Dream: chưa có API công khai, nên bước tạo lại hiện do người bấm.
+- Không tự gọi API tạo video của Dream: chưa có API công khai, nên bước bấm tạo trên Dream hiện do người làm; phần còn lại của vòng tạo lại (viết prompt, chấm lại) chạy tự động.
 - C06 (hiệu quả truyền thông) chỉ để tư vấn, không là mục tiêu sửa.
 
 ## 2. Kiến trúc
@@ -66,7 +66,7 @@ Mã nguồn nằm ở `backend/app/services/repair/`:
 - `diagnosis.py`: bảng luật chẩn đoán.
 - `fixes.py`: các cách sửa bằng ffmpeg.
 - `prompts.py`: luật viết prompt tạo lại.
-- `loop.py`: vòng lặp, kiểm thoái lui, nhật ký.
+- `loop.py`: vòng lặp, kiểm tra hồi quy, nhật ký.
 
 API: `POST /api/repairs`, `GET /api/repairs/{id}`, `POST /api/repairs/{id}/regenerated`. Giao diện hiển thị từng vòng kèm video trước và sau.
 
@@ -102,17 +102,17 @@ API: `POST /api/repairs`, `GET /api/repairs/{id}`, `POST /api/repairs/{id}/regen
 
 **Bảng này là luật viết tay, chưa học từ dữ liệu.** Nhật ký mỗi vòng ghi lại cách sửa nào đã thử và kết quả, để sau này đo tỉ lệ thành công theo từng luật và thay luật kém (mục 7).
 
-## 4. Kiểm thoái lui và quyết định giữ hay bỏ
+## 4. Kiểm tra hồi quy và quyết định giữ hay bỏ
 
 So kết quả chấm của bản sửa với bản hiện hành:
 
-- **Thoái lui cứng (bỏ bản sửa):**
+- **Hồi quy cứng (bỏ bản sửa):**
   - một cổng đang `pass` thành `fail`;
   - một điểm C01–C05 đang đạt sàn tụt xuống dưới sàn;
   - một điểm rơi vào vùng NOT READY mà trước đó chưa ở đó;
   - quyết định tụt hạng (REVIEW → NOT READY).
 - **Cảnh báo (ghi lại, không bỏ):** cổng `pass` thành `uncertain` hoặc `not_measured`. OCR và model có dao động, bỏ bản sửa vì dao động sẽ làm vòng lặp kẹt.
-- **Giữ khi:** không có thoái lui cứng, và ít nhất một lỗi đích đã hết hoặc chất lượng tổng thể tăng. Chất lượng so theo thứ tự: quyết định (NOT READY < REVIEW < READY), rồi số lỗi chặn, rồi điểm C01–C05.
+- **Giữ khi:** không có hồi quy cứng, và ít nhất một lỗi đích đã hết hoặc chất lượng tổng thể tăng. Chất lượng so theo thứ tự: quyết định (NOT READY < REVIEW < READY), rồi số lỗi chặn, rồi điểm C01–C05.
 - **Bản tạo lại** được giữ khi tốt hơn bản hiện hành theo cùng thứ tự đó.
 - Kết thúc luôn trả **bản tốt nhất** trong các bản đã giữ, không phải bản cuối.
 
@@ -166,7 +166,7 @@ Chạy: `python scripts/run_repair_pack.py [--mock]`. Kết quả nằm ở `ai_
 | **Tỉ lệ lọt lỗi** | hệ thống báo READY nhưng người xem vẫn thấy lỗi | quan trọng nhất: pipeline tự sửa dễ "tự cho mình qua" |
 | Tỉ lệ sửa thành công | lỗi cài vào đã hết ở bản tốt nhất; và NOT READY → READY | sửa có tác dụng không |
 | Sửa nhầm | video đối chứng bị đụng vào | sửa khi không cần là rủi ro |
-| Thoái lui bắt được | bản sửa bị bỏ vì làm hỏng thứ đang đạt | cơ chế an toàn có hoạt động không |
+| Hồi quy bắt được | bản sửa bị bỏ vì làm hỏng thứ đang đạt | cơ chế an toàn có hoạt động không |
 | Chuyển tạo lại / chuyển người | tỉ lệ ca không tự sửa được | chi phí thật: credit và giờ người |
 | Số vòng, thời gian, số lần gọi model mỗi video | | chi phí vận hành |
 
@@ -190,7 +190,7 @@ Claude Sonnet 5.5 + GPT-5.4-mini, kèm ảnh master. Khoảng 22 lần chấm, k
 
 **Tóm tắt:**
 - **Lỗi cài vào đã sửa: 5/7.** 2 ca còn lại bị chính cơ chế an toàn chặn.
-- Bản sửa bị bỏ: 3/8, gồm 4 mục thoái lui cứng. Trong đó 2 bản có lỗi thật do bước sửa gây ra (d03a, d03b); 1 bản (d02, 2 mục C02 và C05) là bỏ nhầm do dao động của model chấm.
+- Bản sửa bị bỏ: 3/8, gồm 4 mục hồi quy cứng. Trong đó 2 bản có lỗi thật do bước sửa gây ra (d03a, d03b); 1 bản (d02, 2 mục C02 và C05) là bỏ nhầm do dao động của model chấm.
 - Video đối chứng bị sửa nhầm: 0.
 - Mỗi ca 1–2 vòng.
 - **READY sau sửa cố định: 0**, vì hai lý do dưới đây. Sau vòng tạo lại trên Dream, ca logo lên READY (mục 6.4).
@@ -200,16 +200,16 @@ Claude Sonnet 5.5 + GPT-5.4-mini, kèm ảnh master. Khoảng 22 lần chấm, k
 1. **Video gốc của bộ thử không sạch.** Dream đã vẽ lon lệch thiết kế so với ảnh master: dải cam bị tách đôi, lon lùn hơn. Người dùng đã xác nhận ảnh master đúng. Model chấm thấy lệch này ở hầu hết các ca (C02 = 3, lỗi nhẹ). Lỗi đó chỉ tạo lại mới sửa được, nên phần lớn ca dừng ở "chờ tạo lại" **sau khi** đã sửa xong lỗi cài vào.
    - Lần chạy đầu tiên dùng luật "có lỗi phải tạo lại thì tạo lại trước", nên không ca nào được thử sửa cố định (lưu ở `repair_20261224_110740`).
    - Từ đó sửa luật: chỉ ưu tiên tạo lại khi lỗi ngữ nghĩa là **lỗi nặng**, tức cổng trượt hoặc điểm vào vùng NOT READY.
-2. **Kiểm thoái lui bắt được lỗi thật do chính bước sửa gây ra:**
+2. **Kiểm tra hồi quy bắt được lỗi thật do chính bước sửa gây ra:**
    - nội suy chuyển động làm méo chữ trên nhãn (d03b, ở cả hai lần chạy);
    - hòa dần qua đoạn đứng hình tạo "bóng ma" sản phẩm (d03a).
 
-   Ở d04a, bản nới khung (`pad_blur`) được **giữ** ở lần chạy này: lỗi tỉ lệ đã hết. Lon vẫn bẹt từ hình gốc (C02 = 3,5), nên ca này được chuyển sang tạo lại. Đó không phải thoái lui.
+   Ở d04a, bản nới khung (`pad_blur`) được **giữ** ở lần chạy này: lỗi tỉ lệ đã hết. Lon vẫn bẹt từ hình gốc (C02 = 3,5), nên ca này được chuyển sang tạo lại. Đó không phải hồi quy.
    
    Đây là các lỗi mà số đo trên tệp không thấy, chỉ model nhìn hình mới thấy.
-3. **Kiểm thoái lui nhạy với dao động của model chấm.** Ở d02, việc xóa chữ không thể làm thay đổi chuyển động, nhưng C05 vẫn tụt từ 4 xuống 3,5 và bản sửa bị bỏ. Ở d04a, cùng cách `pad_blur` bị bỏ ở lần chạy đầu (C02 tụt từ 4 xuống 3,5) nhưng được giữ ở lần này (C02 tăng từ 3 lên 3,5). Hướng xử lý (chưa làm):
-   - chấm lại 2–3 lần và lấy trung vị trước khi kết luận thoái lui;
-   - hoặc chỉ tính thoái lui khi cả hai model cùng thấy điểm tụt;
+3. **Kiểm tra hồi quy nhạy với dao động của model chấm.** Ở d02, việc xóa chữ không thể làm thay đổi chuyển động, nhưng C05 vẫn tụt từ 4 xuống 3,5 và bản sửa bị bỏ. Ở d04a, cùng cách `pad_blur` bị bỏ ở lần chạy đầu (C02 tụt từ 4 xuống 3,5) nhưng được giữ ở lần này (C02 tăng từ 3 lên 3,5). Hướng xử lý (chưa làm):
+   - chấm lại 2–3 lần và lấy trung vị trước khi kết luận có hồi quy;
+   - hoặc chỉ tính là hồi quy khi cả hai model cùng thấy điểm tụt;
    - hoặc khóa phạm vi: một cách sửa chỉ có thể ảnh hưởng tới một số tiêu chí (sửa chữ không thể làm hỏng chuyển động).
 
 Với ca d01 và d04c, bản sửa không còn lỗi chặn nào. Chúng dừng ở REVIEW vì hai model lệch nhau, nên được chuyển người. Đây là quy tắc của bộ đánh giá v1.1 (không chắc thì REVIEW), không phải lỗi của bước sửa.
@@ -236,7 +236,7 @@ Hai ca lỗi ngữ nghĩa thật được tạo lại trên Dream bằng đúng 
 
 ### 6.5. Chế độ mẫu (không gọi model)
 
-Cùng bộ thử, chỉ dùng số đo trên tệp (G1–G4, chuyển động): **6/7** lỗi cài vào sửa được, 0 ca đối chứng bị sửa nhầm. Chế độ này không thấy được các thoái lui ở mục 6.3, vì chúng chỉ lộ ra khi model nhìn hình. Đó là lý do bước nghiệm thu phải có model nhìn hình chứ không chỉ số đo.
+Cùng bộ thử, chỉ dùng số đo trên tệp (G1–G4, chuyển động): **6/7** lỗi cài vào sửa được, 0 ca đối chứng bị sửa nhầm. Chế độ này không thấy được các hồi quy ở mục 6.3, vì chúng chỉ lộ ra khi model nhìn hình. Đó là lý do bước nghiệm thu phải có model nhìn hình chứ không chỉ số đo.
 
 ### 6.6. Giới hạn của kết quả
 
@@ -247,7 +247,7 @@ Cùng bộ thử, chỉ dùng số đo trên tệp (G1–G4, chuyển động): 
 
 ## 7. Hướng phát triển
 
-1. **Kiểm thoái lui chịu được dao động của model chấm:** chấm lặp và lấy trung vị, hoặc chỉ tính khi cả hai model cùng thấy điểm tụt, hoặc giới hạn tiêu chí mà mỗi cách sửa có thể ảnh hưởng (mục 6.3, phát hiện 3).
+1. **Kiểm tra hồi quy chịu được dao động của model chấm:** chấm lặp và lấy trung vị, hoặc chỉ tính khi cả hai model cùng thấy điểm tụt, hoặc giới hạn tiêu chí mà mỗi cách sửa có thể ảnh hưởng (mục 6.3, phát hiện 3).
 2. **Học bảng luật từ nhật ký:** đo tỉ lệ thành công theo từng (loại lỗi, cách sửa); cách nào thường bị bỏ thì hạ thứ tự hoặc loại.
 3. **Judge nghiệm thu độc lập**, và tập kiểm tra có người duyệt để đo tỉ lệ lọt lỗi thật.
 4. **Nối API tạo video:** `loop.start(..., generator=fn)` đã có chỗ cắm, nên khi có API, vòng tạo lại chạy tự động hoàn toàn trong ngân sách credit.

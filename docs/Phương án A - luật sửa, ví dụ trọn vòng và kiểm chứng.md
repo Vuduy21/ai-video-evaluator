@@ -4,7 +4,7 @@ Tài liệu này bổ sung cho [đặc tả phương án A](<spec/Pipeline tự 
 
 1. Luật sửa và kiểm, gom về một chỗ, và phân biệt bốn kết quả hay bị lẫn với nhau.
 2. Hai ví dụ trọn vòng lấy từ lần chạy thật:
-   - ca logo sai ("ZIVO" thay vì "ZYVO"): tạo lại, có người bấm tạo trên Dream;
+   - ca logo sai ("ZIVO" thay vì "ZYVO"): tạo lại, có người trong vòng lặp ở bước bấm tạo trên Dream;
    - ca đứng hình: sửa hoàn toàn tự động, có một lần sửa bị bỏ.
 3. Kiểm chứng: nhãn do ai gán, số ca mỗi loại nhãn, bảng đối chiếu quyết định mong đợi và quyết định hệ thống, chỉ số sửa kèm mẫu số, và các giới hạn.
 
@@ -19,11 +19,11 @@ Mọi con số dưới đây lấy từ các tệp kết quả đã lưu trong r
 | Bước | Ai làm |
 | --- | --- |
 | Phát hiện lỗi (G1–G7, C01–C05, đo chuyển động) | Tự động |
-| Chẩn đoán: xếp lỗi vào loại sửa | Tự động (theo bảng luật, không phải phân tích nguyên nhân) |
+| Chẩn đoán: xếp lỗi vào loại sửa | Tự động, theo bảng luật cố định (ánh xạ loại lỗi → cách sửa); chưa phân tích nguyên nhân gốc |
 | Sửa lỗi đo được trên tệp bằng ffmpeg | **Tự động** |
 | Viết prompt tạo lại cho lỗi ngữ nghĩa | Tự động |
-| Gửi prompt lên Dream và tải video mới về | **Người làm.** Dream chưa có API công khai. Vòng lặp đã có chỗ cắm `generator` để tự động hóa khi có API |
-| Chấm lại, kiểm thoái lui, giữ hoặc bỏ | Tự động |
+| Bấm tạo trên Dream (gửi prompt, tải video mới về) | **Người làm.** Dream chưa có API công khai; các bước còn lại của vòng tạo lại chạy tự động. Vòng lặp đã có chỗ cắm `generator` để tự động hóa khi có API |
+| Chấm lại, kiểm tra hồi quy, giữ hoặc bỏ | Tự động |
 | Lỗi mơ hồ: OCR không chắc, model không chắc, hai model lệch nhau | **Người duyệt** |
 
 ### 1.2. Giới hạn và luật chọn cách sửa
@@ -63,26 +63,26 @@ Trong kết quả, cả hai trường hợp dưới đây đều ghi trạng th�
 
 Rủi ro còn lại: nếu brief đáng lẽ phải có chữ được duyệt mà người nhập bỏ trống, G3 sẽ không được kiểm. Đây là trách nhiệm của bước nhập brief. Hệ thống chỉ ghi rõ là G3 không áp dụng, chứ không tự phát hiện được thiếu sót này.
 
-### 1.4. Kiểm thoái lui và luật giữ hoặc bỏ
+### 1.4. Kiểm tra hồi quy và luật giữ hoặc bỏ
 
 Sau **mỗi** lần sửa, video được chấm lại bằng chính bộ đánh giá, rồi so với bản hiện hành:
 
-- **Thoái lui cứng, bỏ bản sửa:**
+- **Hồi quy cứng, bỏ bản sửa:**
   - một cổng đang đạt thành trượt;
   - một điểm C01–C05 đang đạt sàn tụt xuống dưới sàn;
   - một điểm rơi vào vùng NOT READY;
   - quyết định tụt hạng.
 - **Chỉ cảnh báo, không bỏ:** cổng chuyển từ đạt sang "không chắc".
-- **Giữ khi:** không có thoái lui cứng, **và** ít nhất một lỗi đích đã hết hoặc chất lượng tăng. Chất lượng so theo thứ tự: quyết định, rồi số lỗi chặn, rồi điểm C01–C05.
+- **Giữ khi:** không có hồi quy cứng, **và** ít nhất một lỗi đích đã hết hoặc chất lượng tăng. Chất lượng so theo thứ tự: quyết định, rồi số lỗi chặn, rồi điểm C01–C05.
 - **Bản tạo lại** được giữ khi tốt hơn bản hiện hành theo cùng thứ tự đó.
 - **Kết quả cuối** luôn là **bản tốt nhất đã được giữ**, không phải bản cuối cùng tạo ra.
 - **Model chấm lỗi** (lỗi mạng, quá thời gian) thì chấm lại một lần; vẫn lỗi thì ghi "lỗi chấm" và dừng. Không bao giờ coi lỗi chấm là bằng chứng bản sửa đạt hay không đạt.
 
-**Rủi ro: kiểm thoái lui phụ thuộc vào model chấm.** Mỗi bản sửa chỉ được chấm một lần, nên điểm dao động có thể gây lỗi theo hai chiều:
+**Rủi ro: kiểm tra hồi quy phụ thuộc vào model chấm.** Mỗi bản sửa chỉ được chấm một lần, nên điểm dao động có thể gây lỗi theo hai chiều:
 - **bỏ nhầm một bản sửa tốt.** Đã xảy ra ở ca d02: xóa chữ không thể làm hỏng chuyển động, nhưng C05 vẫn tụt và bản sửa bị bỏ;
 - **giữ nhầm một bản sửa làm giảm chất lượng.** Điều này xảy ra nếu model không thấy lỗi mà bước sửa gây ra. Chưa ghi nhận ca nào, nhưng bộ thử quá nhỏ để loại trừ.
 
-Hai hướng xử lý (chấm lặp lấy trung vị; chỉ tính thoái lui khi cả hai model cùng thấy) **chưa được làm và chưa được thử nghiệm**. Phải đo trên bộ thử, cả độ lặp lại lẫn tỉ lệ bỏ nhầm và giữ nhầm, rồi mới dùng thật. Cho đến lúc đó, kết quả giữ hay bỏ của vòng tự sửa là khuyến nghị, không phải kết luận cuối.
+Hai hướng xử lý (chấm lặp lấy trung vị; chỉ tính là hồi quy khi cả hai model cùng thấy) **chưa được làm và chưa được thử nghiệm**. Phải đo trên bộ thử, cả độ lặp lại lẫn tỉ lệ bỏ nhầm và giữ nhầm, rồi mới dùng thật. Cho đến lúc đó, kết quả giữ hay bỏ của vòng tự sửa là khuyến nghị, không phải kết luận cuối.
 
 ### 1.5. Điều kiện dừng và trạng thái cuối
 
@@ -103,9 +103,9 @@ Hiện trạng thái này tính **cho cả phiên**, chưa tính cho từng lỗ
 | (1) Lệnh sửa chạy xong | ffmpeg tạo được tệp mới. **Chưa nói gì về chất lượng** | `actions[].ok` |
 | (2) Lỗi đích đã hết | Chấm lại không còn thấy lỗi đó nữa | `regression.resolved` |
 | (3) Video đạt đánh giá chung | Quyết định là READY | `evaluation.decision` |
-| (4) Bản sửa được giữ | Không có thoái lui cứng, và lỗi đích hết hoặc chất lượng tăng | `accepted` |
+| (4) Bản sửa được giữ | Không có hồi quy cứng, và lỗi đích hết hoặc chất lượng tăng | `accepted` |
 
-Bốn ca thật cho thấy các kết quả này tách nhau ra sao:
+Bốn ca minh họa dưới đây (không phải toàn bộ 8 bản sửa) cho thấy các kết quả này tách nhau ra sao:
 
 | Ca và cách sửa | (1) Chạy xong | (2) Lỗi đích hết | (3) READY | (4) Được giữ | Vì sao |
 | --- | --- | --- | --- | --- | --- |
@@ -207,13 +207,13 @@ Bộ sửa đo lại mép đoạn đứng theo từng khung, được 1,08–3,0
 - G6 từ **đạt thành trượt**; quyết định vẫn NOT READY.
 - Bằng chứng: `00:02.0`, khung `f_01960.jpg`. Claude ghi "hai lon chồng mờ lên nhau (ghost)… chữ ZYVO bị nhân đôi thành 'ZZYVOO'"; OpenAI cũng ghi nhận lon tách thành hai lớp.
 
-**Bước 4: Vì sao bị bỏ.** "G6: đạt → trượt" là thoái lui cứng, nên bản này bị bỏ, và cách `crossfade_frozen` được đánh dấu đã thử. Số đo trên tệp không thấy lỗi này, vì khung hình không đứng yên và không nhảy. Chỉ model nhìn hình mới thấy.
+**Bước 4: Vì sao bị bỏ.** "G6: đạt → trượt" là hồi quy cứng, nên bản này bị bỏ, và cách `crossfade_frozen` được đánh dấu đã thử. Số đo trên tệp không thấy lỗi này, vì khung hình không đứng yên và không nhảy. Chỉ model nhìn hình mới thấy.
 
 **Bước 5: Cách dự phòng** (`v_20261224_114433_df0dc4`). Cách thứ hai là `cut_frozen`, chạy hai bước:
 1. Cắt đoạn đứng: `select='not(between(t,1.100,3.060))'`. Còn lại 2,04 giây.
 2. Thời lượng giờ sai brief, nên tự thêm bước làm chậm có nội suy, ×2,00: `settb=1/1000,setpts=2.0*PTS,minterpolate=fps=25:mi_mode=mci`. Video trở lại 4 giây.
 
-Chấm lại: quyết định **REVIEW**, 77,8 điểm. Mọi cổng đạt. Lỗi đích `frozen` đã hết. C05 = 3, C02 = 3,5. Không có thoái lui, nên bản này **được giữ** và thành bản tốt nhất.
+Chấm lại: quyết định **REVIEW**, 77,8 điểm. Mọi cổng đạt. Lỗi đích `frozen` đã hết. C05 = 3, C02 = 3,5. Không có hồi quy, nên bản này **được giữ** và thành bản tốt nhất.
 
 **Bước 6: Kết thúc.** Lỗi còn lại là C02 = 3,5: họa tiết lon lệch ảnh master, có từ video gốc. Sửa bằng ffmpeg đã thử hết cho ca này, nên vòng lặp viết prompt tạo lại. Phiên dừng ở `awaiting_regeneration`, bản tốt nhất là `v_20261224_114433_df0dc4`. Ca này **chưa** được tạo lại trên Dream.
 
@@ -290,10 +290,10 @@ Nguồn: `ai_video_benchmark/results/repair_20261224_114142/` (`summary.md`, `me
 | Ca lên READY chỉ nhờ sửa bằng ffmpeg | **0/7** |
 | Video đối chứng bị sửa nhầm | 0/1 |
 | Bản sửa bằng ffmpeg đã chấm lại | 8 bản: d01, d02, d03b, d04a, d04b, d04c mỗi ca 1 bản; d03a 2 bản |
-| Bản sửa bị bỏ vì thoái lui cứng | 3/8 |
+| Bản sửa bị bỏ vì hồi quy cứng | 3/8 |
 | · bỏ đúng: lỗi thật do bước sửa gây ra | 2/3 (d03a "bóng ma"; d03b chữ nhãn méo) |
 | · bỏ nhầm: do dao động của model | 1/3 (d02) |
-| Số mục thoái lui cứng trong 3 bản đó | 4 (d02 có 2 mục: C02 và C05) |
+| Số mục hồi quy cứng trong 3 bản đó | 4 (d02 có 2 mục: C02 và C05) |
 | Số vòng trung bình, ở các ca sửa được lỗi cài vào | 1,2 |
 | Chi phí | 19 lần chấm (11 bản gốc + 8 bản sửa), khoảng 0,45 USD |
 
@@ -320,6 +320,6 @@ Hai con số không được gộp thành một chỉ số chung. Vì sửa đư
    - Ví dụ: một video có ba lỗi là logo sai, đứng hình và sản phẩm méo.
    - Người dùng cần biết lỗi nào đã sửa, lỗi nào còn, lỗi nào cần người xem.
    - Hiện nhật ký có `regression.resolved` từng vòng, nhưng trạng thái cuối chỉ tính cho cả phiên.
-3. Kiểm thoái lui chịu được dao động của model, để tránh bỏ nhầm như ca d02: chấm lặp lấy trung vị, hoặc chỉ tính thoái lui khi cả hai model cùng thấy điểm tụt. **Phải thử nghiệm trên bộ thử trước khi dùng thật** (mục 1.4).
+3. Kiểm tra hồi quy chịu được dao động của model, để tránh bỏ nhầm như ca d02: chấm lặp lấy trung vị, hoặc chỉ tính là hồi quy khi cả hai model cùng thấy điểm tụt. **Phải thử nghiệm trên bộ thử trước khi dùng thật** (mục 1.4).
 4. **Kiểm chứng độc lập:** bộ thử có người duyệt, có ca chỉ mang nhãn READY, có video thật chưa dùng khi phát triển, và có phần giữ riêng để nghiệm thu cuối. Hiện chưa có.
 5. Đo tỉ lệ báo READY nhầm.

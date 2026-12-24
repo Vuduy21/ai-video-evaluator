@@ -18,13 +18,13 @@ Bảng này nói rõ phần nào đã làm, phần nào chưa. Chi tiết luật
 | Năng lực | Hiện trạng | Bằng chứng |
 | --- | --- | --- |
 | Phát hiện lỗi và thu bằng chứng (khung hình, mốc thời gian) | Đã làm | [ảnh 3](docs/screenshots/03_loi_kem_bang_chung.jpg), `ai_video_benchmark/results/zyvo_run3_with_reference/` |
-| Chẩn đoán: từ lỗi ra cách sửa, theo bảng luật | Đã làm, nhưng **không phải** phân tích nguyên nhân gốc | `backend/app/services/repair/diagnosis.py`, [mục 1](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>) |
+| Chẩn đoán: chọn cách sửa cho từng lỗi | Đã làm theo bảng luật cố định (ánh xạ loại lỗi → cách sửa); **chưa** phân tích nguyên nhân gốc | `backend/app/services/repair/diagnosis.py`, [mục 1](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>) |
 | Tự sửa lỗi đo được trên tệp (tỉ lệ, thời lượng, chữ, đứng hình, giật, nhấp nháy) | Đã làm và đã chạy thử thật | [ví dụ B](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>), `ai_video_benchmark/results/repair_20261224_114142/` |
-| Tạo lại cho lỗi ngữ nghĩa qua Dream | **Có người trong vòng lặp:** hệ thống tự viết prompt; người gửi lên Dream và tải video về | [ví dụ A](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>), `regen_logo_job.json` |
-| Tự chấm lại sau khi sửa, kiểm thoái lui | Đã làm và đã chạy thử thật | [mục 1.4 và 1.6](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>) |
+| Tạo lại video cho lỗi ngữ nghĩa (logo sai, sản phẩm méo) | Đã làm và đã chạy trọn vòng: hệ thống tự viết prompt và tự chấm lại video mới; **riêng bước bấm tạo trên Dream do người làm** vì Dream chưa có API | [ví dụ A](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>), `regen_logo_job.json` |
+| Tự chấm lại sau khi sửa, kiểm tra hồi quy | Đã làm và đã chạy thử thật; còn phụ thuộc vào độ ổn định của model chấm | [mục 1.4 và 1.6](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>) |
 | Trạng thái theo từng lỗi (FIXED / PARTIALLY_FIXED / UNRESOLVED / NEEDS_HUMAN_REVIEW) | **Chưa làm.** Hiện trạng thái tính cho cả phiên | [mục 1.5 và 4.7](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>) |
 | Trường nguyên nhân và truy vết (`root_cause_hypothesis`, `trace_ref`) trong phản hồi | **Chưa đủ:** hai trường này vẫn để trống | [ảnh 4](docs/screenshots/04_phan_hoi_cau_truc_cho_agent.jpg) |
-| Dùng được với video quảng bá thật, chưa thấy bao giờ | **Chưa chứng minh.** Mới thử trên 11 ca của một sản phẩm, là tập dùng khi phát triển | [mục 4](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>) |
+| Khả năng tổng quát hóa sang video thật chưa gặp | **Chưa kiểm chứng.** Mới thử trên 11 ca của một sản phẩm, là tập phát triển, không phải tập kiểm tra độc lập | [mục 4](<docs/Phương án A - luật sửa, ví dụ trọn vòng và kiểm chứng.md>) |
 
 ## Ảnh minh họa
 
@@ -172,14 +172,14 @@ Chạy lại: `cd backend && python scripts/run_zyvo_pack.py` (thêm `--mock` đ
 Đặc tả: [Pipeline tự phát hiện và tự sửa lỗi video (phương án A)](<docs/spec/Pipeline tự phát hiện và tự sửa lỗi video (phương án A).md>).
 
 ```
-đánh giá (v1.1) → chẩn đoán → sửa (ffmpeg) hoặc viết prompt tạo lại → chấm lại → kiểm thoái lui → lặp / dừng
+đánh giá (v1.1) → chẩn đoán → sửa (ffmpeg) hoặc viết prompt tạo lại → chấm lại → kiểm tra hồi quy → lặp / dừng
 ```
 
 - **Sửa cố định bằng ffmpeg:** tỉ lệ (`crop`, `pad_blur`), độ phân giải, thời lượng (`trim`, làm chậm có nội suy), chữ sai và từ cấm (xóa vùng chữ, viết lại đúng bản duyệt tại đúng chỗ), đứng hình, giật, nhấp nháy.
 - **Tạo lại:** logo sai, sản phẩm méo, tạo tác hình ảnh. Hệ thống viết prompt sửa (ràng buộc cộng dồn, đính kèm ảnh master khi cần); người tạo trên Dream rồi tải video lên để chấm tiếp.
 - **An toàn:** bản sửa bị bỏ nếu làm một cổng đang đạt thành trượt, kéo điểm xuống dưới sàn hoặc vào vùng NOT READY, hoặc làm quyết định tụt hạng. Có giới hạn 3 vòng và 2 lần tạo lại. Lỗi mơ hồ chuyển người. Không có model thật thì không bao giờ gọi là READY. Tệp gốc không bị ghi đè.
 
-**Kết quả với model thật (24/12/2026, 11 ca ZYVO, khoảng 0,45 USD):** sửa được 5/7 lỗi cài vào (bản tốt nhất lên từ NOT READY thành REVIEW). 3/8 bản sửa bị bỏ vì thoái lui cứng: 2 bản có lỗi thật do bước sửa gây ra (nội suy làm méo chữ trên nhãn; hòa dần tạo "bóng ma" sản phẩm), 1 bản bị bỏ nhầm do dao động của model chấm (d02). 0 ca đối chứng bị sửa nhầm. Sau sửa cố định chưa ca nào lên READY, vì video gốc Dream vẽ lon lệch thiết kế so với ảnh master (chỉ tạo lại mới sửa được) và vì hai model chấm lệch nhau. Chi tiết và các giới hạn (kiểm thoái lui còn nhạy với dao động của model chấm): đặc tả mục 6.3. Kết quả: `ai_video_benchmark/results/repair_20261224_114142/`.
+**Kết quả với model thật (24/12/2026, 11 ca ZYVO, khoảng 0,45 USD):** sửa được 5/7 lỗi cài vào (bản tốt nhất lên từ NOT READY thành REVIEW). 3/8 bản sửa bị bỏ vì hồi quy cứng: 2 bản có lỗi thật do bước sửa gây ra (nội suy làm méo chữ trên nhãn; hòa dần tạo "bóng ma" sản phẩm), 1 bản bị bỏ nhầm do dao động của model chấm (d02). 0 ca đối chứng bị sửa nhầm. Sau sửa cố định chưa ca nào lên READY, vì video gốc Dream vẽ lon lệch thiết kế so với ảnh master (chỉ tạo lại mới sửa được) và vì hai model chấm lệch nhau. Chi tiết và các giới hạn (kiểm tra hồi quy còn nhạy với dao động của model chấm): đặc tả mục 6.3. Kết quả: `ai_video_benchmark/results/repair_20261224_114142/`.
 
 **Vòng tạo lại trên Dream (2 ca lỗi ngữ nghĩa thật, mỗi ca 1 lần tạo lại với prompt hệ thống viết và ảnh master):**
 - ca logo sai ("ZIVO" thay vì "ZYVO"): từ NOT READY lên **READY** (84,4 điểm, G1–G7 đạt, hai model đồng thuận);
@@ -211,4 +211,4 @@ Chạy:
 - OCR tiếng Việt kém với chữ nghệ thuật, chữ nhỏ, nền phức tạp. OCR đọc nhầm nhất quán qua nhiều khung thì vẫn có thể chặn oan (ngưỡng OCR chưa hiệu chỉnh trên chữ thật).
 - Đánh giá chạy đồng bộ, hợp với video vài giây đến vài chục giây.
 - Chi phí gọi model đo được: khoảng 0,02 USD mỗi lần chấm (8 ảnh × 2 model, Claude Sonnet 5.5 + GPT-5.4-mini); vòng tự sửa tốn thêm một lần chấm cho mỗi bản sửa.
-- Vòng tự sửa: luật chẩn đoán viết tay, chưa học từ dữ liệu; kiểm thoái lui còn nhạy với dao động của model chấm; model chấm lỗi mạng thì chấm lại 1 lần, vẫn lỗi thì dừng và ghi "lỗi chấm"; video tạo lại chưa được tự chèn lại chữ được duyệt; bước tạo lại trên Dream do người bấm (chưa có API).
+- Vòng tự sửa: luật chẩn đoán viết tay, chưa học từ dữ liệu; kiểm tra hồi quy còn nhạy với dao động của model chấm; model chấm lỗi mạng thì chấm lại 1 lần, vẫn lỗi thì dừng và ghi "lỗi chấm"; video tạo lại chưa được tự chèn lại chữ được duyệt; vòng tạo lại đã chạy trọn, riêng bước bấm tạo trên Dream do người làm (chưa có API).
