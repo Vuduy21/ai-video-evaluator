@@ -224,6 +224,28 @@ def _default_evaluate(video_id: str, judges: list[str] | None, mock: bool) -> di
     return pipeline.run(video_id, judges=judges, force_mock=mock)
 
 
+def judge_failed(result: dict, mock: bool) -> bool:
+    """Phiên chấm thật nhưng không model nào trả lời (lỗi mạng, quá thời gian…): kết quả này không dùng để so sánh được."""
+    if mock:
+        return False
+    if (result.get("layers") or {}).get("judges") == "real":
+        return False
+    return bool((result.get("meta") or {}).get("judge_errors"))
+
+
+def _judge_error_text(result: dict) -> str:
+    errs = (result.get("meta") or {}).get("judge_errors") or {}
+    return "; ".join(f"{k}: {str(v).splitlines()[0][:120]}" for k, v in errs.items()) or "không rõ"
+
+
+def evaluate_checked(evaluate: "EvaluateFn", video_id: str, cfg: dict) -> tuple[dict, bool]:
+    """Chấm; nếu model chấm lỗi thì chấm lại một lần. Trả (kết quả, còn_lỗi_chấm)."""
+    result = evaluate(video_id, cfg["judges"], cfg["mock"])
+    if judge_failed(result, cfg["mock"]):
+        result = evaluate(video_id, cfg["judges"], cfg["mock"])
+    return result, judge_failed(result, cfg["mock"])
+
+
 def start(video_id: str, *, judges: list[str] | None = None, mock: bool = False,
           max_iterations: int | None = None, max_regenerations: int | None = None,
           reuse_existing: bool = True, evaluate_fn: EvaluateFn | None = None,
@@ -368,9 +390,18 @@ def run(job: dict, *, evaluate_fn: EvaluateFn | None = None, generator: Callable
                 vid = _new_candidate(cur["video_id"], out, job["repair_id"], n, "deterministic")
             finally:
                 shutil.rmtree(work, ignore_errors=True)
-            new_result = evaluate(vid, cfg["judges"], cfg["mock"])
+            new_result, failed = evaluate_checked(evaluate, vid, cfg)
             new_defects = diagnosis.diagnose(new_result, brief, th)
             summ = _summary(new_result, new_defects)
+            if failed:
+                # Không có điểm model thì không biết bản sửa tốt hay xấu: không giữ, không gọi là "không cải thiện".
+                why = f"lỗi chấm: model chấm không phản hồi sau 2 lần ({_judge_error_text(new_result)})"
+                job["iterations"].append({"n": n, "video_id": vid, "parent_video_id": cur["video_id"], "how": "deterministic",
+                                          "actions": actions, "evaluation": summ, "accepted": False,
+                                          "evaluation_error": True, "rejection_reason": why,
+                                          "elapsed_seconds": round(time.perf_counter() - t0, 2)})
+                save(job)
+                return _finish(job, "needs_human", f"{why}; bản tốt nhất giữ nguyên, chạy lại phiên khi mạng ổn")
             targets = sorted({d["kind"] for d, _ in plan if d["blocking"]})
             chk = regression_check(ev, summ, th["floors"], targets, th.get("not_ready_max"))
             job["iterations"].append({"n": n, "video_id": vid, "parent_video_id": cur["video_id"], "how": "deterministic",
@@ -401,9 +432,20 @@ def submit_regenerated(job: dict, video_file: Path, *, evaluate_fn: EvaluateFn |
     t0 = time.perf_counter()
     vid = _new_candidate(req["parent_video_id"], video_file, job["repair_id"], n, "regenerated")
     brief = storage.read_json(storage.video_dir(vid) / "brief.json")
-    result = evaluate(vid, job["config"]["judges"], job["config"]["mock"])
+    result, failed = evaluate_checked(evaluate, vid, job["config"])
     defects = diagnosis.diagnose(result, brief, th)
     summ = _summary(result, defects)
+    if failed:
+        # Không tính vào lượt tạo lại và vẫn chờ: người dùng tải lại đúng video đó khi mạng ổn.
+        job["iterations"].append({"n": n, "video_id": vid, "parent_video_id": req["parent_video_id"], "how": "regenerated",
+                                  "actions": [{"kind": ",".join(sorted({d["kind"] for d in req["defects"]})),
+                                               "strategy": "regenerate", "ok": True, "note": "tạo lại theo prompt đã sửa",
+                                               "prompt": req["prompt"]}],
+                                  "evaluation": summ, "accepted": False, "evaluation_error": True,
+                                  "rejection_reason": f"lỗi chấm: model chấm không phản hồi sau 2 lần ({_judge_error_text(result)}); tải lại video này để chấm lại",
+                                  "elapsed_seconds": round(time.perf_counter() - t0, 2)})
+        save(job)
+        return job
     targets = sorted({d["kind"] for d in req["defects"]})
     resolved = [k for k in targets if k not in summ["blocking"]]
     better = quality_key(summ) > quality_key(cur["evaluation"])

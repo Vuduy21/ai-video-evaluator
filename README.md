@@ -162,7 +162,13 @@ Chạy lại: `cd backend && python scripts/run_zyvo_pack.py` (thêm `--mock` đ
 - **Tạo lại:** logo sai, sản phẩm méo, tạo tác hình ảnh. Hệ thống viết prompt sửa (ràng buộc cộng dồn, đính kèm ảnh master khi cần); người tạo trên Dream rồi tải video lên để chấm tiếp.
 - **An toàn:** bản sửa bị bỏ nếu làm một cổng đang đạt thành trượt, kéo điểm xuống dưới sàn hoặc vào vùng NOT READY, hoặc làm quyết định tụt hạng. Có giới hạn 3 vòng và 2 lần tạo lại. Lỗi mơ hồ chuyển người. Không có model thật thì không bao giờ gọi là READY. Tệp gốc không bị ghi đè.
 
-**Kết quả với model thật (24/12/2026, 11 ca ZYVO, khoảng 0,45 USD):** sửa được 5/7 lỗi cài vào (bản tốt nhất lên từ NOT READY thành REVIEW). Kiểm thoái lui bắt được 4 lỗi do chính bước sửa gây ra: nội suy làm méo chữ trên nhãn, hòa dần tạo "bóng ma" sản phẩm, nới khung không cứu được lon bị kéo méo. 0 ca đối chứng bị sửa nhầm. Chưa ca nào lên READY, vì video gốc Dream vẽ lon lệch thiết kế so với ảnh master (chỉ tạo lại mới sửa được) và vì hai model chấm lệch nhau. Chi tiết và các giới hạn (kiểm thoái lui còn nhạy với dao động của model chấm): đặc tả mục 6.3. Kết quả: `ai_video_benchmark/results/repair_20261224_114142/`.
+**Kết quả với model thật (24/12/2026, 11 ca ZYVO, khoảng 0,45 USD):** sửa được 5/7 lỗi cài vào (bản tốt nhất lên từ NOT READY thành REVIEW). Kiểm thoái lui bắt được 4 lỗi do chính bước sửa gây ra: nội suy làm méo chữ trên nhãn, hòa dần tạo "bóng ma" sản phẩm, nới khung không cứu được lon bị kéo méo. 0 ca đối chứng bị sửa nhầm. Sau sửa cố định chưa ca nào lên READY, vì video gốc Dream vẽ lon lệch thiết kế so với ảnh master (chỉ tạo lại mới sửa được) và vì hai model chấm lệch nhau. Chi tiết và các giới hạn (kiểm thoái lui còn nhạy với dao động của model chấm): đặc tả mục 6.3. Kết quả: `ai_video_benchmark/results/repair_20261224_114142/`.
+
+**Vòng tạo lại trên Dream (2 ca lỗi ngữ nghĩa thật, mỗi ca 1 lần tạo lại với prompt hệ thống viết và ảnh master):**
+- ca logo "ZIVO": từ NOT READY lên **READY** (84,4 điểm, G1–G7 đạt, hai model đồng thuận);
+- ca lon méo: từ NOT READY (G6 trượt, C02 = 2) lên REVIEW (G6 đạt, C02 = 4,5), dừng chờ người duyệt vì hai model lệch nhau ở C04.
+
+Chi tiết: đặc tả mục 6.4.
 
 **6. Một phiên sửa thật (ca đứng hình):** bản gốc NOT READY. Lần sửa đầu (hòa dần qua đoạn đứng) bị bỏ vì G6 từ đạt thành trượt.
 
@@ -188,4 +194,4 @@ Chạy:
 - OCR tiếng Việt kém với chữ nghệ thuật, chữ nhỏ, nền phức tạp. OCR đọc nhầm nhất quán qua nhiều khung thì vẫn có thể chặn oan (ngưỡng OCR chưa hiệu chỉnh trên chữ thật).
 - Đánh giá chạy đồng bộ, hợp với video vài giây đến vài chục giây.
 - Chi phí gọi model đo được: khoảng 0,02 USD mỗi lần chấm (8 ảnh × 2 model, Claude Sonnet 5.5 + GPT-5.4-mini); vòng tự sửa tốn thêm một lần chấm cho mỗi bản sửa.
-- Vòng tự sửa: luật chẩn đoán viết tay, chưa học từ dữ liệu; kiểm thoái lui còn nhạy với dao động của model chấm; video tạo lại chưa được tự chèn lại chữ được duyệt; bước tạo lại trên Dream do người bấm (chưa có API).
+- Vòng tự sửa: luật chẩn đoán viết tay, chưa học từ dữ liệu; kiểm thoái lui còn nhạy với dao động của model chấm; model chấm lỗi mạng thì chấm lại 1 lần, vẫn lỗi thì dừng và ghi "lỗi chấm"; video tạo lại chưa được tự chèn lại chữ được duyệt; bước tạo lại trên Dream do người bấm (chưa có API).

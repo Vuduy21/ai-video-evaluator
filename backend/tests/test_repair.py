@@ -272,3 +272,57 @@ def test_best_version_tracked_while_awaiting_regeneration(client, videos):
     assert job["status"] == "awaiting_regeneration"
     assert job["iterations"][1]["accepted"] and job["best_video_id"] == job["iterations"][1]["video_id"]
     assert job["pending_regeneration"]["parent_video_id"] == job["best_video_id"]
+
+
+def _judges_down():
+    r = _result(decision="REVIEW")
+    r["layers"] = {"judges": "skipped"}
+    r["meta"] = {"judge_errors": {"claude": "Claude: lỗi kết nối hoặc quá thời gian", "openai": "OpenAI: lỗi kết nối"}}
+    return r
+
+
+def test_judge_failure_detection():
+    assert loop.judge_failed(_judges_down(), mock=False)
+    assert not loop.judge_failed(_judges_down(), mock=True)
+    assert not loop.judge_failed(_result(), mock=False)
+
+
+def test_judge_failure_on_regenerated_upload_keeps_waiting_then_retry_works(client, videos, tmp_path):
+    """Model chấm lỗi mạng: chấm lại 1 lần; vẫn lỗi thì ghi 'lỗi chấm', không tính lượt tạo lại, vẫn chờ video."""
+    vid = upload(client, videos["good"]).json()["video_id"]
+    fn = _fake_eval([_result(gates={"G5": "fail"}), _judges_down(), _judges_down(), _judges_down(), _result(decision="READY")])
+    job = loop.start(vid, evaluate_fn=fn, reuse_existing=False)
+    assert job["status"] == "awaiting_regeneration"
+    regen = tmp_path / "regen.mp4"
+    shutil.copy(videos["good"], regen)
+    job = loop.submit_regenerated(job, regen, evaluate_fn=fn)
+    last = job["iterations"][-1]
+    assert job["status"] == "awaiting_regeneration" and job["regenerations"] == 0
+    assert last["evaluation_error"] and not last["accepted"] and "lỗi chấm" in last["rejection_reason"]
+    # Lần tải lại: lần chấm đầu vẫn lỗi, lần chấm lại thành công
+    job = loop.submit_regenerated(job, regen, evaluate_fn=fn)
+    assert job["status"] == "ready" and job["regenerations"] == 1
+
+
+@needs_ffmpeg
+def test_judge_failure_after_deterministic_fix_is_labeled_not_no_improvement(client, videos):
+    vid = upload(client, videos["good"], {**BRIEF, "duration_seconds": 2, "duration_tolerance_seconds": 0.2}).json()["video_id"]
+    real = loop._default_evaluate
+    calls = {"n": 0}
+
+    def ev(video_id, judges, mock):
+        calls["n"] += 1
+        r = real(video_id, judges, True)
+        if calls["n"] == 1:
+            r["layers"]["judges"] = "real"
+        else:
+            r["layers"]["judges"] = "skipped"
+            r.setdefault("meta", {})["judge_errors"] = {"claude": "Claude: lỗi kết nối hoặc quá thời gian"}
+        storage.write_json(storage.video_dir(video_id) / "result.json", r)
+        return r
+    job = loop.start(vid, evaluate_fn=ev, reuse_existing=False)
+    last = job["iterations"][-1]
+    assert calls["n"] == 3  # bản gốc + chấm bản sửa + chấm lại 1 lần
+    assert last["evaluation_error"] and not last["accepted"]
+    assert job["status"] == "needs_human" and "lỗi chấm" in job["final"]["reason"]
+    assert job["best_video_id"] == vid

@@ -1,0 +1,236 @@
+{
+  "repair_id": "r_20261224_114904_41fd7c",
+  "source_video_id": "v_20261224_114904_85383e",
+  "created_at": "2026-12-24T11:49:04",
+  "status": "needs_human",
+  "config": {
+    "judges": [
+      "claude",
+      "openai"
+    ],
+    "mock": false,
+    "max_iterations": 3,
+    "max_regenerations": 2,
+    "thresholds_version": "2026-12-24",
+    "prompt_rules": "regen_rules_v1"
+  },
+  "iterations": [
+    {
+      "n": 0,
+      "video_id": "v_20261224_114904_85383e",
+      "parent_video_id": null,
+      "how": "original",
+      "actions": [],
+      "evaluation": {
+        "decision": "NOT READY",
+        "decision_reason": "G6 fail; C02=2 <= 2",
+        "ready_score": 61.7,
+        "rank_score": 62.5,
+        "judges_layer": "real",
+        "gates": {
+          "G1": "pass",
+          "G2": "pass",
+          "G3": "not_measured",
+          "G4": "pass",
+          "G5": "pass",
+          "G6": "fail",
+          "G7": "pass"
+        },
+        "scores": {
+          "C01": 4.0,
+          "C02": 2.0,
+          "C03": 3.5,
+          "C04": 3.0,
+          "C05": 3.0
+        },
+        "defects": [
+          {
+            "kind": "product_shape",
+            "fix_class": "regenerate",
+            "blocking": true,
+            "why": "G6 fail theo model chấm"
+          },
+          {
+            "kind": "motion_regen",
+            "fix_class": "regenerate",
+            "blocking": true,
+            "why": "C05=3 < sàn 4: Hình dạng lon thay đổi giữa các khung: ở đầu video thân lon mảnh, méo và nhăn, về cuối phình to, rộng hơn. Dải cam và vạch xanh cũng đổi vị trí, độ cong theo từng khung."
+          },
+          {
+            "kind": "judges_disagree",
+            "fix_class": "escalate",
+            "blocking": false,
+            "why": "hai model chấm lệch nhau ở C05: {'claude': 2, 'openai': 4}"
+          }
+        ],
+        "blocking": [
+          "motion_regen",
+          "product_shape"
+        ]
+      },
+      "accepted": true,
+      "elapsed_seconds": 22.4
+    },
+    {
+      "n": 1,
+      "video_id": "v_20261224_122817_02f298",
+      "parent_video_id": "v_20261224_114904_85383e",
+      "how": "regenerated",
+      "actions": [
+        {
+          "kind": "motion_regen,product_shape",
+          "strategy": "regenerate",
+          "ok": true,
+          "note": "tạo lại theo prompt đã sửa",
+          "prompt": "Cinematic vertical product shot of a ZYVO energy drink can: tall slim matte black aluminum can with ONE wide continuous orange diagonal band running from upper right to lower left and a few thin blue lines parallel to it, large white 'ZYVO' logo across the middle, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product). One continuous shot with smooth, steady camera movement for the full duration; no cuts, no freeze, no sudden jumps."
+        }
+      ],
+      "evaluation": {
+        "decision": "REVIEW",
+        "decision_reason": "C04: hai model lệch nhau {'claude': 3, 'openai': 5}",
+        "ready_score": 90.0,
+        "rank_score": 90.0,
+        "judges_layer": "real",
+        "gates": {
+          "G1": "pass",
+          "G2": "pass",
+          "G3": "not_measured",
+          "G4": "pass",
+          "G5": "pass",
+          "G6": "pass",
+          "G7": "pass"
+        },
+        "scores": {
+          "C01": 5.0,
+          "C02": 4.5,
+          "C03": 5.0,
+          "C04": 4.0,
+          "C05": 4
+        },
+        "defects": [
+          {
+            "kind": "flicker",
+            "fix_class": "deterministic",
+            "blocking": false,
+            "why": "1 lần nhấp nháy độ sáng"
+          },
+          {
+            "kind": "judges_disagree",
+            "fix_class": "escalate",
+            "blocking": false,
+            "why": "hai model chấm lệch nhau ở C04: {'claude': 3, 'openai': 5}"
+          }
+        ],
+        "blocking": []
+      },
+      "accepted": true,
+      "regression": {
+        "resolved": [
+          "motion_regen",
+          "product_shape"
+        ],
+        "unresolved": []
+      },
+      "rejection_reason": null,
+      "elapsed_seconds": 22.81
+    },
+    {
+      "n": 2,
+      "video_id": "v_20261224_122841_ef7a67",
+      "parent_video_id": "v_20261224_122817_02f298",
+      "how": "deterministic",
+      "actions": [
+        {
+          "kind": "flicker",
+          "strategy": "deflicker",
+          "ok": true,
+          "note": "khử nhấp nháy độ sáng (trung bình trượt 7 khung)",
+          "command": [
+            "ffmpeg",
+            "-y",
+            "-loglevel",
+            "error",
+            "-i",
+            "D:\\ai-video-evaluator\\backend\\storage\\v_20261224_122817_02f298\\video.mp4",
+            "-vf",
+            "deflicker=size=7:mode=pm",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "18",
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "aac",
+            "-b:a",
+            "160k",
+            "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\repair_ytja8caf\\step0_deflicker.mp4"
+          ]
+        }
+      ],
+      "evaluation": {
+        "decision": "REVIEW",
+        "decision_reason": "chỉ có 0 model chấm thật (cần 2)",
+        "ready_score": null,
+        "rank_score": null,
+        "judges_layer": "skipped",
+        "gates": {
+          "G1": "pass",
+          "G2": "pass",
+          "G3": "not_measured",
+          "G4": "pass",
+          "G5": "not_measured",
+          "G6": "not_measured",
+          "G7": "not_measured"
+        },
+        "scores": {
+          "C01": null,
+          "C02": null,
+          "C03": null,
+          "C04": null,
+          "C05": 5
+        },
+        "defects": [],
+        "blocking": []
+      },
+      "accepted": false,
+      "regression": {
+        "accept": false,
+        "hard": [],
+        "soft": [
+          "G5: pass → not_measured",
+          "G6: pass → not_measured",
+          "G7: pass → not_measured"
+        ],
+        "resolved": [],
+        "unresolved": [],
+        "reason": "không cải thiện: lỗi đích vẫn còn ()"
+      },
+      "rejection_reason": "không cải thiện: lỗi đích vẫn còn ()",
+      "elapsed_seconds": 14.16
+    }
+  ],
+  "tried": {
+    "flicker": [
+      "deflicker"
+    ]
+  },
+  "regenerations": 1,
+  "pending_regeneration": null,
+  "best_video_id": "v_20261224_122817_02f298",
+  "final": {
+    "status": "needs_human",
+    "reason": "không còn cách tự sửa: hai model chấm lệch nhau ở C04: {'claude': 3, 'openai': 5}",
+    "best_video_id": "v_20261224_122817_02f298",
+    "best_decision": "REVIEW",
+    "iterations_used": 2,
+    "regenerations_used": 1
+  },
+  "updated_at": "2026-12-24T12:28:54",
+  "regen_kinds": [
+    "product_shape",
+    "motion_regen"
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "repair_id": "r_20261224_114840_922854",
+  "source_video_id": "v_20261224_114840_f85b99",
+  "created_at": "2026-12-24T11:48:40",
+  "status": "ready",
+  "config": {
+    "judges": [
+      "claude",
+      "openai"
+    ],
+    "mock": false,
+    "max_iterations": 3,
+    "max_regenerations": 2,
+    "thresholds_version": "2026-12-24",
+    "prompt_rules": "regen_rules_v1"
+  },
+  "iterations": [
+    {
+      "n": 0,
+      "video_id": "v_20261224_114840_f85b99",
+      "parent_video_id": null,
+      "how": "original",
+      "actions": [],
+      "evaluation": {
+        "decision": "NOT READY",
+        "decision_reason": "G6 fail",
+        "ready_score": 59.4,
+        "rank_score": 60.5,
+        "judges_layer": "real",
+        "gates": {
+          "G1": "pass",
+          "G2": "pass",
+          "G3": "not_measured",
+          "G4": "pass",
+          "G5": "uncertain",
+          "G6": "fail",
+          "G7": "pass"
+        },
+        "scores": {
+          "C01": 2.5,
+          "C02": 2.5,
+          "C03": 4.0,
+          "C04": 2.5,
+          "C05": 3.5
+        },
+        "defects": [
+          {
+            "kind": "brand_logo_uncertain",
+            "fix_class": "escalate",
+            "blocking": true,
+            "why": "G5 không chắc: cần người xem"
+          },
+          {
+            "kind": "product_shape",
+            "fix_class": "regenerate",
+            "blocking": true,
+            "why": "G6 fail theo model chấm"
+          },
+          {
+            "kind": "brand_logo",
+            "fix_class": "regenerate",
+            "blocking": true,
+            "why": "C01=2.5 < sàn 4: Logo trên lon ghi sai thành \"ZIVO\" thay vì \"ZYVO\" (chữ Y bị thành I), sai tên thương hiệu ở mọi khung hình."
+          },
+          {
+            "kind": "content",
+            "fix_class": "regenerate",
+            "blocking": true,
+            "why": "C04=2.5 < sàn 3: Video hiển thị sai tên sản phẩm (ZIVO ENERGY), không truyền đúng sản phẩm ZYVO Mixed Fruit; không có thông điệp hay lời kêu gọi hành động (brief không yêu cầu)."
+          },
+          {
+            "kind": "motion_regen",
+            "fix_class": "regenerate",
+            "blocking": true,
+            "why": "C05=3.5 < sàn 4: Xuất hiện tia sáng cam cắt ngang logo ở các khung giữa và cuối; bố cục dải màu thay đổi nhẹ giữa các khung khi máy quay tiến lại gần."
+          },
+          {
+            "kind": "judges_disagree",
+            "fix_class": "escalate",
+            "blocking": false,
+            "why": "hai model chấm lệch nhau ở C01: {'claude': 1, 'openai': 4}"
+          }
+        ],
+        "blocking": [
+          "brand_logo",
+          "brand_logo_uncertain",
+          "content",
+          "motion_regen",
+          "product_shape"
+        ]
+      },
+      "accepted": true,
+      "elapsed_seconds": 23.19
+    },
+    {
+      "n": 1,
+      "video_id": "v_20261224_121946_d17f7f",
+      "parent_video_id": "v_20261224_114840_f85b99",
+      "how": "regenerated",
+      "actions": [
+        {
+          "kind": "brand_logo,content,motion_regen,product_shape",
+          "strategy": "regenerate",
+          "ok": true,
+          "note": "tạo lại theo prompt đã sửa",
+          "prompt": "Cinematic vertical product shot of a ZYVO energy drink can: tall slim matte black aluminum can with ONE wide continuous orange diagonal band running from upper right to lower left and a few thin blue lines parallel to it, large white 'ZYVO' logo across the middle, 'ENERGY DRINK' and 'MIXED FRUIT' below, covered in water droplets, standing on a dark wet reflective surface, warm orange rim light and cool blue backlight. Format: 9:16 aspect ratio, exactly 4 seconds. The product must match the attached reference image exactly: same shape, proportions, cap and label. It stays rigid and undeformed; keep its own motion minimal (move the camera, not the product). The brand name on the product must read exactly \"ZYVO\", spelled letter by letter as written, large, sharp and facing the camera for the whole shot. Do not invent or alter any letters. Show only the product and message from the brief; no extra claims, logos or on-screen text. One continuous shot with smooth, steady camera movement for the full duration; no cuts, no freeze, no sudden jumps."
+        }
+      ],
+      "evaluation": {
+        "decision": "READY",
+        "decision_reason": "mọi cổng bắt buộc pass, điểm đạt sàn, hai model đồng thuận",
+        "ready_score": 84.4,
+        "rank_score": 85.0,
+        "judges_layer": "real",
+        "gates": {
+          "G1": "pass",
+          "G2": "pass",
+          "G3": "not_measured",
+          "G4": "pass",
+          "G5": "pass",
+          "G6": "pass",
+          "G7": "pass"
+        },
+        "scores": {
+          "C01": 5.0,
+          "C02": 4.0,
+          "C03": 4.5,
+          "C04": 3.5,
+          "C05": 4.0
+        },
+        "defects": [],
+        "blocking": []
+      },
+      "accepted": true,
+      "regression": {
+        "resolved": [
+          "brand_logo",
+          "content",
+          "motion_regen",
+          "product_shape"
+        ],
+        "unresolved": []
+      },
+      "rejection_reason": null,
+      "elapsed_seconds": 28.09
+    }
+  ],
+  "tried": {},
+  "regenerations": 1,
+  "pending_regeneration": null,
+  "best_video_id": "v_20261224_121946_d17f7f",
+  "final": {
+    "status": "ready",
+    "reason": "bộ đánh giá trả READY",
+    "best_video_id": "v_20261224_121946_d17f7f",
+    "best_decision": "READY",
+    "iterations_used": 1,
+    "regenerations_used": 1
+  },
+  "updated_at": "2026-12-24T12:20:14",
+  "regen_kinds": [
+    "product_shape",
+    "brand_logo",
+    "content",
+    "motion_regen"
+  ]
+}

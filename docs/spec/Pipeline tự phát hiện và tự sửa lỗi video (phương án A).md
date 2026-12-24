@@ -19,7 +19,7 @@ Pipeline nhận một video do AI tạo, tự tìm lỗi bằng hệ thống đ�
 | An toàn | Kiểm thoái lui, giới hạn vòng, giữ bản tốt nhất, không ghi đè tệp gốc |
 | Truy vết | Mỗi vòng lưu lệnh ffmpeg, prompt, điểm trước và sau, lý do giữ hoặc bỏ |
 | Kiểm chứng | Bộ lỗi cài sẵn (biết đáp án) và lỗi thật từ Dream; chỉ số chính là tỉ lệ lọt lỗi |
-| Kết quả (model thật) | Sửa được 5/7 lỗi cài vào; bắt được 4 thoái lui do chính bước sửa gây ra; 0 ca đối chứng bị sửa nhầm; chưa ca nào lên READY (video gốc lệch nhãn, hai model lệch nhau) |
+| Kết quả (model thật) | Sửa được 5/7 lỗi cài vào; bắt được 4 thoái lui do chính bước sửa gây ra; 0 ca đối chứng bị sửa nhầm. Vòng tạo lại trên Dream: ca logo "ZIVO" lên **READY**, ca lon méo từ NOT READY lên REVIEW (mục 6.4) |
 
 ## 1. Bài toán và phạm vi
 
@@ -191,7 +191,7 @@ Claude Sonnet 5.5 + GPT-5.4-mini, kèm ảnh master. Khoảng 22 lần chấm, k
 - Bản sửa bị bỏ: 3. Thoái lui bắt được: 4.
 - Video đối chứng bị sửa nhầm: 0.
 - Mỗi ca 1–2 vòng.
-- **READY sau sửa: 0**, vì hai lý do dưới đây.
+- **READY sau sửa cố định: 0**, vì hai lý do dưới đây. Sau vòng tạo lại trên Dream, ca logo lên READY (mục 6.4).
 
 **Ba phát hiện:**
 
@@ -211,17 +211,33 @@ Claude Sonnet 5.5 + GPT-5.4-mini, kèm ảnh master. Khoảng 22 lần chấm, k
 
 Với ca d01 và d04c, bản sửa không còn lỗi chặn nào. Chúng dừng ở REVIEW vì hai model lệch nhau, nên được chuyển người. Đây là quy tắc của bộ đánh giá v1.1 (không chắc thì REVIEW), không phải lỗi của bước sửa.
 
-### 6.4. Chế độ mẫu (không gọi model)
+### 6.4. Vòng tạo lại trên Dream (24/12/2026)
+
+Hai ca lỗi ngữ nghĩa thật được tạo lại trên Dream bằng đúng prompt hệ thống viết. Mỗi ca dùng một phiên mới, Seedance 2.0, 9:16, 4 giây, 720p, đính kèm ảnh master đã dùng để chấm, mỗi ca 3.024 credit. Video mới được tải lên phiên sửa qua `POST /api/repairs/{id}/regenerated` và chấm bằng hai model thật. Chi tiết: `ai_video_benchmark/results/repair_20261224_114142/regen_round.md`.
+
+| Ca | Trước | Sau 1 lần tạo lại | Trạng thái phiên |
+| --- | --- | --- | --- |
+| logo "ZIVO" | NOT READY: G5 trượt (logo sai) | **READY**, 84,4 điểm: G1–G7 đạt, C01 = 5, C02 = 4, C03 = 4,5, C04 = 3,5, C05 = 4, hai model đồng thuận | `ready` |
+| lon méo | NOT READY: G6 trượt, C02 = 2 | **REVIEW**, 90 điểm: G1–G7 đạt, C02 = 4,5; hai model lệch nhau ở C04 (3 và 5) | `needs_human` |
+
+**Nhận xét:**
+- Đây là video đầu tiên đi trọn vòng: phát hiện, chẩn đoán, viết prompt, tạo lại, chấm lại, rồi lên READY. Prompt chỉ thêm ràng buộc cho đúng lỗi đã chẩn đoán (chữ "ZYVO" từng chữ cái, sản phẩm cứng không biến dạng, kèm ảnh master) và đã sửa được lỗi mà ffmpeg không sửa được.
+- Ở ca lon méo, sau khi giữ bản tạo lại, pipeline thử thêm một bước khử nhấp nháy. Đúng lần chấm bản này, **cả hai model đều lỗi kết nối hoặc quá thời gian**. Bản đó bị bỏ, đúng, nhưng lý do lại ghi là "không cải thiện". Sau lần này đã sửa:
+  - Khi phiên chấm thật mà không model nào trả lời, hệ thống chấm lại một lần.
+  - Nếu vẫn lỗi, vòng đó được đánh dấu `evaluation_error` với lý do "lỗi chấm"; bản tốt nhất giữ nguyên và phiên dừng để chạy lại khi mạng ổn.
+  - Với video tạo lại tải lên, lần chấm lỗi không bị tính vào lượt tạo lại và phiên vẫn chờ, để tải lại đúng video đó.
+  - Có test cho cả ba đường này.
+
+### 6.5. Chế độ mẫu (không gọi model)
 
 Cùng bộ thử, chỉ dùng số đo trên tệp (G1–G4, chuyển động): **6/7** lỗi cài vào sửa được, 0 ca đối chứng bị sửa nhầm. Chế độ này không thấy được các thoái lui ở mục 6.3, vì chúng chỉ lộ ra khi model nhìn hình. Đó là lý do bước nghiệm thu phải có model nhìn hình chứ không chỉ số đo.
 
-**Vòng tạo lại trên Dream** (dán prompt hệ thống viết, tải video mới lên để chấm tiếp) cần credit Dream nên làm sau, khi người dùng duyệt. Prompt cho từng ca nằm trong `summary.md` của lần chạy.
-
-### 6.5. Giới hạn của kết quả
+### 6.6. Giới hạn của kết quả
 
 - 11 ca là bộ thử để chứng minh cơ chế, không đủ để kết luận thống kê. Theo đặc tả v1.1 mục 6, cần ≥ 150 video có lỗi để chứng minh tỉ lệ lọt lỗi ≤ 2%.
 - Lỗi cài sẵn "sạch" hơn lỗi thật: một lỗi, một chỗ, biết trước. Lỗi thật thường chồng nhau.
 - Bản sửa chưa được người xem duyệt. "Hết lỗi đo được" không đồng nghĩa với "người duyệt sẽ chấp nhận".
+- Vòng tạo lại mới thử trên 2 ca, mỗi ca 1 lần. Một lần tạo lại thành công chưa nói được tỉ lệ thành công của prompt; video tạo lại có tính ngẫu nhiên.
 
 ## 7. Hướng phát triển
 
